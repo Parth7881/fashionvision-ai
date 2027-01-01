@@ -1,0 +1,10 @@
+{
+ "unique_product_files": 441,
+ "distinct_variant_ids": 3920,
+ "validated_review_rows": 3920,
+ "body_points": 911,
+ "single_point_uncertainty_refusals": 546,
+ "exact_label_positive": 1,
+ "absent_label_rejection": 1,
+ "stock_created": 0
+}

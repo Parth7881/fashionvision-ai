@@ -1,0 +1,55 @@
+{
+  "local_only": true,
+  "date": "2026-12-30",
+  "requests": [
+    782,
+    783
+  ],
+  "tests": {
+    "release": 6,
+    "native": 12,
+    "approval": 12,
+    "witness": 6,
+    "switch": 8,
+    "logical": 2
+  },
+  "count": 46,
+  "stage": "11 services, identical API images, synthetic data, isolated TLS and metrics",
+  "drill": "Two fixture services on separate images, one POST finished once across a switch, rollback observed",
+  "seconds": {
+    "point_to_simulated_loss": 3.41,
+    "restore_and_reconcile": 5.41,
+    "including_fault_injection": 11.97
+  },
+  "images": {
+    "archive": "sha256:4e8344f575367d4ec893a15a27945d98b20486bf1ac6dd42f799853d786bee6a",
+    "api": "sha256:59a0c25cc9d7ad5576b1edf8e3897c268f31766f1ee913323deffb86fe33876c"
+  },
+  "ops_sha256": {
+    "compose.yaml": "48410515de5cb5abcd5fd1eaac62b958ae0f3653d0231ffa7707ec8f3671665e",
+    "prometheus.yml": "5406366be3c33f2cd813e2d3d38f68a767ecd3dddeea19276640106a4b76cab1",
+    "alertmanager.yml": "48a121ec2c6937c27a659d76e86ee79dc98a804ff9538e308fb5e285fbbecd9e",
+    "compose.alerts.yaml": "20c5d07477a85a188b7ae4e654222b21ba4ff93dd3ae5a2641e81043fda72b2b",
+    "DELIVERY.md": "cbbadad35456ae2c7d103bda16561b5e23039158c7960409067ff69ad18fe1e8",
+    "alerts.yml": "72d2201a206663e698486803f61411d7ac771a57950344427f34234c4af1f0cd",
+    "recovery.py": "ccae78ba0d106ce137d0d3076be1bb1b041c9e479b5d932ec7e3019c6f44e9eb",
+    "witness.py": "b44ee6341e5659797d08eb01c6682a901e67af2f50098f8cb507a5cf9a721cc0",
+    "pitr.py": "b1a26b8140a57ffc2d0124e895f3f95138acb14acb972cc6409b6f7fc302edf9",
+    "archive.sh": "507e64705cfece0b8aa4736653f5a19408e568c3a7e4c8f81ffa9b98a6be159a",
+    "archive-repo.conf": "2c56b04d243460559f8c2a745c62676c11d20bc31a8a5405698fca6cf59e83df",
+    "archive-server.conf": "8ca45c541bb2e7483aa3158322d856221741fb164ab55ffc743224ecd27c282a",
+    "Dockerfile.archive": "84bc13562f22b706a06372b8f745996149d8cfd64e3d321cc1c063b039c68a47",
+    "fv-full-backup.timer": "6745025c3d112ee2a5fed976a101b037cc4ef59264c29267f146ed57cd3743e6",
+    "fv-full-backup.service": "03c4b745e8d912af9ee4427c049636bd66e0c333f209454577968bbd75a71991",
+    "compose.routes.yaml": "f8af1e8ecd46a8139cd73824d3972b91cd997fafb6637ce31d4a33cf600b99d2",
+    "traffic.py": "0e7a434e7f0cb29cea8409371cdda11902ad3eede0392642f00768385392afe1",
+    "CONTINUITY.md": "4a6b7eed1334ca223e75056209403b922b1afa528d594bfe184f4216c2af3e9a",
+    "gateway.py": "a40c9bb3e207bed1b2d58b360b3be7e35ddefc7a3f5223a29b127403ebdb7376",
+    "gateway.conf.in": "972ec855de7c50f6c69be8f0d7ba966e7de3bcaaae3728e6397e93f699887120",
+    "compose.gateway.yaml": "46f0c5e1fb9e8aa87572611680c1e9f0c9e2921975d215d109a796d00686bc65",
+    "GATEWAY.md": "d3224c87dc6e9a7015ce643212a08ff79998e8e5de3782e38e90fb56174da59e"
+  },
+  "live": false,
+  "deployed": false,
+  "native_rebuilt": false
+}

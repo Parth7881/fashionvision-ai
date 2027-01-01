@@ -1,0 +1,86 @@
+{
+  "request": 784,
+  "scope": "pre-live software audit, no deployment",
+  "registry": 86,
+  "evidence": 73,
+  "missing": [
+    "CMU-Perceptual-Computing-Lab/openpose",
+    "TheUnknown550/MediaPipe-Jumping-Jack-Pi-friendly",
+    "anchore/syft",
+    "davidpagnon/Sports2D",
+    "facebookresearch/pifuhd",
+    "in-toto/attestation",
+    "microsoft/playwright",
+    "nginx/nginx",
+    "open-mmlab/mmpose",
+    "opencv/opencv_extra",
+    "pgbackrest/pgbackrest",
+    "prometheus/alertmanager",
+    "tauri-apps/binary-releases"
+  ],
+  "direct_passes": {
+    "registered": 19,
+    "outfit_service": 15,
+    "try_on": 23,
+    "staff_setup": 7,
+    "receiving": 11,
+    "test_release": 6,
+    "test_native": 12,
+    "test_approval": 12,
+    "test_release_package-retry": 4,
+    "test_witness": 6,
+    "test_switch": 8
+  },
+  "routes": {
+    "guest": {
+      "rules": 7,
+      "green": true,
+      "try_on": false,
+      "staff": false
+    },
+    "account": {
+      "rules": 21,
+      "green": true,
+      "try_on": false,
+      "staff": false
+    }
+  },
+  "receipt_checks": {
+    "300": "accepted",
+    "301": "refused"
+  },
+  "approval_pins": [
+    "compatibility",
+    "context",
+    "image",
+    "inventory",
+    "native",
+    "plan",
+    "previous"
+  ],
+  "architecture": {
+    "total": 24,
+    "error": "test_evidence_drift"
+  },
+  "contracts": {
+    "openapi": 9,
+    "node_passed": 31
+  },
+  "log_sha256": {
+    "audit784-contract.log": "867c2335571f149b57082a68da8090b8c8124a46fd197d61f4d2bf21d2f5fb72",
+    "audit784-contractOnly.log": "df61836380d24a64728680bcb442c78a3dc1498607123893de9ce4dd3e8d5d38",
+    "audit784-monitor.log": "0b707b3c595a204a0d4e40aa5fa42d6c6f46e6d30ed36c5dc076b60ba899731c",
+    "audit784-outfit_service.log": "aa1fb1aa6c08bbe24c72ebf66971f5d9b500c8cc006d5fc56df3e42643715d36",
+    "audit784-receiving.log": "d3c25b6826b14f41c03c5e7d19430b8ab3595bb0dbb7ec368ce7fc85e5a54cd8",
+    "audit784-registered.log": "df7d67b46b9c66c0266d146821ded9f587cce29e4a7d6dc548b2ddf2f9348a01",
+    "audit784-staff_setup.log": "32ff917cd6ff41b0c890546d34a92901b305addb03e29d848ef40338366c48b0",
+    "audit784-test_approval.log": "a326dab49c24cbf313d60b7ec9bc2de934cb1321a21b858e16a9343e5452628e",
+    "audit784-test_native.log": "32e80d42b783de6a0e82857a5f09409dce6cd8359f3b3935b8cf59692b33975b",
+    "audit784-test_release.log": "0b4494371fb704b6811453a0ef6008be1444c735678011f4f8ef3081e07f89e4",
+    "audit784-test_release_package-retry.log": "579f4a8b397126117528dc0e9cd8ef2a357195e3f04fc359a5a1a404c48e6923",
+    "audit784-test_release_package.log": "5de2bc7dcb90888deb2500314d48b695863f637aea8df6f8de554e9d3949a824",
+    "audit784-test_switch.log": "f0f6c4c8f61892db12d5d0b3c28e1d526d476ad518eb6bf6b7b124e42cb57a31",
+    "audit784-test_witness.log": "12379f689c5f4f2b7a6e76bfcc1adb4207e609fe35db98be8c322e4b1602a2fe",
+    "audit784-try_on.log": "68be58b9515f8d19b87ca214db5cd801d76e9ec91b12fe56053ccea5ad76030a"
+  }
+}

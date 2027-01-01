@@ -1,0 +1,18 @@
+[Unit]
+Description=Independently check recovery receipt age and contents
+RequiresMountsFor=/srv/fv/witness /srv/fv/custody
+AssertPathIsMountPoint=/srv/fv/witness
+AssertPathIsMountPoint=/srv/fv/custody
+
+[Service]
+Type=oneshot
+User=fv-observer
+EnvironmentFile=/etc/fv/source.env
+ExecStart=/opt/fv/venv/bin/python -B /opt/fv/ops/custody.py --source ${FV_SOURCE} --root /srv/fv/witness --custody /srv/fv/custody --public /etc/fv/witness.pub
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ReadOnlyPaths=/srv/fv/witness /srv/fv/custody
+TimeoutStartSec=25s

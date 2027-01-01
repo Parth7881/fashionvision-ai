@@ -93,6 +93,7 @@ def run(image, archive):
             "archive-repo.conf",
             "archive.sh",
             "pitr.py",
+            "custody.py",
             "witness.py",
             "recovery.py",
         ):
@@ -118,47 +119,90 @@ def run(image, archive):
             )
         )
 
-        def client(action, source, pin):
+        import custody
+
+        store = root / "independent"
+        store.mkdir()
+        (store / "pin").write_text("0" * 64)
+        approved = root / "attestation"
+        approved.mkdir()
+        independent = Ed25519PrivateKey.generate()
+        (root / "private").write_bytes(independent.private_bytes_raw())
+        (root / "authority").write_bytes(independent.public_key().public_bytes_raw())
+
+        def client(action, source, pin=None, *, grant=None, late=False, reject=False):
+            publishing = action == "publish"
+            validation = ["--custody", "/independent"] if publishing else ["--pin", pin]
+            if grant:
+                validation += [
+                    "--custody",
+                    "/independent",
+                    "--incident",
+                    "/attestation",
+                    "--authority",
+                    "/independent.pub",
+                    "--incident-pin",
+                    grant,
+                ]
+            entry = ["/ops/pitr.py"]
+            if late:
+                entry = [
+                    "-c",
+                    (
+                        "import time,runpy,sys;sys.path.insert(0,'/ops');"
+                        "clock=time.time;time.time=lambda:clock()+600;"
+                        "runpy.run_path('/ops/pitr.py',run_name='__main__')"
+                    ),
+                ]
             info = archive_command("info")
-            return json.loads(
-                docker(
-                    "run",
-                    "--rm",
-                    "--pull=never",
-                    "--network",
-                    "container:" + name,
-                    "--no-healthcheck",
-                    "--read-only",
-                    "--cap-drop=ALL",
-                    "--security-opt=no-new-privileges",
-                    "-i",
-                    "-v",
-                    f"{ops}:/ops:ro",
-                    "-v",
-                    f"{receipts}:/receipts" + ("" if action == "issue" else ":ro"),
-                    "-v",
-                    f"{public}:/public:ro",
-                    *(["-v", f"{signing}:/signer:ro"] if action == "issue" else []),
-                    image,
-                    "python",
-                    "-B",
-                    "/ops/pitr.py",
-                    action,
-                    "--root",
-                    "/receipts",
-                    "--public",
-                    "/public",
-                    "--key",
-                    "/receipts/journal",
-                    "--source",
-                    source,
-                    "--pin",
-                    pin,
-                    *(["--db", "/receipts/db"] if action != "verify" else []),
-                    *(["--signing", "/signer"] if action == "issue" else []),
-                    data=info,
-                )
+            result = docker(
+                "run",
+                "--rm",
+                "--pull=never",
+                "--network",
+                "container:" + name,
+                "--no-healthcheck",
+                "--read-only",
+                "--cap-drop=ALL",
+                "--security-opt=no-new-privileges",
+                "-i",
+                "-v",
+                f"{ops}:/ops:ro",
+                "-v",
+                f"{receipts}:/receipts" + ("" if publishing else ":ro"),
+                "-v",
+                f"{store}:/independent" + ("" if publishing else ":ro"),
+                "-v",
+                f"{approved}:/attestation:ro",
+                "-v",
+                f"{root / 'authority'}:/independent.pub:ro",
+                "-v",
+                f"{public}:/public:ro",
+                *(["-v", f"{signing}:/signer:ro"] if publishing else []),
+                image,
+                "python",
+                "-B",
+                *entry,
+                action,
+                "--root",
+                "/receipts",
+                "--public",
+                "/public",
+                "--key",
+                "/receipts/journal",
+                "--source",
+                source,
+                *validation,
+                *(["--db", "/receipts/db"] if action != "verify" else []),
+                *(["--signing", "/signer"] if publishing else []),
+                data=info,
+                negative=reject,
             )
+            if reject:
+                if b"Recovery validation failed" not in result:
+                    raise AssertionError("Wrong rejection")
+                return None
+            return json.loads(result)
 
         def new():
             docker(
@@ -269,7 +313,20 @@ def run(image, archive):
             source = query(
                 "SELECT system_identifier::text||'/'||current_database() FROM pg_control_system()"
             )
-            pin = client("issue", source, "0" * 64)["pin"]
+            first = client("publish", source)["pin"]
+            visit, owner, op = (str(uuid4()) for _ in range(3))
+            query(f"""INSERT INTO fv.customer_identity VALUES ('{owner}','fixture',gen_random_uuid());
+                INSERT INTO fv.customer_visit(id,owner_id,branch,presentation,collection,category,pairing_epoch)
+                SELECT '{visit}','{owner}',id,'{{}}','generated','fixture',1 FROM fv.store;""")
+            pin = client("publish", source)["pin"]
+            if first == pin or (store / "pin").read_text() != pin:
+                raise AssertionError("External pin did not advance")
+            custody.probe(receipts, store, signer.public_key(), source)
+            removed = json.loads(
+                query(f"""DELETE FROM fv.customer_visit WHERE id='{visit}';
+                INSERT INTO fv.customer_deletion VALUES ('{visit}','{owner}','{op}',clock_timestamp());
+                SELECT json_agg(json_build_array(id,owner_id,operation,removed_at)) FROM fv.customer_deletion;""")
+            )
             d = client("verify", source, pin)
             query(
                 "DELETE FROM fv.store WHERE name='committed-before-point'; INSERT INTO fv.store(name) VALUES ('after-point');"
@@ -281,6 +338,7 @@ def run(image, archive):
             print(
                 "Receipt verified, later transaction committed and archived", flush=True
             )
+            incident_at = int(time.time())
             window = round(time.time() - d["at"], 2)
             print(
                 "Seconds from signed recovery point to simulated loss",
@@ -289,8 +347,50 @@ def run(image, archive):
             )
             docker("rm", "-fv", name)
             start = time.monotonic()
+            report = root / "fenced"
+            report.write_text(
+                json.dumps(
+                    {
+                        "source": source,
+                        "pin": pin,
+                        "incident": incident_at,
+                        "through": int(time.time()),
+                        "removed": removed,
+                        "writers_fenced": True,
+                        "complete": True,
+                    }
+                )
+            )
+            grant = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    HERE / "attest_incident.py",
+                    "--root",
+                    receipts,
+                    "--custody",
+                    store,
+                    "--source",
+                    source,
+                    "--public",
+                    public,
+                    "--key",
+                    receipts / "journal",
+                    "--signing",
+                    root / "private",
+                    "--fenced-report",
+                    report,
+                    "--out",
+                    approved,
+                ],
+                check=True,
+                capture_output=True,
+                timeout=15,
+                text=True,
+            ).stdout.strip()
             new()
-            d = client("verify", source, pin)
+            client("verify", source, pin, late=True, reject=True)
+            d = client("verify", source, pin, grant=grant, late=True)
             restore = ("restore", d["backup"], d["point"], d["wal"])
             # Interfere with the disposable repository only. Prove the exact segment matters.
             vault(
@@ -324,7 +424,18 @@ def run(image, archive):
                 time.sleep(0.25)
             if query("SELECT name FROM fv.store") != "committed-before-point":
                 raise AssertionError("Wrong restore point")
-            result = client("reconcile", source, pin)
+            (approved / "history").rename(approved / "held")
+            client("reconcile", source, pin, grant=grant, late=True, reject=True)
+            if query("SELECT pg_get_wal_replay_pause_state()") != "paused":
+                raise AssertionError("Missing history resumed replay")
+            (approved / "held").rename(approved / "history")
+            result = client("reconcile", source, pin, grant=grant, late=True)
+            if result["replayed"] != 1:
+                raise AssertionError("Post-checkpoint deletion not replayed")
+            print(
+                "Clock +600s, missing history refused, one later deletion applied",
+                flush=True,
+            )
             if not result["sealed"] or result["lsn"] != d["lsn"]:
                 raise AssertionError("Unsafe recovery")
             refusal = script("psql -X -h /tmp -d postgres -c 'select 1'", negative=True)

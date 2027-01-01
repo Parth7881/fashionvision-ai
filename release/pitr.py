@@ -2,11 +2,13 @@
 
 import argparse
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
 from uuid import uuid4
 
+import custody
 import psycopg
 import recovery
 import witness
@@ -105,8 +107,11 @@ def checkpoint(db, root, info, journal_key, signer, public, previous, source):
     return witness.issue(root, record, signer, public, previous, int(time.time()))
 
 
-def evidence(root, pin, public, source, journal_key, info):
-    d = witness.read(root, pin, public, source, int(time.time()))
+def evidence(root, pin, public, source, journal_key, info, incident=None):
+    if incident is None:
+        d = witness.read(root, pin, public, source, int(time.time()))
+    else:
+        d, report = incident.open(root, pin, public, source, journal_key)
     (base,) = [b for b in base_info(info, source) if b["label"] == d["backup"]]
     check(
         base["timestamp"]["stop"] == d["base"]
@@ -118,13 +123,22 @@ def evidence(root, pin, public, source, journal_key, info):
         )
     )
     check(proof["source"] == source and proof["point"] == d["point"])
+    if incident is not None:
+        existing = custody.rows(proof["removed"], report["through"])
+        approved = custody.rows(report["removed"], report["through"])
+        check(existing.items() <= approved.items())
+        proof["removed"] = report["removed"]
     return d, proof
 
 
-def reconcile(db, root, pin, public, source, journal_key, info):
+def reconcile(db, root, pin, public, source, journal_key, info, incident=None):
     """Only on an isolated restore with no clients, no outbound traffic and archiving disabled."""
     recovery.guard(db)
-    d, proof = evidence(root, pin, public, source, journal_key, info)
+
+    def verified():
+        return evidence(root, pin, public, source, journal_key, info, incident)
+
+    d, proof = verified()
     with psycopg.connect(**db, autocommit=True) as c:
         check(recovery.origin(c) == source)
         check(
@@ -138,7 +152,7 @@ def reconcile(db, root, pin, public, source, journal_key, info):
         )
         with c.transaction():
             check(recovery.ledger(c) == proof["ledger"])
-        witness.read(root, pin, public, source, int(time.time()))
+        check(verified() == (d, proof))
         c.execute("SELECT pg_wal_replay_resume()")
         deadline = time.monotonic() + 30
         while c.execute("SELECT pg_is_in_recovery()").fetchone()[0]:
@@ -161,14 +175,14 @@ def reconcile(db, root, pin, public, source, journal_key, info):
                 ).fetchone()
             )
         with c.transaction():
-            replayed = recovery.quarantine(c, proof)
             check(recovery.ledger(c) == proof["ledger"])
+            replayed = recovery.quarantine(c, proof, verify_remaining=True)
             check(
                 c.execute(
                     "SELECT NOT datallowconn FROM pg_database WHERE datname=current_database()"
                 ).fetchone()[0]
             )
-        witness.read(root, pin, public, source, int(time.time()))
+        check(verified() == (d, proof))
     return {"sealed": True, "replayed": replayed, "lsn": d["lsn"]}
 
 
@@ -181,38 +195,77 @@ def main():
 
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="action", required=True)
-    for action in ("issue", "verify", "reconcile"):
+    for action in ("issue", "publish", "verify", "reconcile"):
         cmd = commands.add_parser(action)
         for name in ("root", "public", "key"):
             cmd.add_argument("--" + name, required=True, type=Path)
         cmd.add_argument("--source", required=True)
-        cmd.add_argument("--pin", required=True)
+        if action == "publish":
+            cmd.add_argument("--custody", type=Path, required=True)
+            cmd.add_argument("--archive-info", action="store_true")
+        else:
+            cmd.add_argument("--pin", required=True)
+        if action in ("verify", "reconcile"):
+            cmd.add_argument("--custody", type=Path)
+            cmd.add_argument("--incident", type=Path)
+            cmd.add_argument("--authority", type=Path)
+            cmd.add_argument("--incident-pin")
         if action != "verify":
             cmd.add_argument("--db", required=True, type=Path)
-        if action == "issue":
+        if action in ("issue", "publish"):
             cmd.add_argument("--signing", required=True, type=Path)
     args = parser.parse_args()
     public = Ed25519PublicKey.from_public_bytes(args.public.read_bytes())
     key = args.key.read_bytes()
-    info = json.load(sys.stdin)
+    if args.action == "publish" and args.archive_info:
+        info = json.loads(
+            subprocess.run(
+                ["/usr/bin/pgbackrest", "--stanza=fv", "--output=json", "info"],
+                capture_output=True,
+                check=True,
+                timeout=15,
+            ).stdout
+        )
+    else:
+        info = json.load(sys.stdin)
     if args.action != "verify":
         db = json.loads(args.db.read_bytes())
         recovery.guard(db)
-    if args.action == "issue":
+    incident = None
+    if args.action in ("verify", "reconcile"):
+        controls = [args.custody, args.incident, args.authority, args.incident_pin]
+        if any(x is not None for x in controls):
+            check(all(controls))
+            authority = Ed25519PublicKey.from_public_bytes(args.authority.read_bytes())
+            incident = custody.Incident(
+                args.custody, args.incident, authority, args.incident_pin
+            )
+    if args.action in ("issue", "publish"):
         secret = args.signing.read_bytes()
         check(key != secret)
         signer = Ed25519PrivateKey.from_private_bytes(secret)
-        print(
-            json.dumps(
-                {
-                    "pin": checkpoint(
-                        db, args.root, info, key, signer, public, args.pin, args.source
-                    )
-                }
+
+        def issue(previous):
+            return checkpoint(
+                db, args.root, info, key, signer, public, previous, args.source
             )
-        )
+
+        if args.action == "publish":
+            pin = custody.publish(
+                args.root,
+                args.custody,
+                public,
+                args.source,
+                issue,
+                lambda new: evidence(args.root, new, public, args.source, key, info),
+            )
+        else:
+            pin = issue(args.pin)
+        print(json.dumps({"pin": pin}))
     elif args.action == "verify":
-        record, _ = evidence(args.root, args.pin, public, args.source, key, info)
+        record, _ = evidence(
+            args.root, args.pin, public, args.source, key, info, incident
+        )
         print(
             json.dumps(
                 {name: record[name] for name in ("point", "backup", "wal", "at", "lsn")}
@@ -221,7 +274,9 @@ def main():
     else:
         print(
             json.dumps(
-                reconcile(db, args.root, args.pin, public, args.source, key, info)
+                reconcile(
+                    db, args.root, args.pin, public, args.source, key, info, incident
+                )
             )
         )
 

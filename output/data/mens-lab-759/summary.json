@@ -1,0 +1,82 @@
+{
+ "products": 441,
+ "variants": 3920,
+ "import_batches": 24,
+ "garment_drafts": 1879,
+ "colours": 113,
+ "pattern": {
+  "solid": 166,
+  "checked": 51,
+  "striped": 42,
+  "embroidered": 3,
+  "printed": 39,
+  "textured": 20,
+  "unspecified": 97,
+  "graphic": 12,
+  "jacquard": 3,
+  "floral": 2,
+  "polka dot": 1,
+  "herringbone": 3,
+  "houndstooth": 2
+ },
+ "brands": {
+  "Dennison": 105,
+  "Indian Terrain": 115,
+  "Dennis Lingo": 50,
+  "Snitch": 43,
+  "The Savile Row Company": 43,
+  "Andamen": 85
+ },
+ "evidence": {
+  "chart": 267,
+  "label": 408,
+  "body": 911,
+  "garment": 1161,
+  "nominal": 1173
+ },
+ "categories": {
+  "Formal": {
+   "products": 123,
+   "variants": 1510,
+   "kinds": {
+    "shirt": 66,
+    "trousers": 35,
+    "blazer": 7,
+    "suit jacket": 15
+   },
+   "evidence": {
+    "chart": 132,
+    "label": 133,
+    "body": 72,
+    "nominal": 1173
+   },
+   "colour_count": 50
+  },
+  "Western casual": {
+   "products": 318,
+   "variants": 2410,
+   "kinds": {
+    "trousers": 24,
+    "chinos": 24,
+    "shirt": 94,
+    "jeans": 31,
+    "shorts": 6,
+    "sweatshirt": 12,
+    "sweater": 10,
+    "polo": 28,
+    "t-shirt": 21,
+    "jacket": 13,
+    "cargo": 26,
+    "jogger": 9,
+    "hoodie": 20
+   },
+   "evidence": {
+    "label": 275,
+    "body": 839,
+    "garment": 1161,
+    "chart": 135
+   },
+   "colour_count": 92
+  }
+ }
+}

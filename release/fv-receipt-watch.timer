@@ -1,0 +1,11 @@
+[Unit]
+Description=Check receipt health every 30 seconds
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=30s
+AccuracySec=1s
+Unit=fv-receipt-watch.service
+
+[Install]
+WantedBy=timers.target

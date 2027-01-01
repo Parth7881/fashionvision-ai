@@ -1,0 +1,22 @@
+[Unit]
+Description=Publish a witnessed Fashion Vision recovery checkpoint
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/srv/fv/witness /srv/fv/custody /secrets
+AssertPathIsMountPoint=/srv/fv/witness
+AssertPathIsMountPoint=/srv/fv/custody
+
+[Service]
+Type=oneshot
+User=fv-witness
+EnvironmentFile=/etc/fv/source.env
+Environment=PGBACKREST_CONFIG=/etc/fv/archive-repo.conf
+ExecStart=/opt/fv/venv/bin/python -B /opt/fv/ops/pitr.py publish --archive-info --source ${FV_SOURCE} --root /srv/fv/witness --custody /srv/fv/custody --public /etc/fv/witness.pub --signing /secrets/witness --key /secrets/journal --db /secrets/primary.json
+UMask=0027
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ReadWritePaths=/srv/fv/witness /srv/fv/custody
+TimeoutStartSec=160s

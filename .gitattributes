@@ -1,0 +1,2 @@
+# Fingerprinted release inputs must round-trip byte for byte on Windows and Linux.
+* -text

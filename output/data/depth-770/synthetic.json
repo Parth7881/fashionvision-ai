@@ -1,0 +1,84 @@
+{
+  "scope": "Synthetic chart only. Nominal diameters vs decoded span times supplied midpoint divided by 2040 mm. No human depth or fit claim.",
+  "summary": {
+    "sha256": "e28114573abb836a30c6391955f3fea390ae512245ba5e8ac8415f5b08109509",
+    "n": 8,
+    "corrected_mae_mm": 0.10370710784313175,
+    "corrected_max_mm": 0.16838235294119386,
+    "wall_only_mae_mm": 34.3125
+  },
+  "observations": [
+    {
+      "frame": 0,
+      "site": "chest",
+      "nominal_mm": 360,
+      "wall_only_mm": 405.0,
+      "midpoint_mm": 1813.0,
+      "corrected_mm": 359.93382352941177,
+      "error_mm": 0.06617647058823195
+    },
+    {
+      "frame": 0,
+      "site": "waist",
+      "nominal_mm": 300,
+      "wall_only_mm": 335.5,
+      "midpoint_mm": 1825.0,
+      "corrected_mm": 300.140931372549,
+      "error_mm": 0.14093137254900512
+    },
+    {
+      "frame": 10,
+      "site": "chest",
+      "nominal_mm": 360,
+      "wall_only_mm": 405.0,
+      "midpoint_mm": 1814.0,
+      "corrected_mm": 360.13235294117646,
+      "error_mm": 0.1323529411764639
+    },
+    {
+      "frame": 10,
+      "site": "waist",
+      "nominal_mm": 300,
+      "wall_only_mm": 335.0,
+      "midpoint_mm": 1826.0,
+      "corrected_mm": 299.8578431372549,
+      "error_mm": 0.14215686274508244
+    },
+    {
+      "frame": 20,
+      "site": "chest",
+      "nominal_mm": 260,
+      "wall_only_mm": 290.5,
+      "midpoint_mm": 1827.0,
+      "corrected_mm": 260.1683823529412,
+      "error_mm": 0.16838235294119386
+    },
+    {
+      "frame": 20,
+      "site": "waist",
+      "nominal_mm": 215,
+      "wall_only_mm": 241.5,
+      "midpoint_mm": 1816.0,
+      "corrected_mm": 214.98235294117646,
+      "error_mm": 0.017647058823541784
+    },
+    {
+      "frame": 30,
+      "site": "chest",
+      "nominal_mm": 260,
+      "wall_only_mm": 290.5,
+      "midpoint_mm": 1826.0,
+      "corrected_mm": 260.02598039215684,
+      "error_mm": 0.025980392156839116
+    },
+    {
+      "frame": 30,
+      "site": "waist",
+      "nominal_mm": 215,
+      "wall_only_mm": 241.5,
+      "midpoint_mm": 1815.0,
+      "corrected_mm": 214.8639705882353,
+      "error_mm": 0.13602941176469585
+    }
+  ]
+}

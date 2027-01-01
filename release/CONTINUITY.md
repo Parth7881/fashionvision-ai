@@ -2,6 +2,8 @@
 
 The controller assumes trusted hosts, approved immutable images, a fenced source for recovery and an operator who controls the Docker daemon. It has no authority to enable access to recovered data. The physical recovery profile and API switch are separate operations. Never use an API rollback as a database restore.
 
+See [scheduled publication, independent observation and the sealed incident path](INCIDENT.md). The default wall-clock guard below remains in force without complete independent incident evidence.
+
 ## Local verification
 
 From the project root use the same Python, wheelhouse and Docker Desktop context as [the release lane](README.md). Prepare the extra test image once with `python -B release/pipeline.py archive-image`. Only the [Dockerfile](Dockerfile.archive) goes to the builder. Rebuild and review after changing the base or package. This produces a local image, not a signed production image. The full and recheck lanes require the local image ID file and run the following checks. Replace API_ID with the immutable Linux image ID and ARCHIVE_ID with the contents of tmp/archive-image.id.

@@ -158,16 +158,22 @@ def backup(db, bin_dir, path, key):
     return seal(path, key, b"fv-logical-1", label + b"\n" + dump)
 
 
-def ledger(c):
+def ledger(c, *, exclude_deleted=False):
     hashes = {}
     c.execute("SET LOCAL TIME ZONE 'UTC'")
     for table in LEDGERS:
         h = hashlib.sha256()
         with c.cursor(name="rows") as rows:
+            where = sql.SQL("")
+            if exclude_deleted and table in ("customer_visit", "customer_piece"):
+                field = "id" if table == "customer_visit" else "visit"
+                where = sql.SQL(
+                    " WHERE NOT EXISTS (SELECT FROM pg_temp.removed r WHERE r.id=t.{})"
+                ).format(sql.Identifier(field))
             rows.execute(
                 sql.SQL(
-                    'SELECT to_jsonb(t)::text COLLATE "C" FROM fv.{} t ORDER BY 1'
-                ).format(sql.Identifier(table))
+                    'SELECT to_jsonb(t)::text COLLATE "C" FROM fv.{} t{} ORDER BY 1'
+                ).format(sql.Identifier(table), where)
             )
             for (row,) in rows:
                 h.update(row.encode() + b"\n")
@@ -190,7 +196,7 @@ def journal(db, path, key, archive_sha):
     return seal(path, key, b"fv-journal-1", json.dumps(evidence, default=str).encode())
 
 
-def quarantine(c, evidence):
+def quarantine(c, evidence, *, verify_remaining=False):
     c.execute("SET LOCAL TIME ZONE 'UTC'")
     c.execute(
         "CREATE TEMP TABLE removed (LIKE fv.customer_deletion INCLUDING INDEXES) ON COMMIT DROP"
@@ -204,6 +210,8 @@ def quarantine(c, evidence):
     if c.execute("""SELECT 1 FROM fv.customer_visit v JOIN removed r ON v.id=r.id
                     WHERE v.owner_id<>r.owner_id""").fetchone():
         raise ValueError("Conflicting deletion identity")
+    if verify_remaining:
+        expected = ledger(c, exclude_deleted=True)
     count = c.execute(
         "DELETE FROM fv.customer_visit v USING removed r WHERE v.id=r.id"
     ).rowcount
@@ -229,6 +237,8 @@ def quarantine(c, evidence):
                  UNION ALL SELECT 1 FROM fv.customer_visit v JOIN removed r ON r.id=v.id
                  UNION ALL SELECT 1 FROM fv.stock_quarantine""").fetchone():
         raise ValueError("Unresolved recovery work")
+    if verify_remaining and ledger(c) != expected:
+        raise ValueError("Unexpected changes during quarantine")
     return count
 
 

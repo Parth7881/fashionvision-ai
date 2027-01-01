@@ -91,6 +91,7 @@ def baseline():
     check(PY, "-B", "release/test_switch.py")
     check(PY, "-B", "release/test_services.py")
     check(PY, "-B", "release/test_notification_profile.py")
+    check(PY, "-B", "release/test_custody.py")
 
 
 def integrations():
@@ -275,6 +276,13 @@ def assemble(run=None):
         "recovery.py",
         "witness.py",
         "pitr.py",
+        "custody.py",
+        "attest_incident.py",
+        "fv-checkpoint.timer",
+        "fv-checkpoint.service",
+        "fv-receipt-watch.timer",
+        "fv-receipt-watch.service",
+        "INCIDENT.md",
         "archive.sh",
         "archive-repo.conf",
         "archive-server.conf",
