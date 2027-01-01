@@ -1,5 +1,7 @@
 # Fashion Vision AI
 
+[Ongoing private backups](backups/HANDOFF.md) cover reviewed commits and changed text conversations. Restore the full workspace separately with the [recovery guide](BACKUP.md).
+
 A store fitting assistant for Android, a Windows staff desk and a private customer website. The backend controls fit evidence, stock, permissions and sharing.
 
 **Start with the [eight-part project map](PROJECT_MAP.md)** to trace a fitting. For the most recent result, open the first entry in [progress](PROJECT_MEMORY/PROGRESS.md). The [Claude guide](CLAUDE.md) explains what to read, what to verify and when to stop.

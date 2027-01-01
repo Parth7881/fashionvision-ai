@@ -1,0 +1,15 @@
+#!/bin/sh
+# This checkout only. Require a command-scoped review signal, never a global toggle.
+case "$(git config --show-scope --get fashionvision.reviewed)" in
+    "command"*"yes") ;;
+    *) exit 0 ;;
+esac
+set -eu
+test "$(git symbolic-ref HEAD)" = refs/heads/main
+test "$(git rev-parse --show-toplevel)" = "C:/Users/Dhruv/Desktop/fashionvision.ai"
+actual=$(sha256sum backups/handoff.py | cut -d ' ' -f 1)
+if test "$actual" != 92c79c68dceff810d48b0fce8832646b515ec6aa41b0f5836c8aa6ea0b9e0301; then
+    echo 'Backup paused. Review the changed handoff tool before reinstalling the hook.' >&2
+    exit 1
+fi
+exec "C:/Users/Dhruv/AppData/Local/Programs/Python/Python310/python.exe" -I -B backups/handoff.py --reviewed "$(git rev-parse HEAD)"

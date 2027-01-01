@@ -1,5 +1,9 @@
 # Fashion Vision AI project continuity
 
+## Owner request 801 | Every Fashion Vision handoff
+
+At each completed project handoff follow [backups/HANDOFF.md](backups/HANDOFF.md). Refresh the visible project chat, verify changes and review outgoing commits and staged paths. Commit only reviewed project files on clean main using the command-scoped fashionvision.reviewed=yes flag on this configured machine. Verify the hook result and remote SHA. If there is no source change, the hook is unavailable or a verified commit needs retry, run the documented handoff command after review. Preserve unrelated edits and report partial transfers honestly. This covers reviewed project updates to the private owner repository and encrypted project transcript releases only. Never include raw chat or recovery keys in Git. Respect later owner restrictions.
+
 Start project work with [PROJECT_MEMORY/README.md](PROJECT_MEMORY/README.md) and [PROJECT_MEMORY/PROGRESS.md](PROJECT_MEMORY/PROGRESS.md). Check [current decisions](PROJECT_MEMORY/DECISIONS.md) against the owner's latest request. Use short Roman Hinglish in chat unless the owner requests another language. The owner is working on mobile visual design.
 
 ## Completion and next work

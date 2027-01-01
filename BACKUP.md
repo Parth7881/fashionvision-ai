@@ -1,5 +1,7 @@
 # Recover Fashion Vision AI
 
+For updates after snapshot 796 see [session backups](backups/HANDOFF.md). Monthly encrypted chat versions are separate from the 84 original recovery volumes.
+
 The Git tree is the readable project history. [Private releases](https://github.com/Parth7881/fashionvision-ai/releases) hold encrypted recovery files separately. A clone or GitHub source ZIP alone does not download release assets. Never turn this repository public. Authorized accounts and integrations can see repository contents.
 
 ## Choose the smallest recovery
