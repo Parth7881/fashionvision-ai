@@ -1,0 +1,47 @@
+{
+  "request": 792,
+  "date": "2027-01-01",
+  "scope": "Local simulations only. No service activation, offsite durability proof, release approval or live use.",
+  "tested_commit": "9e32dc0b391256ea0aeb78fc7ab9eedf47f7275a",
+  "gate_inputs": "70196a4a6cedb0be6e37ecb2e08b40d938c5cb8a9c4ccd05ded13496e208731e",
+  "source_bundle_restore": {
+    "identical_files": 1520,
+    "release_inputs_match_with_provisioned_dependencies": true
+  },
+  "baseline": 99,
+  "includes_custody": 14,
+  "node": 31,
+  "api_contracts": 9,
+  "web_build": "passed",
+  "witness": 6,
+  "logical_recovery": 2,
+  "required_backend": [
+    19,
+    23,
+    15,
+    7,
+    11
+  ],
+  "systemd": "252 static verification of four 0644 units, executable stand-in, no activation",
+  "exercise": [
+    "Full backup and WAL checks passed",
+    "Receipt verified, later transaction committed and archived",
+    "Seconds from signed recovery point to simulated loss 4.84",
+    "WAL check error categories []",
+    "Restore rejected absent WAL",
+    "WAL check error categories [b'ERROR: [042]', b'cipher']",
+    "Restore rejected damaged WAL",
+    "Clock +600s, missing history refused, one later deletion applied",
+    "PITR exact ledger, 1 expected row, 0 later rows, database sealed restore_seconds 7.89 including_faults_seconds 16.53"
+  ],
+  "clock_offset_seconds_simulated": 600,
+  "external_authority": "synthetic independent signer and generated history",
+  "local_log_sha256": {
+    "baseline": "5b102b6aa122dfb92b7c7ecf0690fb0f0457917a25a6f4fea200ce6e49b500cb",
+    "witness": "f8e2ffc45c1223530d5b379d76fbca2ec94601cc1d69c5842eea4fda6caa5084",
+    "recovery": "5c6219ba3b049e3d7471f57617d3f626f3f69843801165d539799d6baca13902",
+    "regressions": "230c4fa077c93c5767304e889040f02361bca4594232940d8812a0f96c0f3b85",
+    "units": "9dabf60e3df8914f72d904ddc5ddd8e9a0667ae50b5a89cd379d83ea1d3c1415",
+    "pitr": "f4aa3cf2fc7ad2d592e28b48f60d19e5e3d4c91115699555fadcd20a7713755c"
+  }
+}

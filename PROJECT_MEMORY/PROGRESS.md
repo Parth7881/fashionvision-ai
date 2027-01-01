@@ -1,5 +1,7 @@
 # Development status · 1 January 2027
 
+1 January | [792 | Source history and P8.03-A](work/2027-01-01-792-recovery.md). Item 6 locally addressed. Six of six groups from [784](work/2026-12-30-784-audit.md) now have local implementation and evidence. The sealed PostgreSQL drill rejected absent and damaged WAL and missing history, then applied a later deletion under simulated +600 s delay. See [checks](../output/data/recovery-792/verification.json). No timer activation, live test or deployment. Git snapshots and private conversation export are separate. Private GitHub repo created, empty on read-back. Automatic approval review blocked the broad push. Next only after informed owner approval verify ownership and scope, then private upload and read-back if permitted. No live start. Hardware-specific P2.1 integration still needs a sensor decision outside this audit.
+
 1 January | [791 | Save timing](work/2027-01-01-791-timing.md). Clarification only. P8.03-A remains next on START per [789](work/2027-01-01-789-routing.md).
 
 1 January | [790 | P8.02 local file index](work/2027-01-01-790-storage.md). Checked saved approval inputs and all five log digests against 789. No new implementation, live test or deployment. Five of six audit groups locally addressed. Next on START remains item 6, P8.03-A, as scoped in [789](work/2027-01-01-789-routing.md). No owner action.

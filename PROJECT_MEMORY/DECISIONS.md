@@ -1,5 +1,11 @@
 # Decisions · 12 December 2026
 
+## Source history and sealed incident recovery | 1 January 2027 | request 792
+
+The owner requested private Git and GitHub storage. The first Git commit snapshots pre-existing local work. Keep the repository private. Do not publish raw conversations, credentials, private captures, local environments or unreviewed datasets. Preserve code, architecture, work notes and selected evidence in explicit commits. Local commits, private conversation refreshes, offline bundles and verified remote replication are separate operations. The remote push was blocked by automatic review. No external copy of these commits has been confirmed.
+
+The [incident procedure](../release/INCIDENT.md) adds an external pin, an independent health probe and a distinct attestation authority. Keep normal wall-clock expiry. An independently established time of loss can authorize only isolated recovery with complete deletion coverage through the final writer fence. Missing or conflicting evidence stops the operation. No command reopens service.
+
 ## Production alert routing | 1 January 2027 | request 789
 
 Use the independently pinned release environment for the full monitoring profile. Only production and the existing store-prod policy alias select production. Staging stays isolated. Unknown identifiers require explicit review. Separate receiver DNS, secrets, network and notification history. Compare the mounted monitoring, rule and delivery files before the managed switch and at commit. See the [delivery guide](../release/DELIVERY.md). An isolated delivery exercise gives no authority to send a real notification.
