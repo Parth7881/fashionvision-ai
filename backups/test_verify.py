@@ -73,6 +73,23 @@ class ArchiveCheck(unittest.TestCase):
         }
         repo = {"private": True, "id": 1520232814}
         release = {"tag_name": "fixture", "draft": True}
+        pending = good | {"state": "starter", "name": "08-build-001.zip.gpg"}
+        with patch.object(verify, "api", side_effect=[repo, release, [good, pending]]):
+            self.run_check("--github", "--group", "01")
+        with (
+            patch.object(verify, "api", side_effect=[repo, release, [good, pending]]),
+            self.assertRaises(ValueError),
+        ):
+            self.run_check("--github")
+        with (
+            patch.object(
+                verify,
+                "api",
+                side_effect=[repo, release, [good | {"state": "starter"}]],
+            ),
+            self.assertRaises(ValueError),
+        ):
+            self.run_check("--github", "--group", "01")
         for batch in ([good], [], [good | {"digest": None}], [good | {"size": 100}]):
             with patch.object(verify, "api", side_effect=[repo, release, batch]):
                 if batch == [good]:

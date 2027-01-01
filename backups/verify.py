@@ -63,7 +63,7 @@ def api(path):
     return json.loads(proc.stdout)
 
 
-def remote(data):
+def remote(data, group=None):
     repo = api("")
     if repo["id"] != 1520232814 or repo["private"] is not True:
         raise ValueError("Expected the original private repository")
@@ -77,6 +77,8 @@ def remote(data):
         batch = api(f"/releases/{release_id}/assets?per_page=100&page={page}")
         for item in batch:
             name = item["name"]
+            if group is not None and not name.startswith(group + "-"):
+                continue
             if name in assets or item["state"] != "uploaded":
                 raise ValueError("Duplicate or unfinished remote asset")
             assets[name] = (
@@ -103,7 +105,7 @@ def main():
         expected = {k: v for k, v in expected.items() if k[:2] == args.group}
         if not expected:
             cli.error("Unknown group")
-    actual = remote(data) if args.github else {}
+    actual = remote(data, args.group) if args.github else {}
     failed = []
     for name, row in expected.items():
         got = actual.get(name) if args.github else local(args.directory, name)
