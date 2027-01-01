@@ -1,5 +1,19 @@
 # Fashion Vision AI
 
+A store fitting assistant for Android, a Windows staff desk and a private customer website. The backend controls fit evidence, stock, permissions and sharing.
+
+**Start with the [eight-part project map](PROJECT_MAP.md)** to trace a fitting. For the most recent result, open the first entry in [progress](PROJECT_MEMORY/PROGRESS.md). The [Claude guide](CLAUDE.md) explains what to read, what to verify and when to stop.
+
+| If you need to… | Open |
+| --- | --- |
+| Understand a change | [Decisions](PROJECT_MEMORY/DECISIONS.md) and [dated evidence](PROJECT_MEMORY/work) |
+| Check the last engineering audit | [Scope](PROJECT_MEMORY/work/2026-12-30-784-audit.md) and [recovery results](PROJECT_MEMORY/work/2027-01-01-792-recovery.md) |
+| Recover project files | [Backup and recovery](BACKUP.md) and [private releases](https://github.com/Parth7881/fashionvision-ai/releases) |
+
+**Release status**  Local verification is recorded per task. The physical depth setup, garment fit evidence and deployment still require separate decisions. No camera, live test or release is authorized by opening this repository.
+
+## Component guides
+
 Start at [current status and handoffs](PROJECT_MEMORY/PROGRESS.md), [design decisions](PROJECT_MEMORY/DECISIONS.md) and [architecture](ARCHITECTURE.md). The [build plan](PLANS.md) and [production contracts](architecture/production/README.md) describe responsibilities across the eight parts.
 
 | Area | Runbook |
@@ -25,4 +39,4 @@ git -C NEW_WORKSPACE fsck --full
 git -C NEW_WORKSPACE log -1 --oneline
 ```
 
-Do not use Git for live database backups, raw conversation history or private keys. Never infer a successful deployment, external replication or live accuracy from passing local tests.
+Keep live database backups, plaintext chat and private keys out of the Git tree. The encrypted workspace recovery volumes are separate release assets. Never infer a successful deployment, external replication or live accuracy from passing local tests.

@@ -1,5 +1,11 @@
 # Development status · 1 January 2027
 
+1 January | [797 | Coverage](work/2027-01-01-797-coverage.md) and [796 | Backup and Claude handoff](work/2027-01-01-796-backup.md). All 84 encrypted volumes locally prepared. GitHub transfer in progress. Use the [manifest](../backups/796/manifest.json) for independent checks. No deployment or live test. Owner keeps the recovery key offline. Next record remote verification.
+
+1 January | [795 | Backup coverage](work/2027-01-01-795-coverage.md) and [794 | Chat location](work/2027-01-01-794-chat.md). Local inventory only. Remote unchanged. Next review restore dependencies when requested.
+
+1 January | [793 | Private GitHub replication verified](work/2027-01-01-793-github.md). Supersedes the upload blocker at 792. Owner confirmed the account and authorized the reviewed snapshot. Private main at 493c426, three commits, 1,522 files byte-identical on a fresh GitHub clone. Release fingerprint matched. Zero transfer tasks pending. No continuous sync, deployment or live test. Verification note and this entry stay local until the next separately authorized backup. No owner action.
+
 1 January | [792 | Source history and P8.03-A](work/2027-01-01-792-recovery.md). Item 6 locally addressed. Six of six groups from [784](work/2026-12-30-784-audit.md) now have local implementation and evidence. The sealed PostgreSQL drill rejected absent and damaged WAL and missing history, then applied a later deletion under simulated +600 s delay. See [checks](../output/data/recovery-792/verification.json). No timer activation, live test or deployment. Git snapshots and private conversation export are separate. Private GitHub repo created, empty on read-back. Automatic approval review blocked the broad push. Next only after informed owner approval verify ownership and scope, then private upload and read-back if permitted. No live start. Hardware-specific P2.1 integration still needs a sensor decision outside this audit.
 
 1 January | [791 | Save timing](work/2027-01-01-791-timing.md). Clarification only. P8.03-A remains next on START per [789](work/2027-01-01-789-routing.md).

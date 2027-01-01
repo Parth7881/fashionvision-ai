@@ -1,5 +1,9 @@
 # Decisions · 12 December 2026
 
+## Authorized encrypted project backup | 1 January 2027 | requests 796 and 797
+
+The owner expanded the private remote backup scope to the entire project directory, including conversation text and previously ignored files. Preserve the current reviewed source, AI handoff and recovery inventory in Git. Store the additional snapshot as independently encrypted private release assets. No decryption key, plaintext chat, private measurement or credentials in source control. This one-time backup does not enable continuous sync, change the owner of implementation work or authorize automatic execution of recovered inputs. The [restore procedure](../BACKUP.md) describes boundaries, recovery and checks. The private repository alone does not replace separate key custody.
+
 ## Source history and sealed incident recovery | 1 January 2027 | request 792
 
 The owner requested private Git and GitHub storage. The first Git commit snapshots pre-existing local work. Keep the repository private. Do not publish raw conversations, credentials, private captures, local environments or unreviewed datasets. Preserve code, architecture, work notes and selected evidence in explicit commits. Local commits, private conversation refreshes, offline bundles and verified remote replication are separate operations. The remote push was blocked by automatic review. No external copy of these commits has been confirmed.
