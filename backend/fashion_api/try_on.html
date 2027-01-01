@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shirt preview · Fashion Vision</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f8f5f0;
+        color: #29221d;
+        margin: 0;
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        margin: auto;
+        max-width: 34rem;
+        padding: 1.5rem 1.3rem 3rem;
+      }
+      header {
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        font-size: 0.78rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid #ccc2b6;
+      }
+      h1 {
+        font:
+          normal 2rem/1.18 Georgia,
+          serif;
+        margin-bottom: 0.65rem;
+      }
+      p {
+        margin: 0.75rem 0;
+      }
+      strong {
+        font-size: 2rem;
+        letter-spacing: 0.2em;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        max-width: 100%;
+        min-height: 48px;
+      }
+      select,
+      button {
+        width: 100%;
+        border-radius: 0.8rem;
+        padding: 0.65rem;
+        border: 1px solid #645549;
+        background: white;
+        color: inherit;
+      }
+      button {
+        margin-top: 0.65rem;
+        font-weight: 650;
+      }
+      #start {
+        color: white;
+        background: #332419;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      input[type="file"] {
+        padding: 0.6rem 0;
+      }
+      input[type="checkbox"] {
+        width: 1.3rem;
+        min-height: 1.3rem;
+        flex-shrink: 0;
+      }
+      label {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin: 0.6rem 0;
+      }
+      img {
+        display: block;
+        margin: 1rem auto;
+        max-height: 54vh;
+        max-width: 100%;
+        border-radius: 1rem;
+      }
+      #tee {
+        max-height: 22vh;
+      }
+      small {
+        display: block;
+        color: #67564b;
+        font-size: 0.88rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :focus-visible {
+        outline: 3px solid #007865;
+        outline-offset: 3px;
+      }
+    </style>
+    <script defer src="/try-on/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>FASHION VISION</header>
+      <h1 id="title">Connect your phone</h1>
+      <p id="status" role="status">Checking this one-time code…</p>
+      <strong id="match"></strong>
+      <form hidden id="form">
+        <label for="look">Choose a shirt</label
+        ><select id="look"></select>
+        <img id="tee" alt="Exact catalogue shirt" />
+        <label for="file">Choose a front photo</label
+        ><small
+          >One adult, fully clothed, arms clear, plain background. JPEG or PNG
+          up to 7 MB. No other people.</small
+        >
+        <input required type="file" id="file" accept="image/png,image/jpeg" />
+        <label
+          ><input type="checkbox" required id="agree" /><span id="terms"></span
+        ></label>
+        <small
+          >Stop requests withdrawal here. A sent photo cannot be recalled. FASHN
+          may keep results for up to 60 minutes and retains request records. You
+          can skip this step.</small
+        >
+        <button id="start" disabled>Allow and generate preview</button>
+      </form>
+      <img id="result" hidden alt="AI illustration of this shirt" />
+      <button id="close" type="button">Stop and clear</button>
+    </main>
+  </body>
+</html>

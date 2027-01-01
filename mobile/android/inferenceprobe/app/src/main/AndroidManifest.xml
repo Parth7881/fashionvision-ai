@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-only Gap G3 inference probe.
+  Deliberately empty of permissions, activities, services, receivers and
+  providers. The instrumentation targets this same debug package; the runtime
+  asserts that zero permissions are requested before loading any model.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      litert-api:2.3.0 (Google Maven) declares FOREGROUND_SERVICE and
+      FOREGROUND_SERVICE_DATA_SYNC for AiPack downloads, which this probe does
+      not use. Removed at merge per developer.android.com/build/manage-manifests;
+      the runtime zero-permission assertion stays as the authoritative check.
+    -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+        tools:node="remove" />
+
+    <application
+        android:allowBackup="false"
+        android:hasCode="true"
+        android:label="FV G3 inference probe" />
+
+    <instrumentation
+        android:name="ai.fashionvision.inferenceprobe.ProbeInstrumentation"
+        android:label="FV G3 LiteRT raw submodel probe"
+        android:targetPackage="${applicationId}" />
+
+</manifest>

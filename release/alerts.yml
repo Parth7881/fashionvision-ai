@@ -1,0 +1,59 @@
+groups:
+  - name: notification_health
+    rules:
+      - alert: DeliveryUnavailable
+        expr: up{job="delivery"} == 0 or absent(up{job="delivery"}) or alertmanager_config_last_reload_successful{job="delivery"} == 0
+        for: 30s
+        labels: {severity: page}
+      - alert: DeliveryRequestsFailed
+        expr: |
+          sum(increase(alertmanager_notification_requests_failed_total{job="delivery",integration="webhook"}[5m])) > 0
+          or sum(increase(alertmanager_notifications_failed_total{job="delivery",integration="webhook"}[5m])) > 0
+          or sum((alertmanager_notification_requests_failed_total{job="delivery",integration="webhook"} > 0) unless alertmanager_notification_requests_failed_total{job="delivery",integration="webhook"} offset 5m) > 0
+        labels: {severity: page}
+  - name: service
+    rules:
+      - alert: PreviewWatchStalled
+        expr: fv_preview_watch_stale{job="fv"} > 0 or (up{job="fv"} == 1 unless on(job,instance) fv_preview_watch_stale{job="fv"})
+        for: 30s
+        labels: {severity: page}
+      - alert: PreviewUnhealthy
+        expr: fv_preview_unhealthy > 0 or fv_preview_wrong_build > 0 or fv_preview_overdue > 0 or fv_preview_unsettled > 0 or fv_preview_unverified_removal > 0 or fv_preview_slow > 0
+        for: 30s
+        labels: {severity: page}
+      - alert: StockWatchStalled
+        expr: fv_stock_watch_stale{job="fv"} > 0 or (up{job="fv"} == 1 unless on(job,instance) fv_stock_watch_stale{job="fv"})
+        for: 30s
+        labels: {severity: page}
+      - alert: StockAuditOverdue
+        expr: fv_stock_audit_overdue > 0
+        for: 30s
+        labels: {severity: page}
+      - alert: StockQuarantined
+        expr: fv_stock_held > 0
+        for: 30s
+        labels: {severity: page}
+      - alert: ScrapeFailed
+        expr: up{job="fv"} == 0 or absent(up{job="fv"})
+        for: 1m
+        labels: {severity: page}
+      - alert: DatabaseNotReady
+        expr: fv_ready == 0
+        for: 30s
+        labels: {severity: page}
+      - alert: CleanupStalled
+        expr: fv_expiry_stale > 0 or fv_expiry_oldest_seconds > 120
+        for: 1m
+        labels: {severity: page}
+      - alert: RequestsFailing
+        expr: increase(fv_errors_total[5m]) >= 3 and rate(fv_errors_total[5m]) / rate(fv_requests_total[5m]) > 0.05
+        for: 2m
+        labels: {severity: page}
+      - alert: SlowRequests
+        expr: increase(fv_requests_total[5m]) >= 20 and rate(fv_slow_total[5m]) / rate(fv_requests_total[5m]) > 0.1
+        for: 2m
+        labels: {severity: warn}
+      - alert: NearCapacity
+        expr: fv_inflight >= 24
+        for: 2m
+        labels: {severity: warn}

@@ -1,0 +1,336 @@
+{
+  "cases": [
+    {
+      "baseline": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "case": "neutral",
+      "challenger": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "policy": "744056a9268f62ce4155757c9746085ef57ad7d699e1b63d5ba7eb1633441472",
+      "request": "shirt",
+      "snapshot": "f4b7b0c86a34747992f03cbb3eeddd504989e819f57c9131bddd6dbe123e13b9",
+      "target": [
+        1,
+        3
+      ]
+    },
+    {
+      "baseline": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "case": "curated",
+      "challenger": [
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "policy": "fefa08f2ae980aa0e3d701d286c419126acda9015dd69d57025385f558bec6f4",
+      "request": "shirt",
+      "snapshot": "f4b7b0c86a34747992f03cbb3eeddd504989e819f57c9131bddd6dbe123e13b9",
+      "target": [
+        2,
+        4
+      ]
+    },
+    {
+      "baseline": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "case": "reverse",
+      "challenger": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "policy": "a3e7a7076a78bb9fdb3072e35938d95519808fe8e474a63c42da25099fb38fc1",
+      "request": "trousers",
+      "snapshot": "fe53360cb95ec7c416cde683ae3307a28585133cc785bbf9810076d882865c40",
+      "target": [
+        3,
+        2
+      ]
+    },
+    {
+      "baseline": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "case": "set",
+      "challenger": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "policy": "d5cda265ae4e22f1f170a26b2009bfba0b07035a81a50186cc4f83b165f6b4e3",
+      "request": "full_set",
+      "snapshot": "a217e221a0af4d131e260c1efbc7d16758c469c776b6b5476e8b22b4fb6d2bf4",
+      "target": [
+        1,
+        4
+      ]
+    },
+    {
+      "baseline": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "case": "explicit",
+      "challenger": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "policy": "725cd13be6015748d6778ac726767aea2c57f73b3a66c6563861d44ab3cdc9e1",
+      "request": "shirt",
+      "snapshot": "f4b7b0c86a34747992f03cbb3eeddd504989e819f57c9131bddd6dbe123e13b9",
+      "target": [
+        2,
+        3
+      ]
+    },
+    {
+      "baseline": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "case": "colour-on",
+      "challenger": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "policy": "c5070e1deb74125cdf046b87ebc88c5d859908e3df67dd1523a3404f4e24985b",
+      "request": "shirt",
+      "snapshot": "f4b7b0c86a34747992f03cbb3eeddd504989e819f57c9131bddd6dbe123e13b9",
+      "target": [
+        2,
+        3
+      ]
+    },
+    {
+      "baseline": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "case": "colour-off",
+      "challenger": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "policy": "744056a9268f62ce4155757c9746085ef57ad7d699e1b63d5ba7eb1633441472",
+      "request": "shirt",
+      "snapshot": "f4b7b0c86a34747992f03cbb3eeddd504989e819f57c9131bddd6dbe123e13b9",
+      "target": [
+        1,
+        3
+      ]
+    },
+    {
+      "baseline": [
+        [
+          1,
+          3
+        ]
+      ],
+      "case": "sold-favourite",
+      "challenger": [
+        [
+          1,
+          3
+        ]
+      ],
+      "policy": "725cd13be6015748d6778ac726767aea2c57f73b3a66c6563861d44ab3cdc9e1",
+      "request": "shirt",
+      "snapshot": "962deef7da66290a2bcd80ebe34a8be773121350340c18f89e59ec22644e160d",
+      "target": [
+        1,
+        3
+      ]
+    },
+    {
+      "baseline": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "case": "requested-only",
+      "challenger": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "policy": "744056a9268f62ce4155757c9746085ef57ad7d699e1b63d5ba7eb1633441472",
+      "request": "shirt",
+      "snapshot": "4484090147d0548e0689d469fa341b2c1f0d0e72701ec1d95c0b2166e152aa4d",
+      "target": [
+        1
+      ]
+    },
+    {
+      "baseline": [],
+      "case": "no-set",
+      "challenger": [],
+      "policy": "744056a9268f62ce4155757c9746085ef57ad7d699e1b63d5ba7eb1633441472",
+      "request": "full_set",
+      "snapshot": "76c18f91e19f5b57424b13624cb499aeb1829350c7e594db8ee4c6bfc76e10d7",
+      "target": null
+    },
+    {
+      "baseline": [],
+      "case": "no-stock",
+      "challenger": [],
+      "policy": "744056a9268f62ce4155757c9746085ef57ad7d699e1b63d5ba7eb1633441472",
+      "request": "shirt",
+      "snapshot": "c11aac5b4b45f574cf74c8e2a8831385e12988832c69c7819daf94518092755d",
+      "target": null
+    },
+    {
+      "baseline": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "case": "no-compatible-pair",
+      "challenger": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "policy": "f6dcbdead632074108323752e5df684a7fef9362126ab8b66dfd941731cd281d",
+      "request": "shirt",
+      "snapshot": "f4b7b0c86a34747992f03cbb3eeddd504989e819f57c9131bddd6dbe123e13b9",
+      "target": [
+        1
+      ]
+    }
+  ],
+  "scope": "synthetic rule diagnostics only",
+  "totals": {
+    "baseline": {
+      "correct_empty": 2,
+      "denied_pairings": 2,
+      "distinct_companions_per_case_sum": 17,
+      "expected_empty": 2,
+      "looks": 19,
+      "no_result": 2,
+      "nonempty_targets": 10,
+      "rule_hit3": 5,
+      "rule_top1": 4,
+      "sold_pieces": 0,
+      "unsupported_sizes": 0
+    },
+    "challenger": {
+      "correct_empty": 2,
+      "denied_pairings": 0,
+      "distinct_companions_per_case_sum": 15,
+      "expected_empty": 2,
+      "looks": 19,
+      "no_result": 2,
+      "nonempty_targets": 10,
+      "rule_hit3": 10,
+      "rule_top1": 10,
+      "sold_pieces": 0,
+      "unsupported_sizes": 0
+    }
+  },
+  "version": "outfit-lexicographic-v2"
+}

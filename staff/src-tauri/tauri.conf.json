@@ -1,0 +1,36 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Fashion Vision Staff",
+  "version": "0.1.0",
+  "identifier": "ai.fashionvision.staff",
+  "build": { "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Fashion Vision · Staff",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 640,
+        "minHeight": 560,
+        "useHttpsScheme": true,
+        "devtools": false
+      }
+    ],
+    "security": {
+      "capabilities": [],
+      "csp": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "useLocalToolsDir": true,
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": { "type": "embedBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser" }
+    }
+  }
+}

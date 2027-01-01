@@ -1,0 +1,169 @@
+// Copied only to an isolated integration_test workspace by device_rehearsal.py.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:fashionvision_mobile/fitting.dart';
+import 'package:fashionvision_mobile/store_phone.dart';
+import 'package:fashionvision_mobile/store_screens.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+Future<DeviceHttp> _fixture() async {
+  const port = int.fromEnvironment('FV_PORT');
+  if (!kDebugMode || port < 1024) throw StateError('Debug fixture required');
+  final origin = Uri.https('127.0.0.1:$port', '/');
+  final context = SecurityContext(withTrustedRoots: false)
+    ..setTrustedCertificatesBytes(
+      base64Decode(const String.fromEnvironment('FV_CERT')),
+    );
+  final client = HttpClient(context: context)..findProxy = (_) => 'DIRECT';
+  try {
+    final req = await client.getUrl(origin.resolve('/fixture'));
+    req.followRedirects = false;
+    final response = await req.close();
+    if (response.statusCode != 200) throw StateError('Fixture unavailable');
+    return DeviceHttp(
+      origin,
+      await response.transform(utf8.decoder).join(),
+      context: context,
+    );
+  } finally {
+    client.close(force: true);
+  }
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  // A private, fixed-format verdict also works when logcat is unavailable.
+  // Flutter can choose code_cache for systemTemp. Use the primary profile's
+  // fixed app-private cache so the host reads exactly one known file.
+  final verdict = File(
+    '/data/user/0/ai.fashionvision.fittingcheck.debug/cache/fit-result',
+  );
+  var stage = 'fixture';
+  var step = 0;
+  var action = 'setup';
+  StorePhone? current;
+  binding.allTestsPassed.future.then((ok) {
+    final passed = ok && stage == 'complete' && binding.results.length == 1;
+    verdict.writeAsStringSync(
+      passed
+          ? 'pass'
+          : 'fail-$stage-$step-$action-${current?.fitting.phase.name}-${current?.fitting.issue?.name}',
+      flush: true,
+    );
+  });
+  testWidgets(
+    'USB manual fitting, skipped measurements, ambiguous neighbours',
+    (t) async {
+      t.testTextInput.register();
+      addTearDown(t.testTextInput.unregister);
+      final phone = StorePhone(
+        await _fixture().timeout(const Duration(seconds: 12)),
+      );
+      current = phone;
+      addTearDown(phone.dispose);
+      await t.pumpWidget(
+        MaterialApp(
+          home: StoreScreens(
+            phone: phone,
+            verifyStaff: (_, _) async => false,
+            confirmAndRevoke: () async => false,
+            accessAvailable: false,
+          ),
+        ),
+      );
+      await phone.connect();
+      expect(phone.canChooseCollection, isTrue);
+      Finder key(String name) => find.byKey(ValueKey(name));
+      Future<void> waitFor(Finder f) async {
+        final until = DateTime.now().add(const Duration(seconds: 15));
+        while (f.evaluate().isEmpty) {
+          if (DateTime.now().isAfter(until))
+            fail('Missing $f at ${phone.page} ${phone.fitting.issue}');
+          await t.pump(const Duration(milliseconds: 80));
+        }
+        await t.pump(const Duration(milliseconds: 450));
+      }
+
+      Future<void> tap(Finder f) async {
+        step++;
+        action = 'waiting';
+        await waitFor(f);
+        action = 'scroll';
+        await Scrollable.ensureVisible(t.element(f), alignment: 0.5);
+        await t.pump(const Duration(milliseconds: 250));
+        action = 'hit';
+        expect(f.hitTestable(), findsOneWidget);
+        await t.tap(f);
+        action = 'after';
+        await t.pump(const Duration(milliseconds: 450));
+      }
+
+      Future<void> text(String s) => tap(find.text(s));
+      Future<void> open() async {
+        await tap(key('home-men'));
+        await tap(key('occasion-formal'));
+        await tap(key('garment-full_set'));
+        await text('Add measurements');
+        for (final name in ['manual-chest', 'manual-waist']) {
+          expect(t.widget<TextFormField>(key(name)).controller!.text, isEmpty);
+        }
+      }
+
+      Future<void> details() async {
+        await text('Continue without photos');
+        action = 'ranking';
+        await waitFor(find.text('Yes, show my looks'));
+        expect(phone.fitting.results, isNull);
+        await text('Yes, show my looks');
+        await tap(key('look-details'));
+        await waitFor(find.text('Close'));
+      }
+
+      Future<void> finish() async {
+        await text('Close');
+        await tap(key('return-home'));
+        await waitFor(key('home-men'));
+        expect(phone.fitting.results, isNull);
+        expect(phone.canChooseCollection, isTrue);
+      }
+
+      stage = 'manual';
+      await open();
+      await t.enterText(key('manual-chest'), '98');
+      await tap(find.text('cm').first);
+      await text('Trouser label');
+      await text('32 · waist-us');
+      await text('Use measurements');
+      await details();
+      expect(find.text('Size chart match · M (alpha)'), findsOneWidget);
+      expect(find.text('Requested label 32 (waist-us)'), findsOneWidget);
+      await finish();
+
+      stage = 'skip';
+      await open();
+      await text('Skip measurements');
+      await details();
+      expect(find.text('Fit unconfirmed'), findsNWidgets(2));
+      expect(find.textContaining('Requested label'), findsNothing);
+      await finish();
+
+      stage = 'boundary';
+      await open();
+      await t.enterText(key('manual-chest'), '101');
+      await tap(find.text('cm').first);
+      await t.enterText(key('manual-waist'), '32');
+      await tap(find.text('in').last);
+      await text('Use measurements');
+      await details();
+      expect(find.text('Fit unconfirmed'), findsOneWidget);
+      expect(find.text('Size chart match · 32 (waist-us)'), findsOneWidget);
+      await finish();
+      await t.pumpWidget(const SizedBox.shrink());
+      stage = 'complete';
+    },
+  );
+}

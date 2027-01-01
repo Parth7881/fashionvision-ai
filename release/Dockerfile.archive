@@ -1,0 +1,8 @@
+# Build with stdin only (no source context). Keep PostgreSQL and pgBackRest pinned.
+FROM postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+RUN apt-get -o Acquire::Retries=2 update -qq \
+ && apt-get install -y --no-install-recommends pgbackrest=2.60.2-1.pgdg12+1 \
+ && pgbackrest version | grep -Fx 'pgBackRest 2.60.2' \
+ && postgres --version | grep ' 17.12 ' \
+ && apt-get clean
+USER postgres

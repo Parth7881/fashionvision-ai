@@ -1,0 +1,447 @@
+@media screen {
+  :root {
+    color-scheme: dark;
+    accent-color: var(--mint);
+  }
+  input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .desk-page button.apply:disabled,
+  .desk-page .setup article button:disabled {
+    background: #35384a;
+    color: #b1b6cc;
+    border-color: #494d65;
+    opacity: 1;
+  }
+  .desk-page .counter-grid .history-panel button:disabled {
+    opacity: 0.78;
+  }
+  @media (min-width: 1081px) {
+    .counter-grid .history-panel {
+      max-height: max(420px, calc(100dvh - 204px));
+      overflow: auto;
+      scroll-padding: 12px;
+    }
+  }
+  @media (min-width: 881px) and (max-width: 1080px) {
+    .desk-page {
+      background: linear-gradient(90deg, #171925 196px, transparent 196px);
+    }
+  }
+  @media (min-width: 1081px) {
+    .desk-page {
+      background: linear-gradient(90deg, #171925 212px, transparent 212px);
+    }
+  }
+  @media (min-width: 1051px) and (max-height: 800px) {
+    .desk-page .desk-body {
+      padding-block: 14px;
+    }
+    .desk-page .desk-body > .desk-head:has(h1) {
+      margin-bottom: 12px;
+    }
+    .desk-page .desk-body .today {
+      margin-block: 10px;
+      padding-block: 10px;
+    }
+    .desk-page .workspace-actions:has(button) {
+      margin-top: 10px;
+    }
+    .desk-page .overview-bottom .recent-stock :is(td, th) {
+      padding-block: 6px;
+    }
+    .desk-page .recent-stock {
+      padding-block: 12px;
+    }
+  }
+  main:has(.desk-page) {
+    background:
+      radial-gradient(ellipse 75% 460px at 56% -12%, #373755, transparent),
+      var(--paper);
+  }
+  .desk-page .desk-bar {
+    background: transparent;
+    padding-block: 13px;
+  }
+  .desk-page nav {
+    background: linear-gradient(#1b1d2c, #171925);
+    border-right: 1px solid #303245;
+  }
+  .workspace-logo {
+    height: 70px;
+  }
+  .workspace-logo i {
+    color: var(--mint);
+  }
+  .workspace-logo i span {
+    color: #b7aaff;
+  }
+  .desk-page nav button {
+    font-size: 14px;
+    font-weight: 500;
+    gap: 13px;
+    color: #c7cadc;
+  }
+  .desk-page nav button[aria-current] {
+    box-shadow: inset 3px 0 var(--mint);
+    color: white;
+  }
+  .desk-page nav button[aria-current] svg,
+  .branch-title > svg {
+    color: var(--mint);
+  }
+  .desk-page .desk-bar button {
+    border-color: #53556b;
+    background: #ffffff08;
+  }
+  .desk-page .desk-bar button:hover {
+    background: var(--raised);
+  }
+  .desk-page .desk-body {
+    padding-top: 20px;
+  }
+  .desk-page .desk-body > .desk-head {
+    margin-bottom: 16px;
+  }
+  .desk-page .desk-body > .desk-head h1 {
+    font-size: 26px;
+    letter-spacing: -0.8px;
+  }
+  .desk-page .desk-body > .desk-head small {
+    font-size: 12px;
+  }
+  .desk-page .desk-body > .desk-head button {
+    min-height: 36px;
+  }
+  .desk-page input:not([type="checkbox"]),
+  .desk-page select,
+  .desk-page dialog {
+    background: #1c1e2d;
+    color: var(--ink);
+  }
+  .desk-page .scroll,
+  .desk-page .metrics > div,
+  .activity,
+  .recent-stock {
+    min-width: 0;
+  }
+  .desk-page .metrics > div,
+  .activity,
+  .recent-stock,
+  .report-sheet,
+  .report-notes > section,
+  .report-totals > div {
+    border: 1px solid #ffffff0c;
+    background: linear-gradient(124deg, #2c2e41, #282a3a);
+    border-radius: 13px;
+    box-shadow: 0 5px 14px #0d0f1b1a;
+  }
+  .overview-top,
+  .overview-bottom {
+    display: grid;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .overview-top:has(.activity) {
+    grid-template-columns: 1fr 1.02fr;
+  }
+  .overview-top:has(.activity) .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk-page .metrics > div {
+    position: relative;
+    overflow: hidden;
+    padding: 15px 16px 12px;
+    isolation: isolate;
+  }
+  .desk-page .metrics > div:first-child,
+  .report-totals > div:first-child {
+    background: linear-gradient(130deg, #4e42ad, #6353d0 75%, #6759dd);
+    border-color: #8680ec;
+    color: white;
+  }
+  .desk-page .metrics > div:first-child::after,
+  .desk-page .metrics > div:first-child::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    height: 150%;
+    width: 118%;
+    right: -58%;
+    top: -64%;
+    border-radius: 45%;
+    transform: rotate(-35deg);
+    background: #a69dff39;
+    border: 1px solid #c4bdff33;
+  }
+  .desk-page .metrics > div:first-child::before {
+    right: -42%;
+    top: -74%;
+    background: #8e85fc40;
+  }
+  .desk-page .metrics svg {
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    color: #ab9eff;
+  }
+  .desk-page .metrics > div:first-child svg,
+  .desk-page .metrics > div:first-child small {
+    color: white;
+  }
+  .desk-page .metrics > div:nth-child(2) svg {
+    color: var(--mint);
+  }
+  .desk-page .metrics > div:nth-child(3) svg {
+    color: #ffc586;
+  }
+  .desk-page .metrics span {
+    display: block;
+    font-size: 13px;
+    padding-right: 19px;
+  }
+  .desk-page .metrics b {
+    font-size: 31px;
+    margin: 6px 0 3px;
+  }
+  .desk-page .metrics small,
+  .recent-stock > small {
+    font-size: 12px;
+    margin: 0;
+  }
+  .activity,
+  .recent-stock {
+    padding: 16px 18px;
+  }
+  .desk-page :is(.overview-top, .overview-bottom) h2 {
+    font-size: 17px;
+    letter-spacing: -0.3px;
+    margin: 0;
+  }
+  .trend-head,
+  .trend-key {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .desk-page .activity .trend-head button {
+    background: #403b61;
+    color: #ded9ff;
+    min-height: 34px;
+    border-color: transparent;
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .desk-page .activity .trend-head button:hover {
+    background: #554a86;
+  }
+  .trend-key {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    margin: 14px 0 8px;
+    gap: 14px;
+  }
+  .trend-key span:first-child {
+    color: var(--muted);
+    margin-right: auto;
+  }
+  .trend-key span + span::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    background: #9886ff;
+    border-radius: 2px;
+  }
+  .trend-key span:last-child::before {
+    background: var(--mint);
+    border-radius: 50%;
+  }
+  .plot-wrap {
+    display: flex;
+    gap: 8px;
+  }
+  .axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 130px;
+    text-align: right;
+    padding-block: 2px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .plot {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .plot svg {
+    display: block;
+    width: 100%;
+    height: 130px;
+    margin-bottom: 20px;
+  }
+  .day-picks {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .desk-page .day-picks button {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .desk-page .day-picks button:is(:hover, [aria-pressed="true"]) {
+    background: #ffffff08;
+    color: white;
+  }
+  .desk-page .today {
+    margin: 14px 0;
+    font-size: 14px;
+    background: #2a2d40;
+    border-radius: 10px;
+    border: none;
+    padding: 13px 18px;
+    gap: 8px 22px;
+  }
+  .today b::before {
+    display: inline-block;
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+    margin-right: 10px;
+  }
+  .today span:nth-child(3) {
+    color: var(--mint);
+  }
+  .overview-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-page .recent-stock .scroll {
+    margin: 12px 0 9px;
+    border: 0;
+    background: transparent;
+  }
+  .recent-stock {
+    container-type: inline-size;
+  }
+  @container (max-width: 455px) {
+    .desk-page .overview-bottom .recent-stock table {
+      table-layout: fixed;
+      white-space: normal;
+    }
+    .desk-page .overview-bottom .recent-stock :is(td, th) {
+      padding: 8px 4px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+    .recent-stock th:nth-child(1) {
+      width: 30%;
+    }
+    .recent-stock th:nth-child(2) {
+      width: 13%;
+    }
+    .recent-stock th:nth-child(4) {
+      width: 22%;
+    }
+  }
+  .desk-page .recent-stock :is(th, td) {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .recent-stock td:last-child b {
+    display: inline-block;
+    min-width: 30px;
+    background: #234544;
+    color: var(--mint);
+    border-radius: 6px;
+    padding: 1px 6px;
+    text-align: center;
+  }
+  .overview-bottom:only-child,
+  .overview-top + .overview-bottom {
+    margin-top: 16px;
+  }
+  .desk-page .workspace-actions button {
+    background: var(--mint);
+    border-color: transparent;
+    color: #12292b;
+  }
+  .desk-page .workspace-actions button:hover {
+    background: #86f6da;
+  }
+  .desk-page .workspace-actions p button {
+    background: var(--raised);
+    color: var(--ink);
+  }
+  .desk-page .report-controls > div button[aria-pressed="true"] {
+    background: #6050c5;
+    color: white;
+  }
+  .desk-page .report-controls > div button:hover {
+    color: white;
+  }
+  @media (max-width: 1050px) {
+    .desk-page .metrics > div {
+      padding: 12px;
+    }
+    .desk-page .metrics svg {
+      display: none;
+    }
+    .desk-page .metrics span {
+      padding-right: 0;
+    }
+  }
+  @media (max-width: 980px) and (min-width: 881px), (max-width: 740px) {
+    .overview-top:has(.activity),
+    .overview-bottom {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .overview-top:has(.activity) .metrics {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 660px) {
+    .overview-top:has(.activity) .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .activity,
+    .recent-stock {
+      padding: 14px;
+    }
+    .today b {
+      width: 100%;
+    }
+    .desk-page .today,
+    .trend-key {
+      font-size: 12px;
+      gap: 9px;
+    }
+    .desk-page .day-picks button {
+      font-size: 11px;
+    }
+  }
+  @media (forced-colors: active) {
+    .day-picks button[aria-pressed="true"] {
+      outline: 2px solid Highlight;
+    }
+    .plot svg {
+      forced-color-adjust: none;
+      background: #292b3c;
+    }
+  }
+}

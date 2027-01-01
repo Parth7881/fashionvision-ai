@@ -1,0 +1,36 @@
+# Fashion Vision · AI and engineering tools
+
+Reviewed 14 December 2026 for an 8 GB development laptop, a vivo V60e and the [current build order](PROGRESS.md). Begin with [G3 results](work/2026-12-13-127-tools-and-feet.md). The [register](REPOSITORIES.md) holds 56 references. A reference does not require an installation.
+
+## Use now
+
+| Resource | Assignment and evidence |
+| --- | --- |
+| Codex and Claude Code | Codex researches, confirms decisions and independently verifies. Claude Code writes all implementation and tests with Opus or Fable at High effort per [current rules](DECISIONS.md#claude-code-credit-reserve). Use the [prompt and handoff](AI_WORKFLOW.md#source-and-decision-handoff). |
+| GitHub plugin | Used to inspect public source, including [MediaPipe foot indices](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/python/solutions/pose.py) and the [ARCore depth sample](https://github.com/google-ar/arcore-android-sdk/blob/main/samples/raw_depth_java/app/src/main/java/com/google/ar/core/examples/java/rawdepth/DepthData.java). Check real source before copying assumptions into code. |
+| MediaPipe Pose Landmarker Lite and OpenCV | [Pose and segmentation](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) support framing checks. [OpenCV camera projection](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) supplies a second computation for ideal camera tests. Both run locally here. Agreement cannot prove the body is on the assigned line. |
+| Made With ML skill, nWave guide and Hypothesis | Used [evaluation by slice](https://github.com/GokuMohandas/Made-With-ML/blob/main/madewithml/evaluate.py), the [external testing guide](https://github.com/nWave-ai/nWave/blob/main/nWave/skills/nw-property-based-testing/SKILL.md) and [generated test inputs](https://hypothesis.readthedocs.io/en/latest/quickstart.html). Installed only the Python test dependencies in the measurement environment. No nWave agent installation. |
+
+## Android decision
+
+Google [lists the vivo V60e with Depth API support](https://developers.google.com/ar/devices). Its [depth guide](https://developers.google.com/ar/develop/depth) explains why startup movement matters. A fixed camera may have insufficient parallax. No hardware depth sensor has been verified on this phone. Do not require ARCore for startup.
+
+1. Keep the planned Flutter interface and native Kotlin [CameraX analyzer](https://developer.android.com/media/camera/camerax/analyze). Prefer the latest image and release each frame after analysis. Compare the [Android camera samples](https://github.com/android/camera-samples) against the actual SDK version. Preserve the single camera owner.
+2. If testing ARCore, use a separate device experiment. Google's [camera sharing path](https://developers.google.com/ar/develop/java/camera-sharing) uses Camera2. Never open another competing capture session. Check support at runtime. Compare a stationary cold start, movement before mounting and the fixed operating position using known non-personal targets. Recheck calibration after movement.
+3. Log [raw depth timestamps and confidence](https://developers.google.com/ar/develop/java/depth/raw-depth), missing coverage, valid fraction around the target, distance errors, latency and fresh frame rate. Repeated depth timestamps provide no new sample. Compare against independently measured distances. Do not use wall readings as evidence of a foot. Missing or conflicting evidence must preserve retry or manual input.
+4. Before human media, resolve the [MediaPipe metrics disclosure](https://github.com/google-ai-edge/mediapipe#privacy-notice). Test SDK behaviour with non-personal fixtures, document destinations and data handling, and verify the intended privacy controls. A failed upload does not establish offline operation.
+
+## Add only when the corresponding work begins
+
+| Stage | Choice | Evidence required before adoption |
+| --- | --- | --- |
+| Android tools | [Android CLI skill](https://developer.android.com/tools/agents/android-skills/browse) and [Flutter/Dart MCP](https://docs.flutter.dev/ai/tools) for build diagnostics, test execution and later device checks. | Flutter, Dart, adb, Gradle and sdkmanager were absent from this shell's PATH. No adb at the standard per-user SDK path. Check project tooling first. No SDK or global plugin installation in this pass. |
+| Visuals | Figma plugin is available for a supplied design. Apply [Impeccable](../tools/design/IMPECCABLE.md) and UI UX Pro Max where useful. | Owner controls visual design. No Figma files opened. |
+| G3 body dimensions | Compare a calibrated local baseline to [Bodygram](https://docs.bodygram.com/platform/endpoints) if its required inputs and data handling are acceptable. Keep [other options](work/2026-12-13-102-fit-and-try-on.md) available. | A service that takes known height cannot independently validate predicted height. Check chest, shoulders, waist, hips, thighs and leg lengths against independent tape readings. Preserve manual waist priority. |
+| G4 try-on | Compare [FASHN Try-On Max](https://docs.fashn.ai/api-reference/tryon-max) and [Google Virtual Try-On](https://docs.cloud.google.com/gemini/platform/models/capabilities/generate-virtual-try-on-images) on the same authorised garment and person pairs. | Check rights and retention before uploads. Score garment details, identity preservation, failures, cost and latency. Never derive size from a rendered image. No provider selected or called. |
+| G5 recommendations | Keep store, size-chart and stock checks in [FastAPI](https://fastapi.tiangolo.com/tutorial/testing/) and PostgreSQL. Compare learned ranking later. | Verify every requested and suggested piece is eligible. Measure unsupported and out-of-stock suggestions before measuring preference ranking. |
+| G6 import | Start with [pdfplumber](https://github.com/jsvine/pdfplumber) for text and [Tesseract](https://tesseract-ocr.github.io/tessdoc/) for scanned regions. Use [Scrapling](../tools/catalogue/README.md) for authorised site extraction only. | Preserve page, region and source. Require review for ambiguous prices, charts and garment identity. Do not automatically publish stock. No scraping during this review. |
+| G7 Windows and sync | [Tauri](https://v2.tauri.app/distribute/windows-installer/) for the planned store app, with [PostgreSQL concurrency checks](https://www.postgresql.org/docs/current/explicit-locking.html). | Exercise simultaneous last-piece sales, duplicate events, reconnect and return on the actual client and service. |
+| G8 QR and recovery | [Playwright isolated browser contexts](https://playwright.dev/docs/browser-contexts) for two independent claimants. | Race on one QR, check expiry, reissue and wrong-scanner behaviour. Also test the real phone. Keep QR pages and private sessions out of search and analytics tools. |
+
+The plugin search returned GitHub and Figma as installed. Searches for Android, Flutter, Hugging Face and Sentry returned no matching connector in this session. Other entries may be available in the [plugin directory](https://chatgpt.com/plugins). Use vendor SDKs and selected source references as needed. Existing Serena remains useful for scoped backend symbol lookup. Save REA for an authorised packaged artifact where source is insufficient.

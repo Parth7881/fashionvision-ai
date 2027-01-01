@@ -1,0 +1,557 @@
+/* Branch workspace only. Sign-in and ticket print layouts have their own surfaces. */
+@media screen {
+  main:has(.desk-page) {
+    max-width: none;
+    padding: 0;
+    --line: #3a3d51;
+    --ink: #f6f6ff;
+    --muted: #b4b9d0;
+    --paper: #202231;
+    --rail: #191b29;
+    --accent: var(--mint);
+    background: var(--paper);
+    min-height: 100dvh;
+  }
+  main:has(.desk-page) > header {
+    display: none;
+  }
+  .layout:has(.desk-page) {
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+  .desk-page {
+    display: grid;
+    grid-template-columns: 212px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+    color: var(--ink);
+    letter-spacing: -0.1px;
+  }
+  .desk-page .desk-icon {
+    flex: none;
+    vertical-align: middle;
+  }
+  .desk-page nav {
+    grid-column: 1;
+    grid-row: 1/3;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: auto;
+    background: var(--rail);
+    padding: 0 13px 20px;
+    border: 0;
+  }
+  .workspace-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    height: 83px;
+    flex-shrink: 0;
+    padding: 0 7px;
+    color: white;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.55px;
+  }
+  .workspace-logo i {
+    font:
+      italic bold 26px Georgia,
+      serif;
+    letter-spacing: -6px;
+    color: #b1a1ff;
+    padding-right: 7px;
+  }
+  .workspace-logo i span {
+    position: relative;
+    top: 5px;
+  }
+  .nav-label {
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.7px;
+    padding: 16px 11px 8px;
+  }
+  .desk-page nav button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 45px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--mist);
+    padding: 10px 12px;
+    background: transparent;
+    border-radius: 7px;
+    border: 0;
+  }
+  .desk-page nav button.administration {
+    margin-top: 25px;
+    position: relative;
+  }
+  .desk-page nav button.administration::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 12px;
+    right: 12px;
+    height: 1px;
+    background: #ffffff32;
+  }
+  .desk-page nav button:hover,
+  .desk-page nav button:focus-visible {
+    background: #ffffff15;
+    color: white;
+  }
+  .desk-page nav button[aria-current] {
+    background: #37394e;
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .desk-page .desk-bar {
+    grid-column: 2;
+    min-width: 0;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    padding: 14px clamp(20px, 3vw, 46px);
+    gap: 12px;
+  }
+  .desk-page .branch-title,
+  .desk-page .desk-bar button,
+  .counter-grid h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .desk-page .branch-title > svg {
+    height: 37px;
+    width: 37px;
+    background: var(--raised);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .desk-page .branch-title bdi {
+    font-size: 17px;
+    letter-spacing: -0.25px;
+    line-height: 1.2;
+  }
+  .desk-page .branch-title small {
+    color: var(--muted);
+    margin: 1px 0 0;
+    font-size: 12px;
+  }
+  .desk-page .desk-bar button {
+    font-weight: 550;
+    font-size: 13px;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 12px;
+    color: var(--ink);
+    border-color: var(--edge);
+  }
+  .desk-page .desk-bar button:last-child {
+    border-color: transparent;
+  }
+  .desk-page .desk-bar button:hover {
+    background: var(--raised);
+  }
+  .desk-page .desk-bar button svg {
+    width: 16px;
+  }
+  .desk-page .desk-body {
+    min-width: 0;
+    grid-column: 2;
+    width: 100%;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding: 26px clamp(20px, 3vw, 46px) 42px;
+  }
+  .desk-body > .desk-head {
+    margin-bottom: 18px;
+  }
+  .desk-body > .desk-head h1 {
+    font-weight: 650;
+    line-height: 1.18;
+    font-size: clamp(26px, 2.4vw, 34px);
+    letter-spacing: -1px;
+    color: var(--ink);
+  }
+  .desk-body > .desk-head .fields:empty {
+    display: none;
+  }
+  .desk-page :is(button, input, select, summary):focus-visible {
+    outline: 3px solid #b1a1ff;
+    outline-offset: 3px;
+  }
+  .desk-page nav button:focus-visible {
+    outline-color: #b1a1ff;
+    outline-offset: 1px;
+  }
+  .desk-page .apply:not(:disabled) {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: #102525;
+  }
+  .desk-page .apply:not(:disabled):hover {
+    background: #83f3d5;
+  }
+  .desk-page button:disabled {
+    cursor: not-allowed;
+  }
+  .desk-page input:not([type="checkbox"]),
+  .desk-page select {
+    min-height: 42px;
+    border-color: var(--edge);
+    border-radius: 7px;
+    background: var(--panel);
+    margin: 0;
+    font-size: 15px;
+    padding: 10px 12px;
+  }
+  .desk-page input::placeholder {
+    color: var(--muted);
+  }
+  .desk-page .metrics > div {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .desk-page .metrics > div:first-child {
+    background: var(--raised);
+    border-color: var(--line);
+  }
+  .desk-page .metrics b {
+    font-variant-numeric: tabular-nums;
+  }
+  .desk-page .today {
+    padding: 17px 2px;
+  }
+  .desk-page .scroll {
+    background: var(--panel);
+    border-radius: 9px;
+    border: 1px solid var(--line);
+  }
+  .desk-page table {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .desk-page table th {
+    background: var(--raised);
+    color: var(--mist);
+  }
+  .desk-page table tr:last-child td {
+    border-bottom: 0;
+  }
+  .desk-page table tbody tr:hover {
+    background: var(--raised);
+  }
+  .workspace-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .workspace-actions:has(button) {
+    margin-top: 18px;
+  }
+  .workspace-actions p {
+    margin: 0;
+  }
+  .desk-page .counter-note {
+    margin: -10px 0 19px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .desk-page .counter-note[data-alert="true"] {
+    color: #ffcd90;
+    background: #412f2c;
+    border-left: 3px solid #ffcd90;
+    padding: 10px 14px;
+    margin-top: 0;
+  }
+  .counter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(370px, 0.92fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .counter-grid section,
+  .desk-page .counter .review-ticket,
+  .counter-detail {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    min-width: 0;
+    border-radius: 13px;
+    padding: 20px;
+    box-shadow: 0 2px 5px #0c302706;
+  }
+  .counter-grid .desk-head {
+    min-height: 40px;
+    margin-bottom: 16px;
+  }
+  .desk-page .counter-grid h2 {
+    margin: 0;
+    font-weight: 650;
+    font-size: 19px;
+  }
+  .counter-grid h2 svg {
+    color: var(--mint);
+    width: 21px;
+    height: 21px;
+  }
+  .counter-grid .desk-head small {
+    background: var(--raised);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+  }
+  .desk-page .counter-grid form.fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: end;
+    margin: 0 0 18px;
+  }
+  .desk-page .counter-grid form.fields label {
+    font-size: 13px;
+    width: 100%;
+    font-weight: 600;
+    gap: 7px;
+    color: var(--mist);
+  }
+  .desk-page .counter-grid form.fields input:not([type="checkbox"]),
+  .counter-grid form.fields button {
+    height: 43px;
+  }
+  .desk-page .counter-grid form.fields .tag-only {
+    grid-column: 1/-1;
+    min-height: 24px;
+    font-weight: 400;
+  }
+  .counter-grid .history-panel .desk-head button,
+  .counter-grid .desk-row button {
+    color: var(--accent);
+    padding: 8px 10px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+  .counter-grid .history-panel .desk-head button {
+    background: #163c3c;
+    border-color: transparent;
+  }
+  .counter-grid .history-panel .desk-head button:hover {
+    background: var(--raised);
+  }
+  .counter-grid .desk-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .counter-grid .desk-row:last-child {
+    padding-bottom: 1px;
+  }
+  .counter-grid .desk-row b {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .counter-grid .sale-number {
+    font:
+      12px/1.5 Consolas,
+      monospace;
+    margin: 5px 0 0;
+  }
+  .counter-grid .desk-row strong {
+    font-size: 13px;
+  }
+  .desk-page .counter-grid .scroll table {
+    white-space: normal;
+    font-size: 14px;
+  }
+  .desk-page .counter-grid .scroll th,
+  .desk-page .counter-grid .scroll td {
+    padding: 10px 8px;
+  }
+  .desk-page .basket-panel .scroll td:last-child {
+    width: 1%;
+    white-space: nowrap;
+    padding-inline: 12px;
+  }
+  .desk-page .basket-panel .scroll :is(td, th):first-child {
+    padding-left: 14px;
+  }
+  .desk-page .basket-panel .scroll th:last-child {
+    padding-right: 14px;
+  }
+  .desk-page .basket-panel .sale-number {
+    display: block;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .desk-page .review-ticket table {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .desk-page .review-ticket td:first-child {
+    font:
+      13px/1.5 Consolas,
+      monospace;
+  }
+  .counter-grid .empty-basket,
+  .counter-grid .no-matches {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 12px;
+    gap: 5px;
+    font-size: 14px;
+    min-height: 160px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+  }
+  .empty-basket b {
+    font-size: 16px;
+    color: var(--mist);
+  }
+  .counter-grid .empty-basket svg,
+  .status-icon svg {
+    width: 43px;
+    height: 43px;
+    padding: 9px;
+    background: #163c3c;
+    color: var(--mint);
+    border-radius: 50%;
+    margin-bottom: 6px;
+  }
+  .desk-page .counter .review-ticket,
+  .counter-detail {
+    max-width: 900px;
+    padding: clamp(18px, 2.5vw, 32px);
+  }
+  .review-ticket .status-icon {
+    float: right;
+  }
+  .desk-page .review-ticket > small {
+    color: #ffcd90;
+    font-weight: 650;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+  }
+  .desk-page .review-ticket[data-state="committed"] > small {
+    color: var(--mint);
+  }
+  .desk-page .review-ticket .scroll {
+    margin: 20px 0;
+  }
+  .desk-page .counter-detail h2:first-of-type {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .counter-detail .desk-row {
+    gap: 12px;
+  }
+  .desk-page .counter-detail .attest {
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  @media (max-width: 1080px) {
+    .desk-page {
+      grid-template-columns: 196px minmax(0, 1fr);
+    }
+    .counter-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 880px) {
+    .desk-page {
+      display: flex;
+      flex-direction: column;
+    }
+    .desk-page nav {
+      position: static;
+      order: -1;
+      height: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 8px 15px;
+      flex-wrap: wrap;
+    }
+    .workspace-logo {
+      font-size: 17px;
+      height: 40px;
+      margin-right: auto;
+    }
+    .workspace-logo i {
+      font-size: 23px;
+    }
+    .nav-label,
+    .desk-page nav button.administration::before {
+      display: none;
+    }
+    .desk-page nav button,
+    .desk-page nav button.administration {
+      min-height: 40px;
+      margin: 0;
+      padding: 8px;
+      font-size: 13px;
+      gap: 5px;
+    }
+    .desk-page nav button svg {
+      width: 16px;
+    }
+    .desk-page .desk-body {
+      padding: 19px 18px;
+    }
+    .desk-page .desk-bar {
+      padding: 12px 18px;
+    }
+    .desk-page .desk-bar .fields {
+      gap: 3px;
+    }
+    .desk-page .desk-bar button {
+      padding: 7px;
+    }
+  }
+  @media (max-width: 520px) {
+    .workspace-logo {
+      width: 100%;
+    }
+    .counter-grid section {
+      padding: 14px;
+    }
+    .desk-page .counter-grid form.fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .counter-grid .desk-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .counter-grid .desk-head {
+      gap: 8px;
+    }
+  }
+  @media (forced-colors: active) {
+    .desk-page nav button[aria-current] {
+      outline: 2px solid Highlight;
+    }
+  }
+}

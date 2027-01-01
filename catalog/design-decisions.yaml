@@ -1,0 +1,90 @@
+store_connection:
+  entry_points: Staff can sign up or sign in from the customer mobile app's setup and the Windows staff software using the same verified account.
+  workspace: Create the first store once during store onboarding. Repeat logins and either installation reuse that store. Resolve membership on the server using the authenticated account ID.
+  store_selection: Automatically select the only authorised store. An operator with multiple stores chooses the intended branch on each device.
+  device_sessions: Register the mobile installation to the selected store and retain only a revocable shopper-device session after setup. Require fresh staff authentication for management or switching stores. The Windows session has its own staff role.
+  shopper_boundary: Each shopper starts a fresh fitting session on the provisioned phone. Finish clears that shopper's local context while the store device stays linked. Saved home access belongs to the shopper's separate account.
+  sync: Both clients use the same store-scoped backend. After a committed publish, sale or return, refresh the affected catalogue or availability. On reconnect fetch the current state before showing stock as live.
+  lifecycle: Allow authorised staff to see the linked device, revoke a lost installation and enrol its replacement. Clear the former store's cached catalogue and session data when reassigning a phone.
+
+customer_app:
+  device: mobile_phone
+  first_test_device: vivo V60e
+  active_collections: [Male, Female]
+  home_access:
+    before_enrolment: Show both collection choices disabled and offer staff Login.
+    after_enrolment: Enable both choices and show the small Logout action. Require staff confirmation to remove the store link. Finish clears only the current shopper.
+  shopper_handoff:
+    claim_window_seconds: 60
+    starts_when: The server issues the token for immediate display after the shopper selects a viewing option.
+    redemption: An explicit claim on the personal phone atomically consumes the token and gives that phone a pending claim so sign-in can finish after the scan window. Opening or prefetching the URL alone does not consume it.
+    reissue_and_exit: A new token supersedes the previous unclaimed token. Finishing or exiting the shared session revokes any unclaimed token.
+    scope: The timer applies only to claiming the personal shortlist. Saved account access and physical garment tags have independent lifetimes.
+  capture_screen:
+    controls: [Start, Switch front or rear camera]
+    required_body_views: [front, side]
+    height_reference: Read the visible markings on a vertical measuring tape beside the shopper in both views. Use their known separation and a floor reference to estimate height.
+    guide: Show a dotted human outline appropriate to the current view. Red while positioning, green when the whole body, pose, capture distance and readable scale are ready.
+    sequence: One Start initiates the countdown. Capture an aligned front view, prompt the shopper to turn, then independently check alignment and automatically capture the side view.
+    retry: If alignment is lost or the tape cannot be read, return the guide to red and give a positioning instruction.
+    confirmed_tape_placement: The tape is mounted vertically on a stand beside the customer, on the same floor line. The customer turns in place for the side view.
+    outerwear: Before capture, invite the shopper to remove a bulky jacket if comfortable. A baggy base layer can obscure the torso even with a green pose guide.
+    fit_fallback: Estimate circumference only where the two views and the measurement method have adequate evidence. If clothing obscures the body, offer tape-measured input or a clearly uncertain size range where the brand chart supports one.
+    validation_pending: Calibrate each active lens and use the actual setup to set the working distance, readability and stability tolerances. The guide accommodates different heights and builds.
+  waist_sizing:
+    applies_to: Trousers and other waist-sized bottoms, including the bottom in a complete outfit.
+    manual_entry: Before capture, offer pant label size, measured body waist with an explicit inch or centimetre unit, or Skip. Give the shopper's entry priority over an image estimate.
+    label_size: Match the requested waist label in its applicable size system against approved available variants. Report when that label is unavailable.
+    measured_waist: Compare body circumference with the compatible brand and style chart. Retain the input unit and measurement basis.
+    skipped_input: Attempt a calibrated two-view waist estimate using OpenCV-assisted processing. Mark the result estimated. Offer manual entry or browsing with fit unconfirmed if the measurement or chart is insufficient.
+    free_size: A supplier-declared one-size item can be shown without waist entry. Check a known waist against the stated fit range. Exclude known out-of-range items from fit matches and mark fit unconfirmed when the range or waist is unknown.
+    stretch_fabric: Keep the supplier's size options for stretch garments sold in multiple sizes.
+  fit_and_ranking:
+    stage: Product requirements. Device validation and production models are pending.
+    body_profile: Estimate supported dimensions from front and side observations after calibration. Record units, landmarks, source and uncertainty for each. Preserve manual waist priority.
+    upper_body_targets: [height, chest_or_bust_girth, shoulder_width, neck_to_waist_length, arm_length]
+    lower_body_targets: [waist_girth, seat_or_hip_girth, thigh_girth, inside_leg_length, outside_leg_length]
+    fit_filter: Evaluate every relevant published, in-stock variant against the applicable brand and style chart, measurement basis, garment length, cut, ease and stretch. Resolve the label per variant. Keep uncertain fits separate from supported matches.
+    colour_ranking: Rank fit-compatible items using colour preferences, optional calibrated shopper colour with permission, pattern and outfit compatibility. If lighting or consent is missing, rely on preferences and garment colours. Colour cannot override a failed fit or unavailable stock.
+    counts: Report physical units, distinct variants and style-colour choices separately. Intermediate counts depend on inventory and measurements. Return up to ten distinct looks.
+    appearance: Preserve the shopper, garment cut, colours, print and proportions. Label generated previews as simulations. Require independent size evidence before claiming that an image depicts a specific fit.
+  outfit_results:
+    selection: In every category of both active collections, offer Full set as the last garment choice.
+    single_item: Lead with the requested garment type. For formal shirts suggest compatible trousers, and for formal trousers suggest a compatible shirt. Use category-appropriate combinations, fit, preferences and approved stock from the same store.
+    extra_piece: Show the accompanying piece on the shopper when a preview is ready. Point to it with an arrow captioned "This is suggested for you". Preserve the distinction between requested and suggested pieces in the QR shortlist.
+    full_set: Recommend a complete look appropriate to the category. Identify all included pieces and whether the catalogue sells them together or separately.
+    availability: If a companion is unavailable, keep the eligible requested item and report that a match is unavailable. Offer a Full set result only when the whole look is available.
+    identification: Keep the photo clear of item numbers. Beside it, show the requested garment name and size guidance. In the detail table label each piece's shopper-facing item code and size separately. A missing code stays unlisted.
+    detail_table: Below the preview, put the requested item first and include each suggested or set piece with its role, brand, colour, size guidance, item code, current availability and all approved customer-facing supplier details where provided, including fabric, fit, pattern and measurements with units.
+
+shopper_website:
+  entry: Reserve within 60 seconds. Compare codes and approve on the store phone. Open the same shortlist in the bound browser as a guest until the deadline, initially 600 seconds from reservation. Register and Login sit below the looks.
+  profile: Verify the shopper account to save. Offer opt-in auto-save for future approved visits in this signed-in browser. Allow owner-only edits on copies and deletion. Clear pending consent on account change or sign-out.
+  saved_looks: Show up to ten saved looks in one mobile column. Each shows the shopper wearing the selection when the preview is ready. Preserve the requested, suggested or set role for each piece and show its size guidance, item code, details and current availability.
+  later_visit: The customer can reopen the claimed shortlist through their account at home. Recheck availability and clearly label a subsequently sold-out item. A pending or failed render retains its status alongside the item details.
+
+store_dashboard:
+  device: laptop
+  catalogue_inputs:
+    - Supplier PDFs and other documents containing product details or images
+    - Product-only photos and photos of garments worn by a supplier's model
+  build_input_formats: [digital PDF, CSV, XLSX]
+  additional_inputs: Scanned PDFs and standalone page images use OCR and review. Add structured document readers as formats are identified. Preserve an unsupported original in review and request a supported export.
+  item_identity: Each supplier product record describes one item for sale. Its text identifies the target garment and supplies the brand, variant, and SKU when listed.
+  outfit_photo: Extract only the garment described in the record. Other visible garments do not create stock entries.
+  catalogue_delivery: Staff upload catalogue files through the store dashboard. Importing or restocking updates that store's records. Example catalogues are separate downloads, independent of model training and model weights.
+  scope: Apply the same import rules to all brands, garment categories, colours, and capture devices. Test examples do not define training classes or inventory.
+
+proposed_import_workflow:
+  primary_photo: Approve a fully opened target garment worn, laid flat or shown on a hanger or mannequin. Its outline, cut, colour and any pattern must be legible for the exact style and colour.
+  garment_visibility: For tops check the neckline, shoulders, sleeves and bottom hem. For trousers check the waistband, both legs and both hems. Apply equivalent landmarks to other categories.
+  request_replacement: Keep folded, detail-only, substantially cropped, tucked or obscured items in review until staff supply a full view. A second full view can document additional details. Use supplier evidence for hidden regions.
+  product_only_image: Keep the original item detail when the photo matches the variant.
+  worn_garment: Locate the item named by the supplier record, isolate visible fabric, and show the result beside the original page for review. Preserve the original. A missing SKU does not prevent draft extraction.
+  incomplete_or_ambiguous: Ask staff to identify the item or supply another image before publishing it.
+  source_identity: Keep the supplier variant ID, supplier SKU and physical store piece ID separate. Enrich a draft only with a documented match within its store and supplier. Record both sources and hold conflicting matches for review.
+  measurements: Keep the original size label, dimension, value, unit, and measurement basis as supplied. Convert explicit length units to centimetres for comparison. Flag unclear units or measurement basis for staff review.
+  initial_release: Have staff approve extraction results before they become visible to shoppers.
+
+project_reviews:
+  describe: [What Codex can verify, What needs a person or a real device, Evidence, Open questions]

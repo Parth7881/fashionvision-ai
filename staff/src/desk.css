@@ -1,0 +1,261 @@
+.layout:has(.desk-page) {
+  display: block;
+  min-height: 0;
+}
+.layout:has(.desk-page) > aside {
+  display: none;
+}
+.desk-page {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.desk-page h2 {
+  font:
+    600 20px/1.35 "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.4px;
+  margin: 24px 0 14px;
+}
+.desk-page h1 {
+  font-size: clamp(25px, 3vw, 32px);
+  letter-spacing: -0.8px;
+}
+.desk-page button,
+.desk-page select {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  font:
+    600 14px/1.3 "Segoe UI",
+    sans-serif;
+  min-height: 40px;
+  padding: 9px 14px;
+}
+.desk-page button:hover {
+  background: var(--panel);
+}
+.desk-page button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.desk-page small {
+  font-size: 13px;
+  line-height: 1.5;
+  display: block;
+  color: var(--muted);
+  margin: 4px 0;
+}
+.desk-page .fields,
+.desk-page .fields form,
+.desk-bar,
+.desk-head,
+.desk-page nav,
+.desk-row,
+.today {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.desk-row,
+.desk-head,
+.desk-bar {
+  justify-content: space-between;
+}
+.desk-bar {
+  padding: 22px clamp(18px, 3vw, 40px);
+  background: #191b29;
+  color: white;
+}
+.desk-bar bdi {
+  font-weight: 600;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+.desk-bar small {
+  color: var(--mist);
+}
+.desk-bar button {
+  background: transparent;
+  color: white;
+  border-color: var(--edge);
+}
+.desk-bar button:hover {
+  background: var(--mint);
+}
+.desk-page nav {
+  padding: 0 clamp(12px, 2.5vw, 34px);
+  border-bottom: 1px solid var(--line);
+  gap: 4px;
+}
+.desk-page nav button {
+  min-height: 54px;
+  color: var(--muted);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+.desk-page nav [aria-current] {
+  color: var(--ink);
+  border-color: var(--mint);
+}
+.desk-body {
+  padding: clamp(18px, 3vw, 40px);
+  padding-top: 24px;
+}
+.desk-page fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.desk-head {
+  margin-bottom: 20px;
+}
+.desk-body > [role="status"]:not(:empty) {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-left: 3px solid #ffcd90;
+  background: #412f2c;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 12px;
+}
+.metrics > div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 12px;
+}
+.metrics > div:first-child {
+  background: var(--raised);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.metrics span {
+  font-weight: 600;
+  font-size: 14px;
+}
+.metrics b {
+  display: block;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin: 8px 0;
+}
+.today {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 12px 28px;
+  font-variant-numeric: tabular-nums;
+}
+.today b {
+  margin-right: auto;
+}
+.desk-page .scroll {
+  overflow: auto;
+}
+.desk-page table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  margin-bottom: 14px;
+  white-space: nowrap;
+}
+.desk-page th,
+.desk-page td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.desk-page th {
+  font-size: 13px;
+  color: var(--mist);
+  background: var(--raised);
+}
+.desk-page td:last-child,
+.desk-page th:last-child {
+  text-align: right;
+}
+.desk-page p {
+  margin: 10px 0 18px;
+  color: var(--muted);
+}
+.desk-row {
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+  gap: 14px;
+}
+.desk-page .fields label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.desk-page input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.desk-page input[type="number"] {
+  width: 80px;
+  padding: 8px;
+  margin: 0;
+}
+.desk-page .danger {
+  color: #ffaba7;
+  border-color: #ffaba7;
+}
+.desk-page .zone {
+  max-width: 400px;
+}
+.desk-page dialog {
+  border: 1px solid var(--edge);
+  max-width: min(430px, 90vw);
+  border-radius: 14px;
+  padding: 26px;
+  color: var(--ink);
+}
+.desk-page dialog h2 {
+  margin: 0 0 10px;
+}
+.desk-page dialog::backdrop {
+  background: #0e101cbd;
+}
+.desk-page .apply,
+.desk-page .apply:hover {
+  background: var(--ink);
+  color: white;
+}
+.desk-page .pair-review {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.desk-page .pair-review form {
+  max-width: 590px;
+}
+@media (max-width: 660px) {
+  .desk-page nav button {
+    padding: 8px;
+    min-height: 42px;
+  }
+  .desk-page .fields {
+    gap: 8px;
+  }
+  .desk-page .fields form {
+    gap: 8px;
+  }
+  .desk-bar,
+  .desk-body {
+    padding: 16px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics > div {
+    padding: 10px;
+  }
+}

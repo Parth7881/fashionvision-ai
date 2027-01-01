@@ -1,0 +1,89 @@
+.catalogue .source-card {
+  background: #163c3c;
+  padding: 18px 22px;
+  border-radius: 12px;
+  margin: 18px 0;
+  border: 1px solid var(--line);
+}
+.catalogue .source-card h2 {
+  margin-top: 0;
+}
+.catalogue summary {
+  cursor: pointer;
+  color: var(--mint);
+  margin: 10px 0;
+}
+.catalogue .source-card pre {
+  white-space: pre-wrap;
+}
+.catalogue .source-card img {
+  max-width: 100%;
+  height: auto;
+}
+.catalogue label {
+  display: block;
+  margin-top: 16px;
+}
+.catalogue select,
+.catalogue input {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  margin-top: 6px;
+}
+.catalogue input[type="file"] {
+  width: min(100%, 460px);
+  background: var(--panel);
+}
+.catalogue table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 510px;
+}
+.desk-page .catalogue table th:last-child,
+.desk-page .catalogue table td:last-child,
+.catalogue table th,
+.catalogue table td {
+  text-align: left;
+  padding: 7px 12px;
+}
+.desk-page .catalogue th:last-child {
+  text-align: left;
+}
+.catalogue table th:first-child {
+  width: 25%;
+}
+.catalogue table td input {
+  margin: 0;
+  font: inherit;
+  min-height: 38px;
+  padding: 6px 10px;
+}
+.catalogue td bdi {
+  white-space: pre-wrap;
+}
+.catalogue .decision {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.catalogue .decision label {
+  flex: 1 1 245px;
+  margin: 0;
+}
+.catalogue .decision input {
+  margin-bottom: 0;
+}
+.catalogue [role="alert"],
+.catalogue [role="status"]:not(:empty) {
+  padding: 12px 16px;
+  background: #412f2c;
+  color: #ffcd90;
+}
+.catalogue fieldset {
+  min-width: 0;
+}
+.catalogue .desk-row small {
+  display: block;
+}

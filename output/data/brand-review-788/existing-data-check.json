@@ -1,0 +1,20 @@
+{
+  "products_checked": 441,
+  "images_matching_saved_sha256": 441,
+  "unique_variants_linked": 3920,
+  "brands": {
+    "Dennison": 105,
+    "Indian Terrain": 115,
+    "Dennis Lingo": 50,
+    "Snitch": 43,
+    "The Savile Row Company": 43,
+    "Andamen": 85
+  },
+  "rows_with_garment_chest_or_waist": 1879,
+  "body_chest_or_waist": 911,
+  "sources": {
+    "variants.csv": "92681fad4f6f1d8376cfe81f8b9dbf385258a9b444d6599dbe6a023fe799868a",
+    "products.csv": "1e8e4c3f68369c3e8648b17c7d113d9c3a346fb58b9fb419d243144067551491"
+  },
+  "authority": "offline only"
+}

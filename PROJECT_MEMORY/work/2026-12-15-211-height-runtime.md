@@ -1,0 +1,43 @@
+# 211 · Height output and Android inference · 15 December 2026
+
+Part 2 of 8 is active. Seven delivery workstreams remain. This follows the [four empty-scene checks](2026-12-15-210-vivo-rotation.md). No personal capture, deployment, fit decision or production model approval is authorised by these checks.
+
+## Baseline and decision review
+
+The baseline offset run repeated 17 cases across seven tests in 14.326 seconds. Both unsurveyed five-centimetre forward controls with a cropped mask and biased toes repeated 172.5 cm on a 170 cm synthetic fixture. See the [previous control results](203-offset-results.json) and [perspective explanation](2026-12-15-206-vivo-camera.md#why-the-two-simulated-outliers-matter). A fixed subtraction would corrupt the clean cases. [Bodygram's front and right views](https://docs.bodygram.com/platform/pose-guidelines) are useful framing guidance. A turn between views does not give a calibrated simultaneous stereo pair. Provider comparison remains pending.
+
+[OpenCV projection](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) gives a disparity of 60 px at 204 cm and 61.51 px at 199 cm for a hypothetical 408 px focal length and 30 cm stereo baseline. With a one-pixel bound on disparity each, the intervals overlap. Claude Code Opus High independently reviewed this and proposed using stereo only to reject contradictions. Codex retained the bounded-error analysis because repeated observations can share systematic error. No assumption of independent random error, actual stereo hardware or a calibrated phone. [ARCore raw depth](https://developers.google.com/ar/develop/java/depth/raw-depth) and [the sample](https://github.com/google-ar/arcore-android-sdk/blob/master/samples/raw_depth_java/app/src/main/java/com/google/ar/core/examples/java/rawdepth/RawDepthActivity.java) require attention to confidence and fresh timestamps. Neither exists in the current camera diagnostic. Do not infer the occupied plane from two agreeing model outputs.
+
+## Android runtime review
+
+* The [MediaPipe disclosure](https://developers.google.com/edge/mediapipe/solutions/privacy) describes metrics. The [Java task runner](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/java/com/google/mediapipe/tasks/core/TaskRunner.java) constructs a logger. Checked the published [tasks-vision 1.4.0 POM](https://dl.google.com/dl/android/maven2/com/google/mediapipe/tasks-vision/1.4.0/tasks-vision-1.4.0.pom) and [tasks-core POM](https://dl.google.com/dl/android/maven2/com/google/mediapipe/tasks-core/1.4.0/tasks-core-1.4.0.pom). Bytecode in the matching core AAR constructs RemoteLoggingClient and references TransportRuntime and CCTDestination. This is evidence of a reporting path. No Android transmission was measured. Defer this runtime for the offline experiment.
+* Selected [bundled LiteRT](https://ai.google.dev/edge/litert/android) with the [Java Interpreter](https://ai.google.dev/edge/litert/api_docs/java/org/tensorflow/lite/Interpreter) for a separate CPU-only synthetic test. Keep the Play services runtime, camera, actual people and store app outside this experiment. Running each raw network alone cannot validate MediaPipe decoding, rotation, ROI, pose, segmentation or height. The dedicated LiteRT Android privacy URL was unavailable. Check the actual APK, including transitive permissions, before testing on hardware. No guarantee of zero device telemetry.
+* Local Google Maven artifact SHA-256 values for this audit follow. The API manifest includes FOREGROUND_SERVICE and FOREGROUND_SERVICE_DATA_SYNC for model downloads. The probe has no model download use case.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| tasks-core 1.4.0 | 9292EEA3D87D0DF5A2B632B3D3C77598A9996789BD50CADECBB26035CF9B1C2F |
+| litert 2.3.0 | 9508C6E9142646F0F2BC1FE68B3925FB470EE7DDD29114540339A04A8AB189DC |
+| litert-api 2.3.0 | 20F630E9ED0B4F0564DA616FD3D6406F3013CACAD7D492CBE2963330F519256B |
+
+## Local measurement verification
+
+* The [replay](../../measurement/__main__.py) now hides both numeric heights by default. Even the explicit diagnostic path reports null usable height, manual entry required, an unavailability reason and no sizing. The [reproduction guide](../../measurement/README.md) explains exit status and the new flag. This protects the CLI output. The internal geometric ambiguity still exists.
+* [Tests](../../measurement/test_run.py) cover a deliberately wrong 204 cm standing line for the 199 cm fixture, a clean case, blocked station, incomplete sequence and option handling. Codex rejected an initial 194 cm test with a weak assertion that could accept null. Claude corrected it to require a completed control and the observed 172.5 cm diagnostic. Six [stereo checks](../../measurement/test_plane_evidence.py) cover sensitivity, overlapping intervals and systematic bias.
+* Compared baseline and [final diagnostic matrix](211-offset-results.json) by case, diagnostic height, signed error, refusal, depth verification and initial event. Zero differences across 17 cases. All 17 require manual height and have no usable height. Seven matrix tests passed in 13.607 s. The two biased outputs remain reproducible with explicit diagnostic opt-in.
+* Default Windows suite passed 126 tests with two deliberate SDK skips in 35.050 s. Opt-in ran 128 of 128 successfully in 37.116 s with synthetic or approved public inputs. Two failed Clearcut sends were logged again. Ruff checks and formatting passed. Repository validation found 59 unique entries. No participant input or production inference cost.
+
+## Android build evidence
+
+The [separate probe](../../mobile/android/inferenceprobe/README.md) uses Android instrumentation against its own debug package. Codex verified the exact Interpreter API and Claude removed the missing setUseNNAPI call. The first compiled APK included wake lock, network state, boot receiver and application permissions through dependencies, despite removal of the two foreground service permissions. That build was rejected before installation. Claude scoped exclusions to Play AI delivery and lifecycle runtime. See [manifest merging](https://developer.android.com/build/manage-manifests), [probe manifest](../../mobile/android/inferenceprobe/app/src/main/AndroidManifest.xml) and [build file](../../mobile/android/inferenceprobe/app/build.gradle.kts). Any linkage failure on-device still fails the test.
+
+Lint hit List.removeLast on JDK 17. Verified the project-local Temurin 21.0.13.1+2 Windows JDK zip against the [publisher metadata](https://api.adoptium.net/v3/assets/latest/21/hotspot?architecture=x64&image_type=jdk&os=windows&vendor=eclipse) SHA-256 bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2. Reran with that JDK and kept the lint check enabled. No global Java settings changed.
+
+* Assembly, tests and lint passed, then repeated offline with 50 tasks executed. 19 tensor validation and seven latency tests passed. Lint reported zero errors and five warnings covering SDK versions, ARM-only support, backup attribute and launcher icon. No release tasks seen. The store and camera apps were unchanged.
+* Offline rebuild APK SHA-256 `33C098850C89C4A80663FC2AA178DB0C735A6212493CF7D3891E5DD03EE1AF63`. APK hashes differed between builds. The two model and two ARM64 library digests matched between builds. Checked signature v2 and 16 KiB zip alignment. Both final manifests requested zero permissions, disabled backup and contained the self-targeting instrumentation with no activity, service, receiver or provider. Check the exact binary again if rebuilt.
+* Local build path is `mobile/android/inferenceprobe/app/build/outputs/apk/debug/app-debug.apk`. No phone detected on the ADB check. Physical execution, actual timing, library loading and behaviour on Android remain unverified. No customer data, phone deployment or cloud changes. A successful numeric smoke test alone would not validate pose, app privacy or size.
+* Claude Code Opus High authored changes, tests and fixes. Codex provided scoped public comparisons and selected source, challenged the review, applied and verified. Six tool-free calls totalled USD 3.04931625 in CLI estimates. No personal content sent. Next run the [instrumentation check](../../mobile/android/inferenceprobe/README.md#device-check) on the authorised Vivo. Allow one session for that check and related corrections. Independent evidence of the occupied plane, full inference flow, privacy checks, human comparisons, provider and fit validation remain open.
+
+## TUMHARA KAAM
+
+No personal images or new board capture. The next phone check uses generated numeric inputs only.

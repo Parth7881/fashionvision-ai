@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Menswear | Fashion Vision</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#13151b;color:#f4f4f5;font:15px/1.5 'Segoe UI',sans-serif}main{max-width:1550px;margin:auto;padding:32px 4vw}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #383a44;padding-bottom:20px}b,small{color:#8de3c9;letter-spacing:.13em;font-size:12px;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;line-height:1.2;margin-top:6px}p,span{color:#c1c4d1}input,select,button{font:inherit;color:inherit;border:1px solid #414553;border-radius:8px;padding:10px;background:#21242d;min-width:0;cursor:pointer}input{cursor:text}button:hover,select:hover{border-color:#8de3c9}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #9ef4de}nav{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 14px}nav button[aria-pressed=true]{background:#a8efda;color:#122a23;border-color:transparent;font-weight:600}form{display:grid;grid-template-columns:1.55fr repeat(5,1fr) 1.3fr;gap:9px}.bar{margin:19px 0}.bar button{background:none;border:0;color:#a8efda;padding:4px}#grid{display:grid;gap:24px 18px;grid-template-columns:repeat(auto-fill,minmax(208px,1fr))}.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:5px}.card img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f3f3f3;border-radius:9px;margin-bottom:7px}.card:hover img{outline:2px solid #a8efda}.card strong{font-weight:600;text-wrap:pretty}.card span{font-size:13px}.card small{font-size:11px}dialog{width:min(1070px,96vw);color:inherit;background:#1b1e26;border:1px solid #474b57;border-radius:14px;padding:22px}dialog::backdrop{background:#050609ce}.details{display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr);gap:24px}dialog img{width:100%;max-height:65vh;object-fit:contain}dialog p{margin:12px 0}dialog a{color:#9ceacf}#scroll{overflow:auto;max-height:47vh}table{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px;width:100%;text-align:left}th,td{white-space:nowrap;border-bottom:1px solid #414553;padding:9px}th{position:sticky;top:0;background:#323544}td:first-child,th:first-child{position:sticky;left:0;background:#282c35;z-index:1}th:first-child{z-index:2}.body{color:#a8efda}.muted{font-size:13px}#close{margin-left:auto}#count{font-weight:600}#grid:empty:after{content:"No matches. Clear the filters to see all products."}
+@media(max-width:1050px){form{grid-template-columns:repeat(4,minmax(0,1fr))}input{grid-column:span 2}}@media(max-width:650px){main{padding:20px 14px}form,#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#grid{row-gap:22px}.details{display:block}dialog{padding:12px}dialog img{max-height:32vh}nav button{font-size:14px}h2{font-size:20px}.card strong{font-size:14px}}
+</style>
+<main><header><div><b>Fashion Vision &nbsp; / &nbsp; Catalogue lab</b><h1>Men’s collection</h1></div><p>Local test data · Sizes in cm<br>Listed variants, no stock or fit approval</p></header>
+<nav aria-label="Collection"></nav>
+<form onsubmit="return false"><input type=search placeholder="Search by name, fit or fabric" aria-label="Search products"></form>
+<div class=bar><div id=count aria-live=polite></div><button id=reset>Clear filters</button></div><div id=grid></div>
+<dialog aria-label="Product details"><div class=bar><b id=brand></b><button id=close>Close ×</button></div><div class=details><img id=photo alt=""><section><h2></h2><p id=info></p><div id=scroll tabindex=0></div><p class=muted id=legend></p><a target=_blank rel="noopener noreferrer" id=source>View brand listing ↗</a></section></div></dialog></main>
+<script>
+const catalogue=/*CATALOGUE*/;
+const $=s=>document.querySelector(s),node=(tag,text,cls='')=>{let e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
+let current='All',fields=['kind','brand','colour','pattern','size','evidence'];
+const meaning={body:'Body reference',garment:'Garment',chart:'Chart only',nominal:'Nominal inches',label:'Size label only'};
+const filters=fields.map((key,i)=>{
+ let s=node('select',''),name=['Garments','Brands','Colours','Patterns','Sizes','Size evidence'][i];s.setAttribute('aria-label',name);s.append(new Option('All '+name.toLowerCase(),''));
+ let values=new Set(catalogue.flatMap(x=>i<4?[x[key]]:x.options.map(v=>v[key])));
+ [...values].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).forEach(v=>s.append(new Option(i===5?meaning[v]:v,v)));
+ $('form').append(s);s.onchange=render;return s});
+for(let title of ['All','Formal','Western casual']){let b=node('button',title);b.onclick=()=>{current=title;render()};$('nav').append(b)}
+$('input').oninput=render;$('#reset').onclick=()=>{$('form').reset();current='All';render()};
+const dlg=$('dialog');$('#close').onclick=()=>dlg.close();
+function show(x){
+ $('#photo').src=x.photo;$('#photo').alt=x.title;$('#brand').textContent=x.brand+'  /  '+x.market;$('h2').textContent=x.title;
+ $('#info').textContent=[x.colour,x.pattern,x.material,x.kind,x.occasion_review?'Check occasion · brand says '+x.source_occasion:'',x.variant_count+' variants'].filter(Boolean).join(' · ');
+ let columns=[...new Set(x.options.flatMap(v=>Object.keys(v).filter(n=>n.endsWith('_cm'))))];
+ let table=node('table',''),head=table.createTHead().insertRow(),body=table.createTBody();
+ for(let k of ['Size / fit',...columns,'Supplier SKU'])head.append(node('th',k.replaceAll('_',' '),k.startsWith('body')?'body':''));
+ for(let v of x.options){let r=body.insertRow();r.insertCell().textContent=[v.label,v.fit].filter(Boolean).join(' · ');for(let k of columns)r.append(node('td',v[k]||'—',k.startsWith('body')?'body':''));r.insertCell().textContent=v.sku||v.variant}
+ $('#scroll').replaceChildren(table);$('#scroll').scrollLeft=0;$('#scroll').scrollTop=0;
+ $('#legend').textContent=columns.length?'All measurements in cm. Swipe across for more columns. Body = published reference point. Garment = clothing dimension. Chart = basis unclear. Nominal = converted inch label. A dash means no confirmed value. All listed sizes shown.':'Size labels only. No reliably matched chart with explicit units.';
+ $('#source').href=x.source;dlg.showModal();dlg.scrollTop=0}
+function render(){
+ let q=$('input').value.toLowerCase().trim(),g=$('#grid'),count=0,matched=0;g.replaceChildren();
+ for(let b of $('nav').children)b.setAttribute('aria-pressed',b.textContent===current);
+ let f=filters.map(e=>e.value);
+ for(let x of catalogue){
+ if(current!=='All'&&x.style_group!==current||fields.slice(0,4).some((k,i)=>f[i]&&f[i]!==x[k]))continue;
+ let candidates=x.options.filter(v=>(!f[4]||f[4]===v.size)&&(!f[5]||v.evidence===f[5])&&[x.title,x.kind,x.brand,x.colour,x.fit_keyword,x.material,x.pattern,v.fit,v.sku].join(' ').toLowerCase().includes(q));
+ if(!candidates.length)continue;
+ count++;matched+=candidates.length;let b=node('button','','card'),pic=new Image();pic.loading='lazy';pic.alt='';pic.src=x.photo;
+ b.append(pic,node('small',x.brand),node('strong',x.title),node('span',x.colour+' · '+x.pattern),node('span',x.sizes.split(' | ').length+' sizes · '+x.variant_count+' variants'));
+ b.onclick=()=>show(x);g.append(b)}
+ $('#count').textContent=count+' products  /  '+matched.toLocaleString('en')+' matching variants'}
+render()
+</script></html>

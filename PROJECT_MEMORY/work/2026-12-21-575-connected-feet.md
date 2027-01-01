@@ -1,0 +1,13 @@
+# Part 2 · session 63 · connected lower outline
+
+Read the owner-supplied clip in memory. No saved frames or audio analysis. By around 2 s the app requested SIDE. Around 5–9 s feet reached the lower preview edge. Later clearance improved. SIDE 1/2 at 14.9 and 16.75 s alternated with Scale changed at 13 and 20.5 s, matching the [live status](2026-12-21-570-side-timeout.md). Handheld framing changes are visible. Neither preview nor status proves camera distance changed or identifies an erroneous mask pixel in that run.
+
+[BodySection](../../mobile/android/stationprobe/linkprobe/src/main/java/ai/fashionvision/inferenceprobe/BodySection.java) used the last foreground pixel anywhere. Controlled replay with the existing pose fixture showed 539 px vs 539 px, but one remote pixel at row 783 gave 539 vs 583 and a false rejection. At row 782 it passed. Now all three are 539 vs 539. Trace horizontally contiguous foreground from the torso down via adjacent runs in successive rows with two scratch rows. Keep raw clipping guards, require connected support to ankle level, leave metric mode and the 8% rule intact. Disconnected lower legs can cause refusal. A connected shadow, posture or camera movement can still bias results. No new service, storage or inference cost. No live performance claim.
+
+Rechecked [primary pose guidance](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker), [Android image-coordinate example](https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/pose_landmarker/android/app/src/main/java/com/google/mediapipe/examples/poselandmarker/OverlayView.kt) and [two-view workflow](https://3dlook.ai/mobile-tailor/). Retained the existing Android pipeline, with frame checks separate from physical validation. Rejected a wider scale limit and a wall-derived body scale. Registry 64 entries verified. GPT-6 direct, High recommended.
+
+Two new [regressions](../../mobile/android/stationprobe/linkprobe/src/test/java/ai/fashionvision/inferenceprobe/FieldTrialTest.java) failed first. Both builds passed 77/77 JVM tests with 0 lint errors and 10 warnings. Measurement suite 519/519. Verified signed ARM64 trial AE0097E681EC0A8EF18162DA0FF06E7F030B116E544C96B6EE4A2DC026A6CF10 on Vivo. [No-camera checks](../../mobile/android/stationprobe/linkprobe/src/androidTest/java/ai/fashionvision/inferenceprobe/BoardCheck.java) passed floor noise, broken leg masks, deadline and automatic finish. Runner removed, camera access unchanged, cold launch 1132 ms. Regular build restored locally. No production deployment. Live pair and measurement accuracy remain open.
+
+## TUMHARA KAAM
+
+No immediate repeat. For the next voluntary check, use a fixed support with margin below both feet through the turn. No video needed.

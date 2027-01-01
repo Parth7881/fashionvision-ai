@@ -1,0 +1,19 @@
+# Generated Gradle and Android build output for the debug-only G3 probe.
+.gradle/
+.kotlin/
+build/
+app/build/
+.cxx/
+captures/
+local.properties
+*.apk
+*.aab
+*.hprof
+*.iml
+.idea/
+.DS_Store
+
+# Model assets are generated into app/build/ from the pinned archive.
+# Never commit a .tflite or .task file into this project.
+*.tflite
+*.task

@@ -1,0 +1,37 @@
+# Use instead of compose.alerts.yaml with the approved production route directory.
+services:
+  monitor:
+    networks: !override [probes, dispatch]
+  alertmanager:
+    image: prom/alertmanager@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 192m
+    command:
+      - --config.file=/etc/alertmanager/fv.yml
+      - --storage.path=/alertmanager
+      - --data.retention=120h
+      - --cluster.listen-address=
+      - --enable-feature=receiver-name-in-metrics
+    networks: [dispatch, paging]
+    secrets: [delivery_ca, delivery_token]
+    volumes:
+      - production_notifications:/alertmanager
+      - ${FV_ROUTES:?approved production route directory}/router.yml:/etc/alertmanager/fv.yml:ro
+    logging:
+      driver: local
+      options: {max-size: 2m, max-file: "2"}
+volumes:
+  production_notifications:
+networks:
+  dispatch: {internal: true}
+  paging:
+    external: true
+    name: "${FV_PROD_PAGE_NET:?dedicated production network}"
+secrets:
+  delivery_ca: {file: "${FV_PROD_DELIVERY_CA:?trusted receiver CA PEM required}"}
+  delivery_token: {file: "${FV_PROD_DELIVERY_TOKEN:?separate webhook token file required}"}

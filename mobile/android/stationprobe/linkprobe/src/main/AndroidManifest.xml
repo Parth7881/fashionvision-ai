@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      The default probe uses rear input and Outline Check uses front input. The merged
+      permission set must stay CAMERA plus the AndroidX signature self
+      permission. The removals below are tombstones: a no-op when the node is
+      absent, and the reason a transitive runtime cannot quietly add network or
+      foreground-service reach without this file changing.
+    -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" tools:node="remove" />
+
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:label="${probeLabel}"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <!--
+          profileinstaller auto-merges this receiver exported with a DUMP signature permission.
+          The tombstone must keep the fully qualified name so the merger can match and drop it.
+          MissingClass is expected: the class lives only in a transitive runtime-only
+          dependency and this element removes the receiver, so there is nothing to resolve.
+          Suppression is scoped to this element only; do not widen it.
+        -->
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            tools:node="remove"
+            tools:ignore="MissingClass" />
+
+        <!--
+          Sole launcher of this separate debug APK. The class keeps the shared
+          ai.fashionvision.inferenceprobe package, so the name is fully
+          qualified rather than relative to the ai.fashionvision.linkprobe
+          namespace. The existing inference probe APK is untouched.
+        -->
+        <activity
+            android:name="ai.fashionvision.inferenceprobe.ProbeActivity"
+            android:exported="true"
+            android:label="${probeLabel}">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

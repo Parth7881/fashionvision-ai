@@ -1,0 +1,20 @@
+# Build only with the restricted tar context produced by package_try_on.py.
+ARG PYTHON_BASE=python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+FROM ${PYTHON_BASE} AS deps
+COPY requirements-linux.lock /build/requirements-linux.lock
+COPY wheels/ /build/wheels/
+RUN python -m venv /opt/runtime && /opt/runtime/bin/python -m pip install \
+    --no-index --find-links=/build/wheels --no-cache-dir --only-binary=:all: \
+    --require-hashes -r /build/requirements-linux.lock && /opt/runtime/bin/python -m pip check
+
+FROM ${PYTHON_BASE}
+ENV PATH=/opt/runtime/bin:$PATH PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /service
+COPY --from=deps /opt/runtime /opt/runtime
+COPY fashion_api/ ./fashion_api/
+COPY manifest.json ./manifest.json
+USER 65532:65532
+RUN python -c "from fashion_api import main, expiry, try_ops, try_on; from fashion_api.try_sessions import pairing_code; pairing_code('https://selfcheck.invalid')"
+EXPOSE 8080
+HEALTHCHECK --interval=20s --timeout=5s --start-period=15s --retries=3 CMD ["python","-c","import urllib.request as u; r=u.build_opener(u.ProxyHandler({})).open('http://127.0.0.1:8080/health/ready',timeout=3); exit(0 if r.status==200 and r.headers.get('Cache-Control')=='no-store' else 1)"]
+CMD ["python","-m","uvicorn","fashion_api.main:from_environment","--factory","--host","0.0.0.0","--port","8080","--no-access-log","--no-proxy-headers","--limit-concurrency","32"]

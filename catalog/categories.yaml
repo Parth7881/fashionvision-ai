@@ -1,0 +1,80 @@
+# Clothing types and browsing choices. A store's inventory supplies actual products,
+# available sizes, and colours.
+shopping_groups:
+  men:
+    label: Male
+  women:
+    label: Female
+
+catalogue_only_groups:
+  men_60_plus:
+    label: Men 60+
+    base_group: men
+  women_60_plus:
+    label: Women 60+
+    base_group: women
+
+# The 60+ lists preserve optional adult catalogue vocabulary within the base group.
+# An entry choice can filter by an occasion or a style. Western stays a style
+# attribute so a formal item can also be Western without duplicating the SKU.
+browse_shortcuts:
+  formal: {category: formal}
+  western: {style: Western}
+  traditional: {category: traditional_festive}
+
+categories:
+  casual_outing:
+    label: Casual & Outing
+    occasions: [Everyday, College, Outing, Travel]
+    items:
+      men: [T-shirt, Casual shirt, Jeans, Chinos, Cargo pants, Shorts, Hoodie]
+      women: [Top, T-shirt, Jeans, Casual dress, Co-ord set, Skirt, Casual kurti]
+      men_60_plus: [Cotton polo, Linen shirt, Short cotton kurta, Stretch-waist chinos]
+      women_60_plus: [Everyday cotton saree, Straight-cut cotton kurta, Pull-on trousers, Cotton salwar]
+
+  formal:
+    label: Formal Wear
+    items:
+      men: [Formal shirt, Formal trousers, Blazer, Waistcoat, Suit]
+      women: [Office shirt, Tailored trousers, Blazer, Pantsuit, Office kurta, Office saree]
+      men_60_plus: [Pleated trousers, Cotton formal shirt, Sleeveless formal jacket]
+      women_60_plus: [Handloom office saree, Tailored salwar suit, Straight-cut kurta set]
+
+  traditional_festive:
+    label: Traditional & Festive
+    occasions: [Puja, Diwali, Navratri, Eid, Regional festivals]
+    items:
+      men: [Kurta, Pajama, Kurta-pajama set, Dhoti, Nehru jacket, Pathani suit]
+      women: [Saree, Blouse, Kurta, Salwar, Dupatta, Salwar kameez set, Anarkali, Sharara set]
+      men_60_plus: [Veshti, Mundu, Angavastram, Cotton dhoti-kurta set]
+      women_60_plus: [Kerala set mundu, Mekhela chador, Nauvari saree, Chanderi saree]
+
+  party_wedding:
+    label: Party & Wedding
+    occasions: [Birthday, Evening party, Sangeet, Reception, Wedding]
+    items:
+      men: [Party shirt, Evening suit, Sherwani, Achkan, Bandhgala suit]
+      women: [Party dress, Evening gown, Lehenga, Choli, Bridal lehenga set, Bridal saree]
+      men_60_plus: [Silk kurta, Brocade waistcoat, Embroidered bandhgala jacket]
+      women_60_plus: [Kanjeevaram saree, Banarasi saree, Embroidered salwar suit, Pre-stitched occasion saree]
+
+  sports_activewear:
+    label: Sports & Activewear
+    items:
+      men: [Sports jersey, Training T-shirt, Track pants, Gym shorts, Tracksuit]
+      women: [Workout top, Sports bra, Leggings, Track pants, Tracksuit]
+      men_60_plus: [Walking polo, Stretch walking trousers, Lightweight zip-up jacket]
+      women_60_plus: [Walking top, Straight-leg walking pants, Lightweight zip-up jacket]
+
+  home_nightwear:
+    label: Home & Nightwear
+    items:
+      men: [Lounge T-shirt, Lounge pants, Pajama set, Sleep shorts, Lungi]
+      women: [Nighty, Night suit, Kaftan, Lounge set, Pajamas]
+      men_60_plus: [Cotton lounge kurta, Drawstring cotton pajamas, Front-opening nightshirt]
+      women_60_plus: [Front-opening nighty, Loose cotton housecoat, Cotton lounge kurta]
+
+filters:
+  style: [Western, Indian, Indo-Western, Gen Z]
+  fit: [Slim, Regular, Relaxed, Oversized, Baggy, Comfort Fit]
+  easy_dressing: [Pull-on, Elastic waist, Front opening, Pre-stitched]

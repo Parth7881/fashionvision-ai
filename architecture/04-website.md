@@ -1,0 +1,64 @@
+# 04 · Private website and QR handoff
+
+**Session 100 · 26 December 2026.** [Account access and saved history](../backend/CUSTOMER.md) now implement W02, the save action on W03 and W04 locally. Account access is also embedded on W03. Reopen the private saved copy at /account/visits/{id}. The customer issuer is optional. No photo rights, provider activation or physical trial implied. Earlier notes below are historical.
+
+**Session 99 · 26 December 2026.** [Private QR and guest results](../backend/GUEST.md) implement W01 and the catalogue-only guest path of W03 locally. W02, saved W03, W04 and account actions remain design targets. The legacy description below applies to development only. No media or customer accounts are shared by the guest path.
+
+**Proposed system · 14 December 2026.** The shopper opens a private visit on their own phone without login and can save it to revisit at home. The app never needs the shopper's email. The website never receives store credentials. All four pages use the same HTTPS origin as their API gateway. Offer manual sign-in at a clean URL for returning visitors.
+
+[System sequence](01-system.md) · [Android 6–8](02-android.md) · [API changes](06-contracts.md) · [Executable examples](test_handoff_design.py)
+
+## Legacy development boundary
+
+The [local routes](../backend/fashion_api/sharing.py) support issuing, reserving, completing and reading visits. [SQL 004](../database/migrations/004_handoff.sql) permits completion with a reserved browser cookie and a shopper session. Its exit trigger cancels **only unreserved links** on Finish or revision. It has no intended-browser approval or deletion state. The [API checks](../backend/test_api.py) cover this limited contract with temporary credentials. There is no live website, OTP or customer photo service.
+
+**Migration requirement.** The target adds an approval requirement for all new private visits, including catalogue-only visits. Separate development v1 data from pilot v2 data. Block public v1 issue, claim, completion and private reads before enabling the pilot. Replace or restrict the legacy database procedures too. Test the old path directly against a new unapproved reservation. Never automatically promote old claims to approved ones.
+
+## Four pages, including recovery
+
+| Route and owner | Normal behaviour | Recovery within the same page |
+| --- | --- | --- |
+| W01 · `/claim` · claim controller | The OS scanner opens a fragment URL. Parse a single opaque token into memory and replace browser history with a clean route before loading anything else. An explicit tap reserves the visit. Show only a matching challenge and next action while waiting. | Missing, expired or already used → no private data. Ask for a fresh code while the fitting is active. Wrong code → reject on the store phone. Never accept a code entered in a URL as approval. |
+| W02 · `/account/access` · account controller | Optional Register or Login. Verify email by code in the same browser. Show the masked account, content to keep and an optional setting to save future approved visits in this signed-in browser. | Clear pending writes on switch or sign-out. A late login can open existing history only. Ordinary login opens W04. |
+| W03 · `/visits/{id}` · visit reader | After approval open directly as a temporary guest, or authorize the saved owner. Show up to ten original ranked looks with permitted previews, roles, codes, fit reasons and refreshed stock. Put Register and Login at the bottom of the guest view. | No account wall for an approved guest. Expiry or rejection blanks the guest view. Keep permitted details on render failure. Mark sold items and unavailable previews. |
+| W04 · `/account` · history and deletion | Page through the signed-in account's saved visits, reopen one, edit its private notes, disable auto-save, remove a visit, sign out or recover access via W02. | Confirm destructive intent before deletion. Hide revoked data immediately. Resume an uncertain deletion by checking its operation status. Account recovery never grants somebody else's visits by matching an email string. |
+
+React with TypeScript uses a route-level account guard, one claim coordinator and a typed transport. Use separate server-managed browser sessions for reservation and identity. A refresh can recover the outstanding reservation via an authenticated cookie status request. If the first reserve response was lost, retry in the same page with the original token and independent request UUID. Discard both on success. If both the cookie and these transient values are lost, issue a replacement through the store phone. No unattended QR scanner runs inside the website.
+
+## State machine owned by the backend
+
+A handoff records store, originating device, fitting ID, revision, shortlist ID, handoff ID, token digest, state, issue expiry, reservation ID, browser binding digest, reservation deadline, approval audit, owner subject after completion and deletion epoch. Never expose a bearer token in a status response. Limit one current unsaved handoff per list, one active reservation per handoff and one final owner per saved visit. Servers use UTC and evaluate deadlines **after acquiring locks**. Client clocks show a countdown only.
+
+| Event | Requirement and atomic effect |
+| --- | --- |
+| Issue | Authorized originating device, current active revision, eligible nonempty list. Create a fresh token with a server deadline 60 seconds from issue. A retry of the same request cannot extend it or reactivate anything. |
+| Open | GET, preview bot, refresh and back navigation have no claim side effect. |
+| Reserve | Explicit POST while `now < issue_expires_at`. The first browser wins. Bind a random independent browser retry key to this token, establish an HttpOnly reservation cookie and set a fixed deadline 600 seconds from **first reservation**. A retry for the same binding can recover it until the deadline. A different browser gets no challenge or details. |
+| Compare | Show the same short server-generated challenge on W01 and Android 7 or 8. Bind it to this exact handoff and reservation. A person compares both screens. Only an explicit approve command from the originating enrolled device with matching active revision and reservation ID can mark it approved. A display code grants no access by itself. |
+| Mismatch or abandonment | That device may reject the pending or approved unsaved reservation while active. Invalidate browser binding and any uncommitted grant. Reissue with a new ID, key and challenge. Supersede unused links immediately. Block implicit reissue over a live reservation. |
+| Revise or Finish | Revision invalidates **every unsaved** handoff from that revision. Finish cancels issued and unapproved reservations. An approved reservation survives normal Finish until its original reservation deadline. Every saved visit remains private to its owner. Device revocation is stronger than Finish and cancels unsaved grants. |
+| Guest read | Resolve only the approved cookie binding. Require current revision, live grant and server time before the fixed deadline. Return the same shortlist and authorized render versions. The QR token alone grants no read permission. |
+| Complete | Before the deadline require approval, bound cookie, verified subject and confirmed save scope. Lock the reservation and verify the same authenticated session generation. Atomically persist owner, immutable shortlist reference and permitted render grants once. End guest access on save. Allow an exact retry for that owner and binding until expiry. |
+| Expire or delete | Expiry does not remove previously saved history. Deletion revokes access, increments the authorization epoch, tombstones the visit, removes it from history and queues cleanup. No subsequent completion retry may revive it. |
+
+**Timing example.** Issue at 12:00:00, reserve at 12:00:59. An initial reserve at 12:01:00 would fail. The winning browser can complete before 12:10:59 after device approval, including after normal Finish. Approval, OTP resend and HTTP retries never extend the reservation. If the OTP expires first, a new OTP can be requested subject to limits within the remaining reservation. The 10-minute value is a prototype default.
+
+Serialize mutations in one consistent order, fitting then current handoff then private grant. Resolve IDs first, take locks, then recheck ownership, revision, revocation and server time. If Finish wins before approval, later approval fails. If approval wins, Finish preserves the pending save. If revision wins before completion, save fails. If save wins first, the resulting history is independent. History queries use the verified account subject and recorded visit, never a store or browser-supplied owner ID.
+
+## Optional profile and edits
+
+W01 → W03 after matching on either display branch. “No” keeps the store screen private. It does not authorize or forbid personal viewing. Resolve the exact store, fitting, revision, list, ranked pieces and versioned media references on the server. Never recompute outfits on scan. Keep raw inputs out of this grant. Refresh availability separately. Reapply authorization and withdrawal checks for each preview and thumbnail.
+
+On W03 offer W02. Confirm “Save this visit” once after verification. Offer “Also save future approved visits in this browser” separately and default it off. For each later approved visit, the same signed-in browser may submit a protected completion request automatically. A scan alone cannot save. Revoking consent, switching accounts, session expiry or logout must invalidate pending callbacks before any new write. Keep notes and favourites on the private copy. Any future crop or photo edit creates an owner-only derivative with source and deletion linkage. Never change the original look, fit or SKU. A browser that loses its binding cannot recover unsaved guest content by entering an email.
+
+## Browser, identity and media boundaries
+
+* Use a URL such as `https://shop.example/claim#opaque-token`. The [fragment](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment) stays out of the initial HTTP request. Scripts and scanner history can still expose it. Use no analytics or third-party scripts on these pages, remove the fragment immediately and never log request bodies, authorization, cookies or visit paths. The [QR encoder](https://github.com/nayuki/QR-Code-generator/blob/master/python/qrcodegen.py) transports the link. Physical scanning needs its own trial.
+* The matching step draws on the [device authorization comparison](https://www.rfc-editor.org/rfc/rfc8628.html#section-3.3.1). This is an application-specific protocol. It reduces an accidental wrong scan. It cannot prevent a shopper approving without checking, a relayed challenge or a compromised handset. Test comprehension and accessibility before real photos. Never auto-approve on a timer.
+* Use [Supabase email OTP](https://supabase.com/docs/guides/auth/auth-email-passwordless) through a proposed same-origin backend adapter. Configure a code template and verify the intended account and purpose. Check the provider signature, issuer, audience and expiry using the appropriate [verification method](https://supabase.com/docs/guides/auth/jwts). Derive the shopper identity from issuer and subject. Do not accept a role asserted by the browser.
+* Rotate session ID on authentication and sign-out. Set host-only Secure, HttpOnly, Path=/ cookies with SameSite protections. Use a session-bound anti-CSRF value plus expected Origin on authenticated writes, including approval of saving and deletion. Apply attempt limits by operation. Follow [OWASP session guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) and [request forgery prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html). Disable framing, private response caching and cross-origin credential access. Keep browser storage free of personal data and tokens.
+* Authorize private media through the gateway on every read. Keep bytes out of service-worker caches. Revoke object URLs, blank the view on sign-out or page hide, and revalidate before redisplay including history restoration. Abort old in-flight requests on account change. Previously downloaded files or screenshots outside the service cannot be recalled.
+
+## Acceptance
+
+[Run the proposed rules](test_handoff_design.py) as deterministic examples. Next prove the same outcomes with transactional SQL, two independent browsers, a real second phone and interrupted network. Include a link preview, two similar codes, lost responses, blocked cookies, account switch, Finish race, deletion during rendering, late worker output and returning from a home network. No customer media until the legacy completion path is closed and physical confirmation has been reviewed.

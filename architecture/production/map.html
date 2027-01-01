@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fashion Vision · Production architecture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#152f34;font:15px/1.4 "Segoe UI",sans-serif}main{max-width:1500px;margin:auto;padding:26px 3vw}
+header,footer,.strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.1px}h2{font-size:19px;letter-spacing:-.35px}small,.label,b{font-size:12px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.label{color:#226456}header span{background:#ffe8c9;color:#783e04;padding:9px 14px;border-radius:24px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid>a{background:white;border:1px solid #c8d5d2;border-radius:12px;padding:14px 18px;display:block;text-decoration:none;color:inherit}
+.grid>a:hover,.grid>a:focus{outline:3px solid #2d8b7c}p{color:#43595d;margin-top:5px}
+b{color:#226456;display:inline-block;margin-right:9px}nav{margin:17px 0 9px;font-weight:700}nav small{margin-right:12px;color:#597172}.strip{background:#103941;color:white;border-radius:10px;padding:13px 18px;margin-top:13px}.strip small{color:#9ce4d2}.strip span{font-size:14px}.grid .ai{border-top:4px solid #1b8470}.grid .hold{border-top-color:#bb7926}
+footer{margin-top:15px;font-size:14px}a{color:#145950}footer a{margin-right:16px}.rule{margin-top:14px;border-left:4px solid #bb7926;padding:8px 14px;background:#fffaf1}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:18px}h1{font-size:25px}}
+@media print{@page{size:A4 landscape;margin:7mm}body{print-color-adjust:exact;font-size:12px}main{padding:2px}.grid{grid-template-columns:repeat(3,1fr)}.grid>a{padding:10px}.strip{padding:8px}h2{font-size:16px}}
+</style></head><body><main>
+<header><div><div class="label">Fashion Vision AI &nbsp; / &nbsp; Baseline A &nbsp; / &nbsp; 25 Dec 2026</div><h1>From store inventory to a private fitting</h1></div><span>Design reviewed &nbsp; · &nbsp; Release on hold</span></header>
+<nav><small>01 / Access</small>Three clients, three scopes</nav>
+<div class="grid">
+<a href="../03-windows.md"><h2><b>05</b> Windows staff</h2><p>Publish reviewed editions, receive tags and sell pieces. No customer image access.</p></a>
+<a href="../02-android.md"><h2><b>01</b> Android pilot</h2><p>One active fitting per enrolled phone. Ask before capture, preview and display.</p></a>
+<a href="../04-website.md"><h2><b>07</b> Personal website</h2><p>Reserve QR in 60 s. Compare and approve, then view as a guest or choose to save.</p></a></div>
+<div class="strip"><small>↓ HTTPS &nbsp; / &nbsp; FastAPI</small><strong>Verify actor → resolve branch → check revision and consent → commit once</strong><span>PostgreSQL is authoritative</span></div>
+<nav><small>02 / Decisions</small>Fit and stock determine eligibility. Rendering follows selection.</nav>
+<div class="grid">
+<a class="ai" href="AI.md"><h2><b>02</b> Measurement &amp; size</h2><p>Manual pilot or supervised spans. Check the whole interval against the chart. Withhold uncertain sizes.</p></a>
+<a class="ai" href="AI.md"><h2><b>04</b> Outfit ranking</h2><p>Filter by store, stock and eligibility. Score distinct looks, return up to ten and recheck availability.</p></a>
+<a class="ai hold" href="AI.md"><h2><b>03</b> Optional try-on</h2><p>Separate permission and still image. Render the first eligible look. Fall back to approved originals.</p></a></div>
+<nav><small>03 / Persistence</small>Protect transactions, isolate media and rehearse recovery</nav>
+<div class="grid">
+<a href="CONTRACTS.md"><h2><b>06</b> Stock ledger</h2><p>One writer per branch. Atomic sale and outbox. Refresh a snapshot if an event is missing.</p></a>
+<a href="OPERATIONS.md"><h2>Private objects &amp; workers</h2><p>Scope every job to a purpose. Reject expired workers and purge late outputs after withdrawal.</p></a>
+<a href="GATES.md"><h2><b>08</b> Production release</h2><p>Stage, test on real devices, restore and reconcile. Roll back a feature without undoing sales.</p></a></div>
+<div class="rule"><strong>Next · Part 5.02</strong> &nbsp; First store, invitations and recovery. Existing staff access passed in a local browser. Native build pending. Shopper choices, field trials and deployment stay on hold.</div>
+<footer><div><a href="README.md">Master design</a><a href="REVIEW.md">Risk review</a><a href="EVIDENCE.md">Capacity model</a><a href="SOURCES.md">Sources</a></div><span>Target topology &nbsp; / &nbsp; 8 parts &nbsp; / &nbsp; 23 client pages</span></footer>
+</main></body></html>

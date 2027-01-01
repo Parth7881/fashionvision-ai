@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+models/
+private/
+*.jpg
+*.jpeg
+*.mp4
+*.mov
+*.avi
+*.png
+!G3-no-print-setup.png
+!G3-wall-200cm.png
+!G3-wall-100cm-yellow.png
+!G3-final-wall-top-zero.png
+*.csv
+*.jsonl

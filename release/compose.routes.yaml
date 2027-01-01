@@ -1,0 +1,33 @@
+# Last overlay after compose.gateway.yaml (and optional compose.alerts.yaml).
+services:
+  api:
+    networks: !override [private, edge]
+  api-green:
+    image: ${FV_GREEN_IMAGE:?approved immutable second image}
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    user: "65532:65532"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    stop_grace_period: 45s
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
+    networks: [private, edge]
+    logging: {driver: local, options: {max-size: 10m, max-file: "3"}}
+    env_file:
+      - path: ${FV_GREEN_ENV:?separate protected green environment}
+        format: raw
+  gateway:
+    command: ["-c", "/routes/active.conf", "-g", "daemon off;"]
+    networks: !override [edge, listener, probes]
+    secrets: !override [edge_chain, edge_key]
+    volumes:
+      - type: bind
+        source: ${FV_ROUTES:?protected route directory}
+        target: /routes
+        read_only: true
+        bind: {create_host_path: false}
+  monitor:
+    volumes:
+      - ${FV_ROUTE_MONITOR:?rendered monitor configuration}:/etc/prometheus/prometheus.yml:ro

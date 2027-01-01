@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Fashion Vision · Torso board</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; height:100dvh; display:grid; place-items:center; background:#202934;
+    color:#f4f7fb; font:17px/1.5 system-ui,sans-serif; overflow:hidden }
+  main { display:grid; place-items:center; position:relative; width:100%; height:100% }
+  img { grid-area:1/1; width:min(96vw,96dvh); aspect-ratio:1 }
+  aside { position:absolute; left:20px; width:calc((100vw - 96dvh)/2 - 40px); max-width:310px }
+  h1 { font-size:24px; margin:0 0 8px }
+  p { color:#d1deea }
+  button { background:#83eddb; color:#102b32; padding:12px 20px; border:0;
+    border-radius:9px; font:inherit; font-weight:650; cursor:pointer }
+  button:focus-visible { outline:3px solid white; outline-offset:4px }
+  button:disabled { opacity:.55; cursor:default }
+  output { color:#83eddb; font-weight:650; display:block; margin:14px 0 }
+  [hidden] { display:none }
+  @media (max-aspect-ratio: 8/5) {
+    aside { background:#202934; width:min(92vw,340px); padding:20px; border-radius:14px }
+    body.running aside { display:none }
+  }
+</style>
+<main>
+  <img id="front" alt="Front test board" src="private/synthetic-torso/front.png">
+  <img id="side" hidden alt="Side test board" src="private/synthetic-torso/side.png">
+  <aside>
+    <h1>Torso board</h1>
+    <p>Sirf board record karo. Chaar corners aur left ke teen markers poore dikhein.</p>
+    <p>Phone stable rakho. Start ke baad 8 s front, phir 5 s side. Camera phone par khud start aur stop karo.</p>
+    <button disabled id="start">Start · 13 s</button>
+    <output id="status" aria-live="polite">Loading boards…</output>
+    <small>Space se start · Esc se stop</small>
+  </aside>
+</main>
+<script>
+  const front = document.querySelector('#front'), side = document.querySelector('#side')
+  const start = document.querySelector('#start'), message = document.querySelector('#status')
+  let clock = null, ready = false
+  function reset(text) {
+    clearInterval(clock)
+    clock = null
+    document.body.classList.remove('running')
+    front.hidden = false
+    side.hidden = true
+    message.textContent = text
+    start.disabled = !ready
+  }
+  function run() {
+    if (!ready || clock !== null) return
+    const begin = performance.now()
+    start.disabled = true
+    document.body.classList.add('running')
+    function tick() {
+      const s = Math.floor((performance.now() - begin) / 1000)
+      if (s >= 13) return reset('Done · Recording stop karo')
+      front.hidden = s >= 8
+      side.hidden = s < 8
+      message.textContent = s < 8 ? 'Front · ' + (8 - s) + ' s' : 'Side · ' + (13 - s) + ' s'
+    }
+    clock = setInterval(tick, 100)
+    tick()
+  }
+  start.addEventListener('click', run)
+  document.addEventListener('keydown', event => {
+    if (event.code === 'Space') {
+      event.preventDefault()
+      if (!event.repeat) run()
+    }
+    if (event.key === 'Escape' && clock !== null) reset('Stopped')
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && clock !== null) reset('Stopped')
+  })
+  Promise.all([front.decode(), side.decode()]).then(() => {
+    ready = true
+    reset('Ready')
+  }).catch(() => reset('Board files missing. Run measurement.torso_fixture.'))
+</script>
+</html>

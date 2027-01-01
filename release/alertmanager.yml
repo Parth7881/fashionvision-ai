@@ -1,0 +1,36 @@
+route:
+  receiver: reject
+  group_by: [environment, severity]
+  group_wait: 5s
+  group_interval: 15s
+  repeat_interval: 4h
+  routes:
+    - receiver: store-operations
+      matchers:
+        - 'environment="staging"'
+        - 'severity=~"page|warn"'
+        - 'alertname=~"PreviewWatchStalled|PreviewUnhealthy|StockWatchStalled|StockAuditOverdue|StockQuarantined|ScrapeFailed|DatabaseNotReady|CleanupStalled|RequestsFailing|SlowRequests|NearCapacity"'
+receivers:
+  - name: reject
+  - name: store-operations
+    webhook_configs:
+      - url: https://fv-alert-sink:9443/v1/alerts
+        send_resolved: true
+        timeout: 4s
+        http_config:
+          follow_redirects: false
+          authorization:
+            type: Bearer
+            credentials_file: /run/secrets/delivery_token
+          tls_config:
+            ca_file: /run/secrets/delivery_ca
+            min_version: TLS12
+        # Only matched constant labels leave the router. Never send the default
+        # webhook body, which also includes generator URLs and raw annotations.
+        payload:
+          schema: fv.ops.v1
+          environment: staging
+          severity: '{{ .GroupLabels.severity }}'
+          status: '{{ .Status }}'
+          firing: '[{{ range $i, $a := .Alerts.Firing }}{{ if $i }},{{ end }}{{ $a.Labels.alertname | toJson }}{{ end }}]'
+          resolved: '[{{ range $i, $a := .Alerts.Resolved }}{{ if $i }},{{ end }}{{ $a.Labels.alertname | toJson }}{{ end }}]'

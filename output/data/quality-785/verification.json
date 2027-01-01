@@ -1,0 +1,51 @@
+{
+  "request": 785,
+  "scope": "local only, no real signing, installed clients, deployment or human trial",
+  "managed_harness": "disposable keys and stubbed binary inspection",
+  "reviewed_sources": 13,
+  "register": 86,
+  "prior_change_flags": 12,
+  "managed_seconds": 229,
+  "baseline": {
+    "architecture": 25,
+    "packaging": 4,
+    "release": 6,
+    "native": 12,
+    "approval": 12,
+    "quality": 8,
+    "switch": 9
+  },
+  "contracts": {
+    "openapi": 9,
+    "js_pass": 31
+  },
+  "suites": {
+    "test_registered": {
+      "passed": 19,
+      "cases": "39f285466e04d4dfd422d5016b6b4e0513d3b4d03dac436120931f49dade91aa"
+    },
+    "test_try_on": {
+      "passed": 23,
+      "cases": "621dbbfc0f74422d1492f9982440167d5f195a9e25b11cf912f511c5f376afe7"
+    },
+    "test_outfit_service": {
+      "passed": 15,
+      "cases": "fb1bf4f0c6946643c8d740ef019a4197fbbba52bbceb224102b0f0b0afd00f7f"
+    },
+    "test_staff_setup": {
+      "passed": 7,
+      "cases": "1bf9e7dcba257a62a0527f655065e434af9ea23c4d0c01ed0f79f9cd5b367019"
+    },
+    "test_receiving": {
+      "passed": 11,
+      "cases": "569f505e2020e30763a0a9a332a9584f06ba4b24a477a71b88820c3e6a9707ba"
+    }
+  },
+  "full_case_ids_confirmed_in_both_runs": true,
+  "approval_exercise": "passed",
+  "log_sha256": {
+    "managed": "b1c4583c110fa2a9f40efa2e4fadf03b568ce11e291287842a31a57df85fb0e3",
+    "required": "e22ba4fe0990a1a20980873c54a85cc2f109fd6261ce1b46c265dcc5589b4912"
+  },
+  "inputs": "439b22de52972a47d1fa1f351a35fcbaaaa2bc482012cd2d626012c7de934315"
+}

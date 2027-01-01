@@ -1,0 +1,84 @@
+.receiving .fields {
+  align-items: end;
+  margin-block: 12px;
+}
+.receiving .fields label {
+  display: grid;
+  gap: 6px;
+}
+.receiving .fields input:not([type="number"]) {
+  width: min(300px, 100%);
+}
+.intake-banner,
+.intake-history {
+  background: var(--panel);
+  padding: 16px;
+  margin: 14px 0;
+  border-radius: 10px;
+}
+.intake-banner p {
+  margin: 5px 0;
+}
+.intake-history summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.intake-history article {
+  margin: 14px 0;
+}
+.piece-label {
+  display: flex;
+  gap: 3mm;
+  align-items: center;
+  color: black;
+  background: white;
+  width: fit-content;
+  max-width: 100%;
+  font:
+    10pt/1.3 Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.piece-label img {
+  width: 25mm;
+  height: 25mm;
+  image-rendering: pixelated;
+}
+.piece-label bdi {
+  font: 9pt monospace;
+}
+@media print {
+  body:has(.receiving):not(.printing-piece) > * {
+    display: none !important;
+  }
+  @page {
+    margin: 3mm;
+  }
+  body.printing-piece
+    :not(:has(.piece-label)):not(.piece-label):not(.piece-label *) {
+    display: none !important;
+  }
+  html:has(body.printing-piece),
+  body.printing-piece,
+  body.printing-piece :has(.piece-label) {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    border: none !important;
+    background: white !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  .piece-label {
+    display: none !important;
+  }
+  body.printing-piece .piece-label {
+    display: flex !important;
+    break-inside: avoid;
+    width: 76mm;
+    max-width: 100%;
+  }
+}

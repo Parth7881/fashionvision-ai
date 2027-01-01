@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily full backup after archive checks
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+Unit=fv-full-backup.service
+
+[Install]
+WantedBy=timers.target

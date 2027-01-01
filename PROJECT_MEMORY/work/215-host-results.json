@@ -1,0 +1,58 @@
+{
+  "aggregate": {
+    "fv_link_black_frame_px": "640x480",
+    "fv_link_black_latency_ms": "23.24",
+    "fv_link_black_no_positive": "true",
+    "fv_link_cw000_latency_ms": "73.40",
+    "fv_link_cw000_max_px": "0.0233",
+    "fv_link_cw000_mean_px": "0.0115",
+    "fv_link_cw000_p95_px": "0.0219",
+    "fv_link_cw090_latency_ms": "53.13",
+    "fv_link_cw090_max_px": "0.0233",
+    "fv_link_cw090_mean_px": "0.0115",
+    "fv_link_cw090_p95_px": "0.0219",
+    "fv_link_cw180_latency_ms": "54.58",
+    "fv_link_cw180_max_px": "0.0233",
+    "fv_link_cw180_mean_px": "0.0115",
+    "fv_link_cw180_p95_px": "0.0219",
+    "fv_link_cw270_latency_ms": "46.82",
+    "fv_link_cw270_max_px": "0.0233",
+    "fv_link_cw270_mean_px": "0.0115",
+    "fv_link_cw270_p95_px": "0.0219",
+    "fv_link_fixture_sha256": "bc2a90ae7dc493198e50b074416cdbc7703ac0cfab0003ebfc74c427654b3f7f",
+    "fv_link_landmark_count": "33",
+    "fv_link_long_edge_px": "1000",
+    "fv_link_scope": "linked path XY parity only; no sizing, readiness or depth claim",
+    "fv_link_source_height_px": "667",
+    "fv_link_source_width_px": "1000",
+    "fv_link_status": "pass",
+    "fv_link_tolerance_max_px": "15.0000",
+    "fv_link_tolerance_mean_px": "5.0000"
+  },
+  "calls": {
+    "detector": 5,
+    "landmark": 4
+  },
+  "child_errors": [],
+  "child_stderr_other": [],
+  "command": [
+    "java",
+    "-cp",
+    "tmp\\fv215\\classes",
+    "ai.fashionvision.inferenceprobe.PoseHost"
+  ],
+  "error": null,
+  "expected_calls": {
+    "detector": 5,
+    "landmark": 4
+  },
+  "java_exit": 0,
+  "notice": "NOTICE: diagnostic XY link check only. No sizing, height, depth or readiness claim; a pass means the probe reproduced reference XY on one approved public fixture, nothing more. One local Java child process on a fixed classpath, fixed fixture path, no network, no file writes, no customer data and no tensor dumps.",
+  "pass": true,
+  "scope": "host/probe link check over pipes; PoseCheck in the child decides XY parity on one approved public fixture, no sizing, height, depth or readiness claim",
+  "versions": {
+    "ai_edge_litert": "2.3.0",
+    "numpy": "2.2.6",
+    "python": "3.10"
+  }
+}

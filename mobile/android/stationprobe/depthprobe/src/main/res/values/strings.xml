@@ -1,0 +1,43 @@
+<resources>
+    <string name="heading">Depth Probe</string>
+    <string name="instructions">Keep people out of view. Aim at a flat, textured surface. Select a distance only if measured with a tape. No photo is saved. Sizing is off.</string>
+    <string name="unmeasured">No tape</string>
+    <string name="near">150 cm</string>
+    <string name="far">200 cm</string>
+    <string name="setup">Settle at the marked position by 5 s</string>
+    <string name="still">Keep the phone still on the mark</string>
+    <string name="target_result">Target %1$d cm · Processed depth\nUsed %2$d/40 · Within ±2 cm %3$d/40\nIncludes delays up to 100 ms\n</string>
+    <string name="preview">Rear camera preview with an aiming ring</string>
+    <string name="preview_idle">Camera off · Preview on Start</string>
+    <string name="preview_starting">Opening camera…</string>
+    <string name="preview_wait">Waiting for a live image…</string>
+    <string name="privacy">This app uses <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Google Play Services for AR</a>. Google provides this service and processes data under its <a href="https://policies.google.com/privacy">Privacy Policy</a>.</string>
+    <string name="check">Check support</string>
+    <string name="start">Start 15 s test</string>
+    <string name="start_selected">Start · %1$s</string>
+    <string name="target_active">Target %1$d cm\n</string>
+    <string name="target_empty">Target %1$d cm · 0/40 usable\nDistance error unknown\n</string>
+    <string name="stop">Stop camera</string>
+    <string name="idle">Camera off. Check support first.</string>
+    <string name="permission">Camera permission is required. After allowing it, tap Check support again.</string>
+    <string name="denied">Camera access denied. Allow it in Settings to check support.</string>
+    <string name="unsupported">Depth comparison unavailable on this device.</string>
+    <string name="checking">Checking depth comparison support…</string>
+    <string name="busy">AR services are checking compatibility. Try again shortly.</string>
+    <string name="service">Google Play Services for AR needs installation or an update.</string>
+    <string name="ready">Choose one option for this 15 s test. Camera off.</string>
+    <string name="starting">Starting the camera…</string>
+    <string name="running">Testing depth · Hold steady</string>
+    <string name="stopping">Stopping…</string>
+    <string name="stopped">Stopped. Check support to restart.</string>
+    <string name="lost">Tracking interrupted. Test stopped.</string>
+    <string name="done">Test complete. Camera off.</string>
+    <string name="empty">No aligned raw reading. Camera off.</string>
+    <string name="error">Test unavailable. Check the code below before retrying.</string>
+    <string name="mode_error">Depth comparison configuration unavailable.</string>
+    <string name="no_frames">No camera frames received. Camera off.</string>
+    <string name="no_tracking">Tracking never started. Depth not sampled. Camera off.</string>
+    <string name="coverage">Late centre %1$d · Nearby only %2$d · Ahead %3$d</string>
+    <string name="stats">%1$d s · Frames %2$d · Raw aligned %3$d\nProcessed centre hits %10$d / %11$d\nWaiting %4$d · Missing %5$d · Late %6$d\nRepeated %9$d · Invalid %7$d\n%8$s</string>
+    <string name="range">Mean %1$d mm · Range %2$d–%3$d mm</string>
+</resources>

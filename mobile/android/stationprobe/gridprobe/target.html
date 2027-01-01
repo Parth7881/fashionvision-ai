@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Fashion Vision · Grid target</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin:0; height:100dvh; background:#242d38; color:#edf2fb; font:16px system-ui;
+         display:grid; place-items:center; overflow:hidden }
+  canvas { display:block; background:white }
+  [hidden] { display:none !important }
+  button { font:inherit; font-weight:600; padding:12px 16px; color:#142137;
+           background:#eef4fc; border:2px solid transparent; border-radius:10px; cursor:pointer }
+  button:hover { background:#d9ecff }
+  button:disabled { opacity:.6; cursor:default }
+  button:focus-visible { outline:3px solid #ffbd80; outline-offset:3px }
+  #full { position:fixed; left:16px; bottom:16px }
+  :fullscreen #full { display:none }
+  #intro { max-width:30rem; padding:26px; line-height:1.55 }
+  h1,h2 { margin:0; line-height:1.15; letter-spacing:-.03em }
+  p { color:#d5e1ec; line-height:1.5 }
+  #alert { color:#ffd098 }
+  #controls { position:fixed; left:0; top:0; height:100%; overflow:auto;
+              width:calc((100vw - 100vmin)/2); padding:16px; display:flex; align-items:safe center }
+  #controls section { width:100%; max-width:270px; margin:auto }
+  #controls p { margin:12px 0 }
+  #run { color:#79edd8; font:600 1em ui-monospace,monospace; white-space:nowrap }
+  #controls button { display:flex; width:100%; justify-content:space-between; gap:4px;
+                     margin:10px 0; align-items:center; padding:10px; text-align:left }
+  #controls [aria-pressed=true],#begin { background:#79edd8; color:#112e34 }
+  kbd { font:600 .86em system-ui; border:1px solid currentColor; border-radius:5px; padding:1px 5px }
+  #return { position:fixed; inset:0; background:transparent; border:0; cursor:default; outline:none }
+</style>
+<canvas aria-label="Nine by nine checkerboard with a one-square white margin"></canvas>
+<button id="full" type="button">Full screen</button>
+<main id="intro" hidden>
+  <h1>Ruler guide</h1>
+  <p>Ruler ka 0 pehle nishaan par rakho. Reading mm mein likho.
+    Screen ko press mat karo. Camera band rakho.</p>
+  <p id="alert" role="status"></p>
+  <button id="begin" type="button">Full screen</button>
+</main>
+<aside id="controls" hidden aria-label="Ruler guide">
+  <section>
+    <h2>Ruler guide</h2>
+    <p>Run <output id="run"></output><br>Har reading ka code same rakho.</p>
+    <p id="hint" aria-live="polite"></p>
+    <button data-mode="dots">Dot gap <kbd>D</kbd></button>
+    <button data-mode="width">Width <kbd>W</kbd></button>
+    <button data-mode="height">Height <kbd>H</kbd></button>
+    <button data-mode="camera">Camera view <kbd>C</kbd></button>
+    <p>Camera view ke liye ruler hatao. Guide par lautne ke liye click karo ya D dabao.</p>
+    <p>Esc se full screen band hogi.</p>
+  </section>
+</aside>
+<button id="return" hidden aria-label="Return to dot guide"></button>
+<script>
+  const canvas = document.querySelector('canvas');
+  const full = document.querySelector('#full');
+  const intro = document.querySelector('#intro');
+  const begin = document.querySelector('#begin');
+  const alertText = document.querySelector('#alert');
+  const controls = document.querySelector('#controls');
+  const back = document.querySelector('#return');
+  const run = document.querySelector('#run');
+  const buttons = [...controls.querySelectorAll('button')];
+  const dots = [[2.5,1.6],[8.5,9.4]];
+  const guided = () => location.hash === '#guide';
+  let mode = 'dots';
+  let baseline = '';
+  let warning = '';
+  let entering = false;
+
+  function ruler(ctx, side, mode) {
+    const widthMode = mode==='width';
+    const [[x,y],[u,v]] = widthMode ? [[1,1],[10,1]] :
+      mode==='height' ? [[5.5,1],[5.5,10]] : dots;
+    ctx.save();
+    ctx.scale(side,side);
+    ctx.lineWidth=.035;
+    ctx.strokeStyle='#164a70';
+    ctx.setLineDash([.11,.07]);
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.lineTo(u,v);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (const [a,b,start] of [[x,y,true],[u,v,false]]) {
+      const colour=start?'#00665d':'#a73806';
+      const labelY=widthMode || start ? .47 : 10.53;
+      ctx.strokeStyle=colour;
+      ctx.beginPath();
+      ctx.moveTo(a,labelY+(labelY<b ? .23 : -.23));
+      ctx.lineTo(a,b);
+      ctx.stroke();
+      ctx.fillStyle=colour;
+      ctx.save();
+      ctx.scale(1/side,1/side);
+      ctx.font='bold '+(.29*side)+'px system-ui';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(start?'0':'READ',a*side,labelY*side);
+      ctx.restore();
+      ctx.beginPath();
+      ctx.arc(a,b,.255,0,Math.PI*2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(a-.33,b);
+      ctx.lineTo(a+.33,b);
+      ctx.moveTo(a,b-.33);
+      ctx.lineTo(a,b+.33);
+      ctx.strokeStyle='white';
+      ctx.lineWidth=.065;
+      ctx.stroke();
+      ctx.strokeStyle=colour;
+      ctx.lineWidth=.025;
+      ctx.stroke();
+      ctx.lineWidth=.035;
+    }
+    ctx.restore();
+  }
+
+  function viewport() {
+    const scale = window.devicePixelRatio || 1;
+    const side = Math.max(1,Math.floor(Math.min(innerWidth,innerHeight)*scale/11));
+    return {scale,side,stamp:[innerWidth,innerHeight,scale,side].join('/')};
+  }
+  function draw() {
+    const {scale,side,stamp}=viewport();
+    const guide = guided();
+    const room = innerWidth-innerHeight >= 380 && innerHeight >= 420;
+    const zoomed = window.visualViewport && window.visualViewport.scale!==1;
+    if (baseline && (stamp!==baseline || zoomed || !room)) {
+      baseline='';
+      warning='Screen size badla. Purani readings alag rakho. Naye run mein readings dobara lo.';
+    }
+    const ready = guide && !!baseline && !!document.fullscreenElement && room;
+    if (!ready) run.textContent='';
+    full.hidden=guide;
+    intro.hidden=!guide || ready;
+    canvas.hidden=guide && !ready;
+    controls.hidden=!ready || mode==='camera';
+    back.hidden=!ready || mode!=='camera';
+    if (guide && !ready) {
+      begin.disabled=!!zoomed || (!!document.fullscreenElement && !room);
+      alertText.textContent=zoomed ? 'Pinch zoom hatao aur guide phir se kholo.' :
+        room || !document.fullscreenElement ? warning :
+        'Guide ke liye landscape screen chahiye. Zoom 100% karke phir try karo.';
+      begin.textContent=document.fullscreenElement?'Restart guide':'Full screen';
+      return;
+    }
+    const measuring=guide && mode!=='camera';
+    for(const button of buttons) button.setAttribute('aria-pressed',String(mode===button.dataset.mode));
+    document.querySelector('#hint').textContent=mode==='dots'
+      ? 'Ruler ka 0 pehle + par rakho. Doosre + par mm padho. Dono + line par rahein.'
+      : mode==='height' ? 'Upar wale + par 0 rakho. Seedhe neeche wale + par mm padho.'
+      : 'Baaye + par 0 rakho. Daaye + par mm padho. Safed border chhod do.';
+    canvas.width = canvas.height = side*11;
+    canvas.style.width = canvas.style.height = side*11/scale+'px';
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(let y=0;y<9;y++) for(let x=0;x<9;x++) {
+      ctx.fillStyle=measuring ? (mode==='width' && y===0 ? '#202f43' : '#dce6ef') : '#000';
+      if(measuring && y>0 && y<8) continue;
+      if((x+y)%2===0) ctx.fillRect((x+1)*side,(y+1)*side,side,side);
+    }
+    const vertical = location.hash==='#vertical';
+    if(location.hash==='#scale' || guide || vertical) {
+      ctx.fillStyle='#000';
+      for(const [x,y] of (vertical ? [[4.5,1.5],[4.5,9.5]] : dots)) {
+        ctx.beginPath();
+        ctx.arc(x*side,y*side,side*.17,0,2*Math.PI);
+        ctx.fill();
+      }
+    }
+    if(measuring) ruler(ctx,side,mode);
+  }
+
+  function selectMode(next) {
+    if(!guided() || !baseline) return;
+    mode=next;
+    draw();
+    if(mode==='camera') back.focus({preventScroll:true});
+    else buttons.find(b=>b.dataset.mode===mode).focus({preventScroll:true});
+  }
+  async function startGuide() {
+    if(entering) return;
+    entering=true;
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      // Let the full-screen viewport settle before recording its size.
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      if(!guided() || !document.fullscreenElement) return;
+      const {side,stamp}=viewport();
+      baseline=stamp;
+      const random=crypto.getRandomValues(new Uint8Array(3));
+      const tag=Array.from(random,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+      run.textContent=side+'-'+tag;
+      warning='';
+      selectMode('dots');
+    } catch {
+      alertText.textContent='Full screen nahi khuli. Browser mein permission check karo.';
+    } finally { entering=false; }
+  }
+  begin.onclick=startGuide;
+  for(const button of buttons) button.onclick=()=>selectMode(button.dataset.mode);
+  back.onclick=()=>selectMode('dots');
+  addEventListener('keydown',event=>{
+    if(!guided() || canvas.hidden || event.altKey || event.metaKey || event.ctrlKey) return;
+    const next={d:'dots',w:'width',h:'height',c:'camera'}[event.key.toLowerCase()];
+    if(next) selectMode(next);
+  });
+  addEventListener('hashchange',()=>{ baseline=''; warning=''; draw(); });
+  document.addEventListener('fullscreenchange',()=>{
+    if(!document.fullscreenElement) {
+      baseline='';
+      warning='Full screen band hui. Naye run mein readings dobara lo.';
+    }
+    draw();
+  });
+  addEventListener('resize',draw);
+  window.visualViewport?.addEventListener('resize',draw);
+  full.onclick=()=>document.documentElement.requestFullscreen();
+  draw();
+</script>
+</html>

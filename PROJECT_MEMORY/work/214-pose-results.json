@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "case": "clockwise_0",
+      "long_side_px": 1000,
+      "max": 0.0233,
+      "mean": 0.0115,
+      "p95": 0.0219,
+      "pass": true
+    },
+    {
+      "case": "clockwise_90",
+      "long_side_px": 1000,
+      "max": 0.0233,
+      "mean": 0.0115,
+      "p95": 0.0219,
+      "pass": true
+    },
+    {
+      "case": "clockwise_180",
+      "long_side_px": 1000,
+      "max": 0.0233,
+      "mean": 0.0115,
+      "p95": 0.0219,
+      "pass": true
+    },
+    {
+      "case": "clockwise_270",
+      "long_side_px": 1000,
+      "max": 0.0233,
+      "mean": 0.0115,
+      "p95": 0.0219,
+      "pass": true
+    },
+    {
+      "case": "black_rejected_by_both",
+      "pass": true
+    }
+  ],
+  "notice": "NOTICE: MediaPipe Tasks constructs a TasksStatsLogger, so running this may send usage and performance metrics to Google. What else the runtime can send is not verified here. Fixtures only: the approved public image and synthetic frames; no customer data, no private input, no file arguments accepted.",
+  "pass": true,
+  "scope": "XY parity of the linked path only; no sizing, height or depth claim",
+  "timings_ms": {
+    "detect_0_ms": 40.35,
+    "detect_180_ms": 41.91,
+    "detect_270_ms": 41.84,
+    "detect_90_ms": 55.48,
+    "detect_black_ms": 47.91
+  },
+  "tolerance_fraction_of_long_side": {
+    "max": 0.015,
+    "mean": 0.005
+  },
+  "versions": {
+    "ai_edge_litert": "2.3.0",
+    "cv2": "4.12.0",
+    "mediapipe": "0.10.35",
+    "numpy": "2.2.6",
+    "python": "3.10"
+  }
+}

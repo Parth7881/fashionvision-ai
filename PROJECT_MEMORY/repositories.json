@@ -1,0 +1,1814 @@
+{
+  "review_date_ist": "2026-12-12",
+  "last_addition_ist": "2026-12-30",
+  "scope": "References from the Fashion Vision project conversation, notes and archived research PDFs. Counts describe available material. Each GitHub README was read. File hashes identify README blobs, not releases or a review of the whole codebase. Recheck upstream before integration.",
+  "source_key": "User, Codex reply and Codex update point to the corresponding numbered request in the first local project thread. Docs point to project-relative paths. Owner means a direct project link. Research and PDF are references and do not imply owner approval.",
+  "rows": [
+    {
+      "repo": "microsoft/fluentui",
+      "github": "https://github.com/microsoft/fluentui",
+      "section": "UI, product and design",
+      "status": "Reference",
+      "tags": [
+        "g7",
+        "desktop",
+        "ui",
+        "accessibility"
+      ],
+      "source": "Research #740",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-26-740-staff-design.md"
+        ]
+      },
+      "readme": "https://github.com/microsoft/fluentui/blob/master/README.md",
+      "readme_blob_sha": "f57e18143be43e7b82242b129b9cc7597046f272"
+    },
+    {
+      "repo": "Shopify/polaris-react-archive",
+      "github": "https://github.com/Shopify/polaris-react-archive",
+      "section": "UI, product and design",
+      "status": "Historical",
+      "tags": [
+        "g7",
+        "desktop",
+        "ui",
+        "accessibility"
+      ],
+      "source": "Research #740",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-26-740-staff-design.md"
+        ]
+      },
+      "readme": "https://github.com/Shopify/polaris-react-archive/blob/main/README.md",
+      "readme_blob_sha": "36c92545fa4b99642e9987769e33b2e694ab7e0a"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "github": "https://github.com/pbakaus/impeccable",
+      "section": "UI, product and design",
+      "status": "Default guide",
+      "tags": [
+        "mobile",
+        "desktop",
+        "website",
+        "ui",
+        "motion",
+        "accessibility"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/pbakaus/impeccable/blob/main/README.md",
+      "readme_blob_sha": "a7227e8cf1af591264f72b9827f60529bf8a17e2",
+      "inspected_commit": "d5d8b7526ed8818e8715ae446ed60dc3d949c900"
+    },
+    {
+      "repo": "flutter/flutter",
+      "github": "https://github.com/flutter/flutter",
+      "section": "UI, product and design",
+      "status": "Installed framework",
+      "tags": [
+        "g2",
+        "android",
+        "mobile",
+        "ui"
+      ],
+      "source": "Research #182",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-14-182-retry.md"
+        ]
+      },
+      "readme": "https://github.com/flutter/flutter/blob/master/README.md",
+      "readme_blob_sha": "b9e6bc763380cabef9330c92478816ff79dbcae7"
+    },
+    {
+      "repo": "google/fonts",
+      "github": "https://github.com/google/fonts",
+      "section": "UI, product and design",
+      "status": "UI font source",
+      "tags": [
+        "mobile",
+        "ui",
+        "typography"
+      ],
+      "source": "Codex #140",
+      "source_mentions": {
+        "Docs": [
+          "mobile/assets/fonts/OFL.txt"
+        ]
+      },
+      "readme": "https://github.com/google/fonts/blob/main/README.md",
+      "readme_blob_sha": "3b81447d6213af82f5dd0844f6094384fb6ba3a9"
+    },
+    {
+      "repo": "flutter/packages",
+      "github": "https://github.com/flutter/packages",
+      "section": "UI, product and design",
+      "status": "Android video playback",
+      "tags": [
+        "mobile",
+        "ui",
+        "motion",
+        "flutter"
+      ],
+      "source": "Codex #141",
+      "source_mentions": {
+        "Docs": [
+          "mobile/lib/src/analysis_screen.dart"
+        ]
+      },
+      "readme": "https://github.com/flutter/packages/blob/main/README.md",
+      "readme_blob_sha": "03265221c85df8eb97e1e96a659fe21407e16d37"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "github": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "section": "UI, product and design",
+      "status": "Second opinion",
+      "tags": [
+        "ui",
+        "mobile",
+        "desktop",
+        "website",
+        "accessibility"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.md",
+      "readme_blob_sha": "715778ef973a23cb6fb006b03b41839e06fb15e4"
+    },
+    {
+      "repo": "elayadesign/ai-design-skills",
+      "github": "https://github.com/elayadesign/ai-design-skills",
+      "section": "UI, product and design",
+      "status": "Reference",
+      "tags": [
+        "ui",
+        "figma",
+        "handoff"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          13
+        ]
+      },
+      "readme": "https://github.com/elayadesign/ai-design-skills/blob/main/README.md",
+      "readme_blob_sha": "223941f4daabab1898cecf05a56389ccb173d529"
+    },
+    {
+      "repo": "shadcn-ui/ui",
+      "github": "https://github.com/shadcn-ui/ui",
+      "section": "UI, product and design",
+      "status": "Candidate",
+      "tags": [
+        "ui",
+        "desktop",
+        "website",
+        "react"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-research-brief.pdf",
+          "PROJECT_MEMORY/work/2026-12-26-742-dark-workspace.md"
+        ]
+      },
+      "readme": "https://github.com/shadcn-ui/ui/blob/main/README.md",
+      "readme_blob_sha": "35657b37e0ef00aa7b477896d51a8fd0d5af8f49"
+    },
+    {
+      "repo": "dyad-sh/dyad",
+      "github": "https://github.com/dyad-sh/dyad",
+      "section": "UI, product and design",
+      "status": "Optional",
+      "tags": [
+        "ui",
+        "prototype",
+        "desktop",
+        "website"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/dyad-sh/dyad/blob/main/README.md",
+      "readme_blob_sha": "160950c55d7df49c65f73c9abc15290c6d26c9ff"
+    },
+    {
+      "repo": "wide-trace/open-higgsfield",
+      "github": "https://github.com/wide-trace/open-higgsfield",
+      "section": "UI, product and design",
+      "status": "Optional",
+      "tags": [
+        "marketing",
+        "motion",
+        "video"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/wide-trace/open-higgsfield/blob/main/README.md",
+      "readme_blob_sha": "3d0b4abf7ecfb8a3def30ac312c4973f7142f999"
+    },
+    {
+      "repo": "every-app/open-seo",
+      "github": "https://github.com/every-app/open-seo",
+      "section": "UI, product and design",
+      "status": "Later",
+      "tags": [
+        "marketing",
+        "seo"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/every-app/open-seo/blob/main/README.md",
+      "readme_blob_sha": "49563056ac78192baa96e3a3fb35ba74320c3a36"
+    },
+    {
+      "repo": "openai/codex-plugin-cc",
+      "github": "https://github.com/openai/codex-plugin-cc",
+      "section": "Engineering workflow and project context",
+      "status": "Reverse direction",
+      "tags": [
+        "codex",
+        "claude",
+        "handoff",
+        "review"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-088-agent-handoff.md"
+        ]
+      },
+      "readme": "https://github.com/openai/codex-plugin-cc/blob/main/README.md",
+      "readme_blob_sha": "937a3037b3fe6716f01b755d798255361af7287e",
+      "reviewed": "2026-12-13"
+    },
+    {
+      "repo": "hex1n/cc-plugin-codex",
+      "github": "https://github.com/hex1n/cc-plugin-codex",
+      "section": "Engineering workflow and project context",
+      "status": "Windows write unsupported",
+      "tags": [
+        "codex",
+        "claude",
+        "handoff",
+        "review"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-088-agent-handoff.md"
+        ]
+      },
+      "readme": "https://github.com/hex1n/cc-plugin-codex/blob/main/README.md",
+      "readme_blob_sha": "8fd756b36cbc1033a61642546e5da4eee379bbd7",
+      "reviewed": "2026-12-13"
+    },
+    {
+      "repo": "oraios/serena",
+      "github": "https://github.com/oraios/serena",
+      "section": "Engineering workflow and project context",
+      "status": "Backend lookup verified locally",
+      "tags": [
+        "serena",
+        "claude",
+        "mcp",
+        "symbols",
+        "refactoring"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-094-advisor.md",
+          "PROJECT_MEMORY/work/2026-12-13-099-serena.md"
+        ]
+      },
+      "readme": "https://github.com/oraios/serena/blob/main/README.md",
+      "readme_blob_sha": "3370ac7db89c5d89599f869335056e35210058a1",
+      "reviewed": "2026-12-13"
+    },
+    {
+      "repo": "github/github-mcp-server",
+      "github": "https://github.com/github/github-mcp-server",
+      "section": "Engineering workflow and project context",
+      "status": "Connector reference",
+      "tags": [
+        "github",
+        "source",
+        "research",
+        "review"
+      ],
+      "source": "Owner #57",
+      "source_mentions": {
+        "Codex reply": [
+          33,
+          55
+        ],
+        "User": [
+          57
+        ],
+        "docs": [
+          "ARCHITECTURE.md"
+        ]
+      },
+      "readme": "https://github.com/github/github-mcp-server/blob/main/README.md",
+      "readme_blob_sha": "eb2aaf7f41efa8ff8739384f074a072a6f07cb52"
+    },
+    {
+      "repo": "obra/superpowers",
+      "github": "https://github.com/obra/superpowers",
+      "section": "Engineering workflow and project context",
+      "status": "Available plugin",
+      "tags": [
+        "planning",
+        "coding",
+        "debugging",
+        "testing"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/obra/superpowers/blob/main/README.md",
+      "readme_blob_sha": "881663f720be7160e1502c790eab011796d3f278"
+    },
+    {
+      "repo": "multica-ai/andrej-karpathy-skills",
+      "github": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "section": "Engineering workflow and project context",
+      "status": "Guidance",
+      "tags": [
+        "planning",
+        "coding",
+        "review"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/README.md",
+      "readme_blob_sha": "7cf07a786532bebe01c65179c8e2c3a98cc0a09b"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "github": "https://github.com/mattpocock/skills",
+      "section": "Engineering workflow and project context",
+      "status": "Reference",
+      "tags": [
+        "planning",
+        "architecture",
+        "testing",
+        "debugging"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/mattpocock/skills/blob/main/README.md",
+      "readme_blob_sha": "f7038f139299985eea6c3e18398dbafb379a0010"
+    },
+    {
+      "repo": "msitarzewski/agency-agents",
+      "github": "https://github.com/msitarzewski/agency-agents",
+      "section": "Engineering workflow and project context",
+      "status": "Reference",
+      "tags": [
+        "review",
+        "planning",
+        "privacy"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/msitarzewski/agency-agents/blob/main/README.md",
+      "readme_blob_sha": "9b27f402cfbfb2cab7a9dca337a6f8c1e1af6106"
+    },
+    {
+      "repo": "DeusData/codebase-memory-mcp",
+      "github": "https://github.com/DeusData/codebase-memory-mcp",
+      "section": "Engineering workflow and project context",
+      "status": "Later",
+      "tags": [
+        "codebase",
+        "refactor",
+        "impact"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/DeusData/codebase-memory-mcp/blob/main/README.md",
+      "readme_blob_sha": "e04101cf250aa64aa26e59f32fd431bb4f41b4e5"
+    },
+    {
+      "repo": "Graphify-Labs/graphify",
+      "github": "https://github.com/Graphify-Labs/graphify",
+      "section": "Engineering workflow and project context",
+      "status": "Alternative",
+      "tags": [
+        "codebase",
+        "architecture",
+        "impact"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/Graphify-Labs/graphify/blob/v8/README.md",
+      "readme_blob_sha": "c4ff173c91421d2f38a4cbf859de3cc9a2c4991d"
+    },
+    {
+      "repo": "morluto/rea",
+      "github": "https://github.com/morluto/rea",
+      "section": "Engineering workflow and project context",
+      "status": "Special case",
+      "tags": [
+        "artifacts",
+        "diagnostics"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          13,
+          15
+        ]
+      },
+      "readme": "https://github.com/morluto/rea/blob/main/README.md",
+      "readme_blob_sha": "4d7aeb6c76754bad6de801c5cd08c1258fa2225f"
+    },
+    {
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "github": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "section": "Engineering workflow and project context",
+      "status": "Later",
+      "tags": [
+        "rag",
+        "documents",
+        "assistants"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          13
+        ]
+      },
+      "readme": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/README.md",
+      "readme_blob_sha": "f07ba3a109eb774485c7026154c6f178cdfc9349"
+    },
+    {
+      "repo": "adrianhajdin/ghost-ai",
+      "github": "https://github.com/adrianhajdin/ghost-ai",
+      "section": "Engineering workflow and project context",
+      "status": "Historical",
+      "tags": [
+        "history",
+        "workflow"
+      ],
+      "source": "Owner #1",
+      "source_mentions": {
+        "User": [
+          1
+        ],
+        "Codex reply": [
+          1,
+          3,
+          13,
+          19
+        ]
+      },
+      "readme": "https://github.com/adrianhajdin/ghost-ai/blob/main/README.md",
+      "readme_blob_sha": "b29e7a3db9fc06f2421ff3e98701ad0dd5208125"
+    },
+    {
+      "repo": "google-ai-edge/mediapipe",
+      "github": "https://github.com/google-ai-edge/mediapipe",
+      "section": "Camera, measurements and ML evaluation",
+      "status": "First candidate",
+      "tags": [
+        "g3",
+        "camera",
+        "pose",
+        "mobile"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-competitors-and-models.pdf",
+          "output/pdf/FashionVision-research-brief.pdf"
+        ]
+      },
+      "readme": "https://github.com/google-ai-edge/mediapipe/blob/master/README.md",
+      "readme_blob_sha": "746f32d0d9d77200be506f50a8afcb812b1314ec"
+    },
+    {
+      "repo": "GokuMohandas/Made-With-ML",
+      "github": "https://github.com/GokuMohandas/Made-With-ML",
+      "section": "Camera, measurements and ML evaluation",
+      "status": "Available skill",
+      "tags": [
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "ml",
+        "testing",
+        "data"
+      ],
+      "source": "Owner #57",
+      "source_mentions": {
+        "Codex reply": [
+          13,
+          25,
+          55
+        ],
+        "User": [
+          57
+        ],
+        "docs": [
+          "ARCHITECTURE.md",
+          "PLANS.md"
+        ]
+      },
+      "readme": "https://github.com/GokuMohandas/Made-With-ML/blob/main/README.md",
+      "readme_blob_sha": "2d6fe872a3d21977711f338526b3905ae6a29e3e"
+    },
+    {
+      "repo": "seamstars/ss-sizer-api-exp2",
+      "github": "https://github.com/seamstars/ss-sizer-api-exp2",
+      "section": "Camera, measurements and ML evaluation",
+      "status": "Compare only",
+      "tags": [
+        "g3",
+        "camera",
+        "calibration",
+        "sizing"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          21
+        ]
+      },
+      "readme": "https://github.com/seamstars/ss-sizer-api-exp2/blob/main/README.md",
+      "readme_blob_sha": "3f9a51d5e9c9ff27b74afc9a74eae0a1abcb3b77"
+    },
+    {
+      "repo": "senihberkay/US-Army-ANSUR-II",
+      "github": "https://github.com/senihberkay/US-Army-ANSUR-II",
+      "section": "Camera, measurements and ML evaluation",
+      "status": "Offline comparison",
+      "tags": [
+        "g3",
+        "measurement",
+        "evaluation"
+      ],
+      "source": "Research #451",
+      "source_mentions": {
+        "User": [
+          451
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-19-451-span-audit.md"
+        ]
+      },
+      "readme": "https://github.com/senihberkay/US-Army-ANSUR-II/blob/da756f4cf2561eb049459232f5fe376f214f8c0a/README.md",
+      "readme_blob_sha": "4120b96dc52dc9518ff81fdeef52a349635825ce"
+    },
+    {
+      "repo": "makehumancommunity/makehuman",
+      "github": "https://github.com/makehumancommunity/makehuman",
+      "section": "Camera, measurements and ML evaluation",
+      "status": "Synthetic geometry",
+      "tags": [
+        "g3",
+        "measurement",
+        "evaluation"
+      ],
+      "source": "Research #453",
+      "source_mentions": {
+        "User": [
+          453
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-19-453-orbit.md"
+        ]
+      },
+      "readme": "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/README.md",
+      "readme_blob_sha": "e9b72f9818ef76c1ba47a1ab467e9d08e1e72d57"
+    },
+    {
+      "repo": "xiaozai/Anthropometric-clothing-measurements-from-3D-body-scans",
+      "github": "https://github.com/xiaozai/Anthropometric-clothing-measurements-from-3D-body-scans",
+      "section": "Camera, measurements and ML evaluation",
+      "status": "Access review",
+      "tags": [
+        "g3",
+        "measurement",
+        "evaluation"
+      ],
+      "source": "Research #462",
+      "source_mentions": {
+        "User": [
+          462
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-20-462-cloud-review.md"
+        ]
+      },
+      "readme": "https://github.com/xiaozai/Anthropometric-clothing-measurements-from-3D-body-scans/blob/master/README.md",
+      "readme_blob_sha": "fd64836d3fef0d2513c1ffebd2a7007ec9bdb8eb"
+    },
+    {
+      "repo": "DavidBoja/SMPL-Anthropometry",
+      "github": "https://github.com/DavidBoja/SMPL-Anthropometry",
+      "section": "Camera, measurements and ML evaluation",
+      "status": "Research",
+      "tags": [
+        "g3",
+        "sizing",
+        "measurements"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-research-brief.pdf"
+        ]
+      },
+      "readme": "https://github.com/DavidBoja/SMPL-Anthropometry/blob/master/README.md",
+      "readme_blob_sha": "537cbf5374a29750e72bf5d3afbc874a0723566b"
+    },
+    {
+      "repo": "muelea/shapy",
+      "github": "https://github.com/muelea/shapy",
+      "section": "Camera, measurements and ML evaluation",
+      "status": "Production hold",
+      "tags": [
+        "g3",
+        "sizing",
+        "research"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-competitors-and-models.pdf"
+        ]
+      },
+      "readme": "https://github.com/muelea/shapy/blob/master/README.md",
+      "readme_blob_sha": "ba7ec02c9d710f7fc15fde9e60cd859486cb1bbd"
+    },
+    {
+      "repo": "fashn-AI/fashn-vton-1.5",
+      "github": "https://github.com/fashn-AI/fashn-vton-1.5",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Production hold",
+      "tags": [
+        "g4",
+        "vton",
+        "preview"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          19,
+          21,
+          55
+        ],
+        "docs": [
+          "ARCHITECTURE.md"
+        ]
+      },
+      "readme": "https://github.com/fashn-AI/fashn-vton-1.5/blob/main/README.md",
+      "readme_blob_sha": "2d9655d389e40a5285fadb2060496e18cd7c42fd"
+    },
+    {
+      "repo": "fashn-AI/fashn-human-parser",
+      "github": "https://github.com/fashn-AI/fashn-human-parser",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Production hold",
+      "tags": [
+        "g4",
+        "g6",
+        "vton",
+        "segmentation"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          62
+        ],
+        "docs": [
+          "PLANS.md"
+        ]
+      },
+      "readme": "https://github.com/fashn-AI/fashn-human-parser/blob/main/README.md",
+      "readme_blob_sha": "fd743406a220198ef5a2296f12bc10894cf23fd7"
+    },
+    {
+      "repo": "NVlabs/SegFormer",
+      "github": "https://github.com/NVlabs/SegFormer",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Production hold",
+      "tags": [
+        "g4",
+        "g6",
+        "vton",
+        "segmentation"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex update": [
+          31
+        ],
+        "Codex reply": [
+          31,
+          62
+        ],
+        "docs": [
+          "ARCHITECTURE.md",
+          "PLANS.md"
+        ]
+      },
+      "readme": "https://github.com/NVlabs/SegFormer/blob/master/README.md",
+      "readme_blob_sha": "4f09ca9f15cca068756da6108c463a04c570ef59",
+      "licence_file": "https://github.com/NVlabs/SegFormer/blob/master/LICENSE"
+    },
+    {
+      "repo": "yisol/IDM-VTON",
+      "github": "https://github.com/yisol/IDM-VTON",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Production hold",
+      "tags": [
+        "g4",
+        "vton",
+        "research"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-competitors-and-models.pdf",
+          "output/pdf/FashionVision-research-brief.pdf"
+        ]
+      },
+      "readme": "https://github.com/yisol/IDM-VTON/blob/main/README.md",
+      "readme_blob_sha": "57b4296df6a3b37e08b70c0339e38d2c84671fc3"
+    },
+    {
+      "repo": "Satya141/ai-trial-room",
+      "github": "https://github.com/Satya141/ai-trial-room",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Study only",
+      "tags": [
+        "g4",
+        "vton",
+        "traditional"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-research-brief.pdf"
+        ]
+      },
+      "readme": "https://github.com/Satya141/ai-trial-room/blob/main/README.md",
+      "readme_blob_sha": "d34b107cda336f37ad6c2dc6c52e3a7c0a0bf76a",
+      "licence_file": "https://github.com/Satya141/ai-trial-room/blob/main/LICENSE"
+    },
+    {
+      "repo": "TaobaoTmall-AlgorithmProducts/wearact",
+      "github": "https://github.com/TaobaoTmall-AlgorithmProducts/wearact",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Production hold",
+      "tags": [
+        "g4",
+        "vton",
+        "preview",
+        "video",
+        "mirror",
+        "wearact"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-102-fit-and-try-on.md"
+        ]
+      },
+      "readme": "https://github.com/TaobaoTmall-AlgorithmProducts/wearact/blob/main/README.md",
+      "readme_blob_sha": "0c5a91d15512a420bd55ca8d3f7ec92a96b43f6b",
+      "reviewed": "2026-12-13"
+    },
+    {
+      "repo": "HarryWang355/FIT-VTO",
+      "github": "https://github.com/HarryWang355/FIT-VTO",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Research only",
+      "tags": [
+        "g4",
+        "vton",
+        "preview",
+        "fit",
+        "garment",
+        "fit-vto"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-102-fit-and-try-on.md"
+        ]
+      },
+      "readme": "https://github.com/HarryWang355/FIT-VTO/blob/main/README.md",
+      "readme_blob_sha": "fc35f776b9f1d6821db213eb75aab35f6eba84b2",
+      "reviewed": "2026-12-13"
+    },
+    {
+      "repo": "facebookresearch/sam2",
+      "github": "https://github.com/facebookresearch/sam2",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Candidate",
+      "tags": [
+        "g6",
+        "segmentation",
+        "masks"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          28,
+          29,
+          31
+        ],
+        "docs": [
+          "ARCHITECTURE.md"
+        ]
+      },
+      "readme": "https://github.com/facebookresearch/sam2/blob/main/README.md",
+      "readme_blob_sha": "85a7eb958bced5495ff990c2bcbe7d99662c660f"
+    },
+    {
+      "repo": "IDEA-Research/Grounded-SAM-2",
+      "github": "https://github.com/IDEA-Research/Grounded-SAM-2",
+      "section": "Virtual try-on and garment isolation",
+      "status": "Escalation option",
+      "tags": [
+        "g6",
+        "segmentation",
+        "masks"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          29,
+          31
+        ]
+      },
+      "readme": "https://github.com/IDEA-Research/Grounded-SAM-2/blob/main/README.md",
+      "readme_blob_sha": "8e00ae6bc29a68ee27cce7900e5bce0959011dc0"
+    },
+    {
+      "repo": "FlorindoDev/OutfitTransformer",
+      "github": "https://github.com/FlorindoDev/OutfitTransformer",
+      "section": "Ranking, complementary pieces and data",
+      "status": "Candidate",
+      "tags": [
+        "g5",
+        "ranking",
+        "outfits"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          21
+        ]
+      },
+      "readme": "https://github.com/FlorindoDev/OutfitTransformer/blob/main-branch/README.md",
+      "readme_blob_sha": "21a628e216e873c19ab77ff56b8a86eb59d5f876"
+    },
+    {
+      "repo": "mvasil/fashion-compatibility",
+      "github": "https://github.com/mvasil/fashion-compatibility",
+      "section": "Ranking, complementary pieces and data",
+      "status": "Baseline reference",
+      "tags": [
+        "g5",
+        "ranking",
+        "outfits"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-research-brief.pdf"
+        ]
+      },
+      "readme": "https://github.com/mvasil/fashion-compatibility/blob/master/README.md",
+      "readme_blob_sha": "58c67519002d4b4b2367da8de11776d77e33162f"
+    },
+    {
+      "repo": "IndoFashion/IndoFashion",
+      "github": "https://github.com/IndoFashion/IndoFashion",
+      "section": "Ranking, complementary pieces and data",
+      "status": "Dataset lead",
+      "tags": [
+        "g5",
+        "g6",
+        "traditional",
+        "data"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          25
+        ]
+      },
+      "readme": "https://github.com/IndoFashion/IndoFashion/blob/main/README.md",
+      "readme_blob_sha": "afcc1d2b2361dbe3930d1a26698949d5f5bcd72e"
+    },
+    {
+      "repo": "D4Vinci/Scrapling",
+      "github": "https://github.com/D4Vinci/Scrapling",
+      "section": "Catalogue intake and chart review",
+      "status": "Default tool",
+      "tags": [
+        "g6",
+        "scraping",
+        "catalogue",
+        "html",
+        "size-chart"
+      ],
+      "source": "Owner #83",
+      "source_mentions": {
+        "User": [
+          83
+        ]
+      },
+      "readme": "https://github.com/D4Vinci/Scrapling/blob/main/README.md",
+      "readme_blob_sha": "32648b5ca01ade89cc5f599cbff8d17b830c03c9",
+      "inspected_commit": "d36a41dcd85902b546d896a5497804ee33f1ff8f"
+    },
+    {
+      "repo": "jsvine/pdfplumber",
+      "github": "https://github.com/jsvine/pdfplumber",
+      "section": "Catalogue intake and chart review",
+      "status": "First candidate",
+      "tags": [
+        "g6",
+        "pdf",
+        "catalogue",
+        "tables"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          19,
+          31,
+          55,
+          62
+        ],
+        "docs": [
+          "PLANS.md"
+        ]
+      },
+      "readme": "https://github.com/jsvine/pdfplumber/blob/stable/README.md",
+      "readme_blob_sha": "012086c2010ee0188dabc7c0b6a8c7eb03e6e29a"
+    },
+    {
+      "repo": "tesseract-ocr/tesseract",
+      "github": "https://github.com/tesseract-ocr/tesseract",
+      "section": "Catalogue intake and chart review",
+      "status": "Fallback",
+      "tags": [
+        "g6",
+        "pdf",
+        "ocr",
+        "scans"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          31,
+          62
+        ],
+        "docs": [
+          "PLANS.md"
+        ]
+      },
+      "readme": "https://github.com/tesseract-ocr/tesseract/blob/main/README.md",
+      "readme_blob_sha": "c9520b260d23e941a91ad3f023bd81c634f8fd8e"
+    },
+    {
+      "repo": "docling-project/docling",
+      "github": "https://github.com/docling-project/docling",
+      "section": "Catalogue intake and chart review",
+      "status": "Fallback",
+      "tags": [
+        "g6",
+        "pdf",
+        "layout",
+        "catalogue"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          21,
+          22,
+          25,
+          31,
+          55
+        ]
+      },
+      "readme": "https://github.com/docling-project/docling/blob/main/README.md",
+      "readme_blob_sha": "9eb5780e933f3ff23319b542d00e0fe46f8b7a45"
+    },
+    {
+      "repo": "pgbackrest/pgbackrest",
+      "github": "https://github.com/pgbackrest/pgbackrest",
+      "section": "API, store software and QR handoff",
+      "status": "Local staging",
+      "tags": [
+        "g8",
+        "release",
+        "recovery"
+      ],
+      "source": "Research #782",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-30-782-recovery.md"
+        ]
+      },
+      "readme": "https://github.com/pgbackrest/pgbackrest/blob/main/README.md",
+      "readme_blob_sha": "a173d59ea29eab722483557057f90292e4be339a"
+    },
+    {
+      "repo": "postgres/postgres",
+      "github": "https://github.com/postgres/postgres",
+      "section": "API, store software and QR handoff",
+      "status": "Reference",
+      "tags": [
+        "artifacts",
+        "backend",
+        "testing",
+        "g9"
+      ],
+      "source": "Research #755",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-26-755-release.md"
+        ]
+      },
+      "readme": "https://github.com/postgres/postgres/blob/master/README.md",
+      "readme_blob_sha": "f6104c038b3d5c69e7dc058aa4518c3cbcf56731"
+    },
+    {
+      "repo": "prometheus/prometheus",
+      "github": "https://github.com/prometheus/prometheus",
+      "section": "API, store software and QR handoff",
+      "status": "Reference",
+      "tags": [
+        "artifacts",
+        "backend",
+        "testing",
+        "g9"
+      ],
+      "source": "Research #755",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-26-755-release.md"
+        ]
+      },
+      "readme": "https://github.com/prometheus/prometheus/blob/main/README.md",
+      "readme_blob_sha": "a3aca0783c2aa0ee679234c86e74fc934da08f9d"
+    },
+    {
+      "repo": "prometheus/alertmanager",
+      "github": "https://github.com/prometheus/alertmanager",
+      "section": "API, store software and QR handoff",
+      "status": "Local staging",
+      "tags": [
+        "g8",
+        "release",
+        "monitoring"
+      ],
+      "source": "Research #781",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-28-781-delivery.md"
+        ]
+      },
+      "readme": "https://github.com/prometheus/alertmanager/blob/main/README.md",
+      "readme_blob_sha": "acc4c9ca342e3cb091f63a4b5cd7572ed9a35c5a"
+    },
+    {
+      "repo": "microsoft/playwright",
+      "github": "https://github.com/microsoft/playwright",
+      "section": "API, store software and QR handoff",
+      "status": "Local tests",
+      "tags": [
+        "g7",
+        "g8",
+        "release",
+        "web"
+      ],
+      "source": "Research #779",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-28-779-approval.md"
+        ]
+      },
+      "readme": "https://github.com/microsoft/playwright/blob/main/README.md",
+      "readme_blob_sha": "aa50528c9fd359672ffa33df51e136c712468805"
+    },
+    {
+      "repo": "anchore/syft",
+      "github": "https://github.com/anchore/syft",
+      "section": "API, store software and QR handoff",
+      "status": "Local build",
+      "tags": [
+        "g8",
+        "release",
+        "windows"
+      ],
+      "source": "Research #779",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-28-779-approval.md"
+        ]
+      },
+      "readme": "https://github.com/anchore/syft/blob/main/README.md",
+      "readme_blob_sha": "9ffd2affa3b00031ea1fd01ee3fe228379978492"
+    },
+    {
+      "repo": "in-toto/attestation",
+      "github": "https://github.com/in-toto/attestation",
+      "section": "API, store software and QR handoff",
+      "status": "Reference",
+      "tags": [
+        "g8",
+        "release",
+        "windows"
+      ],
+      "source": "Research #779",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-28-779-approval.md"
+        ]
+      },
+      "readme": "https://github.com/in-toto/attestation/blob/main/README.md",
+      "readme_blob_sha": "9feeef9cbfc2b55df00dcfb2a903afd18ce08366"
+    },
+    {
+      "repo": "tauri-apps/binary-releases",
+      "github": "https://github.com/tauri-apps/binary-releases",
+      "section": "API, store software and QR handoff",
+      "status": "Local desktop",
+      "tags": [
+        "g7",
+        "desktop",
+        "windows"
+      ],
+      "source": "Research #777",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-27-777-verification.md"
+        ]
+      },
+      "readme": "https://github.com/tauri-apps/binary-releases/blob/dev/README.md",
+      "readme_blob_sha": "4bf24f65bb3bcba9aec5bdad1abaaa469330113a"
+    },
+    {
+      "repo": "tauri-apps/tauri",
+      "github": "https://github.com/tauri-apps/tauri",
+      "section": "API, store software and QR handoff",
+      "status": "Local desktop",
+      "tags": [
+        "g7",
+        "desktop",
+        "windows"
+      ],
+      "source": "Research #741",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-26-741-reports-windows.md"
+        ]
+      },
+      "readme": "https://github.com/tauri-apps/tauri/blob/dev/README.md",
+      "readme_blob_sha": "4ce52087bc7e171e6eb8742dd280518b68841cb3"
+    },
+    {
+      "repo": "mstorsjo/llvm-mingw",
+      "github": "https://github.com/mstorsjo/llvm-mingw",
+      "section": "API, store software and QR handoff",
+      "status": "Local build tool",
+      "tags": [
+        "g7",
+        "desktop",
+        "windows"
+      ],
+      "source": "Research #741",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-26-741-reports-windows.md"
+        ]
+      },
+      "readme": "https://github.com/mstorsjo/llvm-mingw/blob/master/README.md",
+      "readme_blob_sha": "6182f62f6b7a482bb746ead1845bf65fd422e4c9"
+    },
+    {
+      "repo": "brechtsanders/winlibs_mingw",
+      "github": "https://github.com/brechtsanders/winlibs_mingw",
+      "section": "API, store software and QR handoff",
+      "status": "Local build tool",
+      "tags": [
+        "g7",
+        "desktop",
+        "windows"
+      ],
+      "source": "Research #741",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-26-741-reports-windows.md"
+        ]
+      },
+      "readme": "https://github.com/brechtsanders/winlibs_mingw/blob/master/README.md",
+      "readme_blob_sha": "ff491cb08d46af87b75b31d609b8f2541bb4e6fc"
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "github": "https://github.com/fastapi/fastapi",
+      "section": "API, store software and QR handoff",
+      "status": "In local backend",
+      "tags": [
+        "g2",
+        "g7",
+        "g8",
+        "backend",
+        "api"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          55
+        ]
+      },
+      "readme": "https://github.com/fastapi/fastapi/blob/master/README.md",
+      "readme_blob_sha": "6fdaf33411360c545817038a01f6e729567da002"
+    },
+    {
+      "repo": "jpadilla/pyjwt",
+      "github": "https://github.com/jpadilla/pyjwt",
+      "section": "API, store software and QR handoff",
+      "status": "In local backend",
+      "tags": [
+        "g2",
+        "backend",
+        "api",
+        "identity"
+      ],
+      "source": "Codex #153",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-14-153-staff.md"
+        ]
+      },
+      "readme": "https://github.com/jpadilla/pyjwt/blob/2.15.0/README.rst",
+      "readme_blob_sha": "d06d1e5511b9b8c277b00c8e45866b02edfff49d"
+    },
+    {
+      "repo": "supabase/auth",
+      "github": "https://github.com/supabase/auth",
+      "section": "API, store software and QR handoff",
+      "status": "Provider contract reference",
+      "tags": [
+        "g2",
+        "mobile",
+        "auth",
+        "staff"
+      ],
+      "source": "Research #163",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-14-163-staff-sign-in.md"
+        ]
+      },
+      "readme": "https://github.com/supabase/auth/blob/master/README.md",
+      "readme_blob_sha": "7b103730b039eeeb756ede237cba24b70706ae06"
+    },
+    {
+      "repo": "Kludex/uvicorn",
+      "github": "https://github.com/Kludex/uvicorn",
+      "section": "API, store software and QR handoff",
+      "status": "In local backend",
+      "tags": [
+        "g2",
+        "backend",
+        "android",
+        "mobile"
+      ],
+      "source": "Research #172",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-14-172-usb-pilot.md"
+        ]
+      },
+      "readme": "https://github.com/Kludex/uvicorn/blob/main/README.md",
+      "readme_blob_sha": "0118f20d1b49a568384e6f00e7f069ff4e98dc08"
+    },
+    {
+      "repo": "pyca/cryptography",
+      "github": "https://github.com/pyca/cryptography",
+      "section": "API, store software and QR handoff",
+      "status": "In local backend",
+      "tags": [
+        "g2",
+        "backend",
+        "android",
+        "identity",
+        "enrolment"
+      ],
+      "source": "Codex #155",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-14-155-enrolment.md"
+        ]
+      },
+      "readme": "https://github.com/pyca/cryptography/blob/51.0.1/README.rst",
+      "readme_blob_sha": "a1a72539fe7e7f3d79078e508052a34090e2364e"
+    },
+    {
+      "repo": "pydantic/pydantic",
+      "github": "https://github.com/pydantic/pydantic",
+      "section": "API, store software and QR handoff",
+      "status": "In local backend",
+      "tags": [
+        "g2",
+        "g6",
+        "g7",
+        "g8",
+        "backend",
+        "api",
+        "validation"
+      ],
+      "source": "Research",
+      "source_mentions": {
+        "Codex reply": [
+          55
+        ]
+      },
+      "readme": "https://github.com/pydantic/pydantic/blob/main/README.md",
+      "readme_blob_sha": "a34e7ed34249a7eb8615514ad87ebe49b9dcc9de"
+    },
+    {
+      "repo": "frappe/erpnext",
+      "github": "https://github.com/frappe/erpnext",
+      "section": "API, store software and QR handoff",
+      "status": "Reference",
+      "tags": [
+        "g7",
+        "stock",
+        "desktop",
+        "inventory"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-research-brief.pdf"
+        ]
+      },
+      "readme": "https://github.com/frappe/erpnext/blob/develop/README.md",
+      "readme_blob_sha": "bb7a8bc2c33033e506dc5c15469aaacfe31ceee5"
+    },
+    {
+      "repo": "nayuki/QR-Code-generator",
+      "github": "https://github.com/nayuki/QR-Code-generator",
+      "section": "API, store software and QR handoff",
+      "status": "Reference",
+      "tags": [
+        "g8",
+        "qr",
+        "mobile",
+        "testing"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-research-brief.pdf"
+        ]
+      },
+      "readme": "https://github.com/nayuki/QR-Code-generator/blob/master/Readme.markdown",
+      "readme_blob_sha": "f603cbe26f1cbb90d6c704e748030a772e0fd8e7"
+    },
+    {
+      "repo": "zxing-js/browser",
+      "github": "https://github.com/zxing-js/browser",
+      "section": "API, store software and QR handoff",
+      "status": "Optional",
+      "tags": [
+        "g8",
+        "qr",
+        "browser",
+        "scanning"
+      ],
+      "source": "PDF",
+      "source_mentions": {
+        "docs": [
+          "output/pdf/FashionVision-research-brief.pdf"
+        ]
+      },
+      "readme": "https://github.com/zxing-js/browser/blob/master/README.md",
+      "readme_blob_sha": "0dcdc1aea3c13b16cd6dd3c762af341fa01bca49"
+    },
+    {
+      "repo": "opencv/opencv",
+      "github": "https://github.com/opencv/opencv",
+      "section": "Measurement tests and Android tooling",
+      "status": "Running locally",
+      "tags": [
+        "g3",
+        "camera",
+        "measurement",
+        "tests"
+      ],
+      "source": "Research #127",
+      "source_mentions": {
+        "User": [
+          127
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-127-tools-and-feet.md"
+        ]
+      },
+      "readme": "https://github.com/opencv/opencv/blob/4.12.0/README.md",
+      "readme_blob_sha": "8217dde1588e9cb315237e516a5eab1318e86b37"
+    },
+    {
+      "repo": "HypothesisWorks/hypothesis",
+      "github": "https://github.com/HypothesisWorks/hypothesis",
+      "section": "Measurement tests and Android tooling",
+      "status": "Development tests",
+      "tags": [
+        "g3",
+        "tests",
+        "quality"
+      ],
+      "source": "Research #127",
+      "source_mentions": {
+        "User": [
+          127
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-127-tools-and-feet.md"
+        ]
+      },
+      "readme": "https://github.com/HypothesisWorks/hypothesis/blob/master/README.md",
+      "readme_blob_sha": "d59d2791894a114f0510c1f02611443470b88ecf"
+    },
+    {
+      "repo": "nWave-ai/nWave",
+      "github": "https://github.com/nWave-ai/nWave",
+      "section": "Measurement tests and Android tooling",
+      "status": "Guidance only",
+      "tags": [
+        "tests",
+        "skills",
+        "g3"
+      ],
+      "source": "Research #127",
+      "source_mentions": {
+        "User": [
+          127
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-127-tools-and-feet.md"
+        ]
+      },
+      "readme": "https://github.com/nWave-ai/nWave/blob/main/README.md",
+      "readme_blob_sha": "8c9e7b41eaa96d70c1b988b2d5e2f769be79e7c0"
+    },
+    {
+      "repo": "google-ai-edge/mediapipe-samples",
+      "github": "https://github.com/google-ai-edge/mediapipe-samples",
+      "section": "Measurement tests and Android tooling",
+      "status": "Android reference",
+      "tags": [
+        "g3",
+        "camera",
+        "mobile",
+        "android"
+      ],
+      "source": "Research #244",
+      "source_mentions": {
+        "User": [
+          244
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-15-244-crop.md"
+        ]
+      },
+      "readme": "https://github.com/google-ai-edge/mediapipe-samples/blob/main/README.md",
+      "readme_blob_sha": "c597153c5e202f23bdfb171f9052d5da9cfefb1d"
+    },
+    {
+      "repo": "android/camera-samples",
+      "github": "https://github.com/android/camera-samples",
+      "section": "Measurement tests and Android tooling",
+      "status": "Android reference",
+      "tags": [
+        "g3",
+        "camera",
+        "mobile",
+        "android"
+      ],
+      "source": "Research #127",
+      "source_mentions": {
+        "User": [
+          127
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-127-tools-and-feet.md"
+        ]
+      },
+      "readme": "https://github.com/android/camera-samples/blob/main/README.md",
+      "readme_blob_sha": "68069dd2ab0a345763ee3b4b28632b0435e26cf9"
+    },
+    {
+      "repo": "androidx/androidx",
+      "github": "https://github.com/androidx/androidx",
+      "section": "Measurement tests and Android tooling",
+      "status": "CameraX reference",
+      "tags": [
+        "g3",
+        "camera",
+        "mobile",
+        "android"
+      ],
+      "source": "Research #588",
+      "source_mentions": {
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-22-588-optics.md"
+        ]
+      },
+      "readme": "https://github.com/androidx/androidx/blob/androidx-main/README.md",
+      "readme_blob_sha": "121175d343ed62eee51b0d9e020b5a29a891a2ca"
+    },
+    {
+      "repo": "google-ar/arcore-android-sdk",
+      "github": "https://github.com/google-ar/arcore-android-sdk",
+      "section": "Measurement tests and Android tooling",
+      "status": "Device experiment only",
+      "tags": [
+        "g3",
+        "camera",
+        "mobile",
+        "android",
+        "depth"
+      ],
+      "source": "Research #127",
+      "source_mentions": {
+        "User": [
+          127
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-127-tools-and-feet.md"
+        ]
+      },
+      "readme": "https://github.com/google-ar/arcore-android-sdk/blob/main/README.md",
+      "readme_blob_sha": "38786bdf8659ef722ca9ba5d3ef0ae5a749c3352"
+    },
+    {
+      "repo": "android/skills",
+      "github": "https://github.com/android/skills",
+      "section": "Measurement tests and Android tooling",
+      "status": "Optional later",
+      "tags": [
+        "mobile",
+        "android",
+        "skills"
+      ],
+      "source": "Research #127",
+      "source_mentions": {
+        "User": [
+          127
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-13-127-tools-and-feet.md"
+        ]
+      },
+      "readme": "https://github.com/android/skills/blob/main/README.md",
+      "readme_blob_sha": "6636206616de644079b8b1d3334f4da22c8b379a"
+    },
+    {
+      "repo": "aosp-mirror/platform_frameworks_base",
+      "github": "https://github.com/aosp-mirror/platform_frameworks_base",
+      "section": "Android",
+      "status": "Android reference",
+      "tags": [
+        "g3",
+        "android",
+        "mobile",
+        "ui"
+      ],
+      "source": "Research #294",
+      "source_mentions": {
+        "User": [
+          294
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-17-294-target-choice.md"
+        ]
+      },
+      "readme": "https://github.com/aosp-mirror/platform_frameworks_base/blob/main/packages/SystemUI/README.md",
+      "readme_blob_sha": "635a97ef8a47f3f161b8759b258f5219da2cc9bc"
+    },
+    {
+      "repo": "flutter/samples",
+      "github": "https://github.com/flutter/samples",
+      "section": "Android",
+      "status": "Flutter reference",
+      "tags": [
+        "g3",
+        "mobile",
+        "android"
+      ],
+      "source": "Research #614",
+      "source_mentions": {
+        "User": [
+          614
+        ],
+        "docs": [
+          "PROJECT_MEMORY/work/2026-12-23-614-store-camera.md"
+        ]
+      },
+      "readme": "https://github.com/flutter/samples/blob/main/README.md",
+      "readme_blob_sha": "12b4b493f1af624ba3afa4665aca55be3578b8a0"
+    },
+    {
+      "repo": "davidpagnon/Sports2D",
+      "github": "https://github.com/davidpagnon/Sports2D",
+      "section": "Measurement tests and Android tooling",
+      "status": "Study only",
+      "tags": [
+        "g3",
+        "media"
+      ],
+      "source": "Research #760",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-27-760-public-replay.md"
+        ]
+      },
+      "readme": "https://github.com/davidpagnon/Sports2D/blob/b98e448fe2628ed34376e0d88d5096a966c37b70/README.md",
+      "readme_blob_sha": "a3f3ba5e5680c5b6fd4e581af4a72b24e7ec4be5"
+    },
+    {
+      "repo": "opencv/opencv_extra",
+      "github": "https://github.com/opencv/opencv_extra",
+      "section": "Measurement tests and Android tooling",
+      "status": "Study only",
+      "tags": [
+        "g3",
+        "media",
+        "g8",
+        "g7"
+      ],
+      "source": "Research #760",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-27-760-public-replay.md"
+        ]
+      },
+      "readme": "https://github.com/opencv/opencv_extra/blob/ebb4b9942af3e7ba064cc0b357e40baf9cc9ec37/README.md",
+      "readme_blob_sha": "5c2cf7ddab10ef614c9c7fd75315d0e0795c2aec"
+    },
+    {
+      "repo": "open-mmlab/mmpose",
+      "github": "https://github.com/open-mmlab/mmpose",
+      "section": "Measurement tests and Android tooling",
+      "status": "Study only",
+      "tags": [
+        "g3",
+        "media"
+      ],
+      "source": "Research #760",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-27-760-public-replay.md"
+        ]
+      },
+      "readme": "https://github.com/open-mmlab/mmpose/blob/759b39c13fea6ba094afc1fa932f51dc1b11cbf9/README.md",
+      "readme_blob_sha": "0f4baa23357c90e733d1a81dffad8ce41e730313"
+    },
+    {
+      "repo": "CMU-Perceptual-Computing-Lab/openpose",
+      "github": "https://github.com/CMU-Perceptual-Computing-Lab/openpose",
+      "section": "Measurement tests and Android tooling",
+      "status": "Study only",
+      "tags": [
+        "g3",
+        "media"
+      ],
+      "source": "Research #760",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-27-760-public-replay.md"
+        ]
+      },
+      "readme": "https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/5c5d96523ef917bd30301245fdc8343937cae48d/README.md",
+      "readme_blob_sha": "b1b826e986a0acd3cef88b52334653a535b5ae8e"
+    },
+    {
+      "repo": "facebookresearch/pifuhd",
+      "github": "https://github.com/facebookresearch/pifuhd",
+      "section": "Measurement tests and Android tooling",
+      "status": "Study only",
+      "tags": [
+        "g3",
+        "media"
+      ],
+      "source": "Research #760",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-27-760-public-replay.md"
+        ]
+      },
+      "readme": "https://github.com/facebookresearch/pifuhd/blob/e47c4d918aaedd5f5608192b130bda150b1fb0ab/README.md",
+      "readme_blob_sha": "5de147f88d3de76078cfa73ca1c24c6974964a8f"
+    },
+    {
+      "repo": "TheUnknown550/MediaPipe-Jumping-Jack-Pi-friendly",
+      "github": "https://github.com/TheUnknown550/MediaPipe-Jumping-Jack-Pi-friendly",
+      "section": "Measurement tests and Android tooling",
+      "status": "Study only",
+      "tags": [
+        "g3",
+        "media"
+      ],
+      "source": "Research #760",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-27-760-public-replay.md"
+        ]
+      },
+      "readme": "https://github.com/TheUnknown550/MediaPipe-Jumping-Jack-Pi-friendly/blob/ebbfee45e7d80099ae09bcc3d0789bea8574e33f/README.md",
+      "readme_blob_sha": "32d908ddd2e7af2d30ac2b44861ab1842c22f362"
+    },
+    {
+      "repo": "nginx/nginx",
+      "github": "https://github.com/nginx/nginx",
+      "section": "Release and operations",
+      "status": "Reference",
+      "tags": [
+        "g8",
+        "website",
+        "gateway",
+        "operations"
+      ],
+      "source": "Research #774",
+      "source_mentions": {
+        "Docs": [
+          "PROJECT_MEMORY/work/2026-12-27-774-gateway.md"
+        ]
+      },
+      "readme": "https://github.com/nginx/nginx/blob/21dca23bb2faa1addffc4ba9b8fa0ff0e41f0a25/README.md",
+      "readme_blob_sha": "d6761842c97dc151ae951f86e9738e0300f9db05"
+    }
+  ],
+  "other_sources": [
+    {
+      "name": "Hugging Face Hub MCP",
+      "url": "https://huggingface.co/docs/hub/agents-mcp",
+      "source": "Owner #57",
+      "role": "Inspect model and dataset cards, revisions and terms before selecting a candidate. No connection or credentials assumed."
+    }
+  ]
+}

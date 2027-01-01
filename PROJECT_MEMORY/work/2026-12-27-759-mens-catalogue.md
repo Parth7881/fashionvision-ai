@@ -1,0 +1,22 @@
+# 759 · 27 December 2026 · Men’s clothing test catalogue
+
+## TUMHARA KAAM
+
+None for acquisition. Use the [local gallery](../../output/data/mens-lab-759/browse.html) if useful. No phone, staff stock entry or live trial required.
+
+## Scope and sources
+
+G6 catalogue support, no change to Sessions 1–101, customer products or deployment. Reviewed the repository register, tool guide, milestones, application import and fit rules. Used the [Scrapling parser](https://github.com/D4Vinci/Scrapling/blob/main/docs/parsing/main_classes.md) locally following the [catalogue guide](../../tools/catalogue/README.md), checked the parser smoke test and register (73 records). Public listing, chart and CDN access via Python HTTP with a local cache and storefront robots checks. Sandbox networking required reviewed access. No login, paid inference, private uploads or new repository dependency. Used [Impeccable written guidance](../../tools/design/IMPECCABLE.md) for the isolated offline reader. No launcher installed. Codex performed the work directly. GPT-6 High is recommended for any follow-up on fit mapping.
+
+Compared [general fashion images](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) and [fit reviews](https://www.kaggle.com/rmisra/clothing-fit-dataset-for-size-recommendation) as alternatives. Neither was used to infer missing SKU-level measurements. Used Indian Terrain, Dennison, Dennis Lingo, Andamen, Snitch and The Savile Row Company public product listings. [Manifest](../../output/data/mens-lab-759/products.csv) links the actual product and image for each record. [Andamen](https://www.andamen.com/products/star-grey-shirt) separates regular and slim, body and garment, with chest at the fullest part. [Dennison](https://dennison.in/products/navy-blue-tapered-fit-pleated-trousers) separates waist to fit from garment waist. Preserved those distinctions. No automatic approval as underarm intervals. Do not use these photographs in builds, training or publication without rights review.
+
+## Evidence
+
+- [Full pack](../../output/data/FashionVision-Mens-759.zip) passed ZIP CRC and photo manifest checks, 477 files and 34,703,824 bytes. [Guide](../../output/data/mens-lab-759/README.md) details 441 distinct decoded and hashed images and 3,920 variant identifiers. All 24 draft CSVs replayed through supplier_reader and imports.validate. No stock or store database writes. All 441 records have multiple base labels. 123 formal and 318 Western casual products, 113 shade names, 344 candidate pattern/texture descriptions, 97 unspecified and 18 occasion flags.
+- Testing rejected a stale earlier draft after recategorization. It was moved to tmp before the verified rebuild. Snitch lacks the expected h1 on some listings. Kept title and identity checks. Some chart units and size crosswalks were ambiguous. Only reliable dimensions were converted. The 911 body points include 546 shirts and trousers. The actual offline fit engine returned fit_unconfirmed for all 546 individual points with 10 mm uncertainty. Existing trouser size 30 matched by label, absent 99 did not. This tests refusal and explicit labels, not personal fit or automated outfit quality.
+- Offline Chromium at 1400 and 390 pixels verified search, category, filters, detail table, keyboard close, reset and local photos. Visual inspection caught a false print keyword from a field heading. Corrected parsing, widened evidence filter, added occasion warnings and retested. Captures remain in tmp/catalogue759. No actual handset tested. All probes ran locally, no model latency or accuracy measurements.
+- Acquisition scripts [collect](../../tools/catalogue/mens759/collect.py) and [extra](../../tools/catalogue/mens759/extra.py) are separate from offline [build](../../tools/catalogue/mens759/build.py) and [verification](../../tools/catalogue/mens759/verify.py). Run the last two with python -B from the project root against the existing tmp/catalogue759 snapshot. Use a new directory for future snapshots. Ruff passed. Chat helper refreshed visible history through request 759 before final. No deployment or mobile change.
+
+## Next
+
+Zero acquisition tasks open for this sample. Codex can next evaluate colour and pattern predictions against a visually reviewed subset. The separate live trial remains deferred. Real camera fit needs compatible body intervals, verified landmarks and physical testing. No new delivery session or decision change.

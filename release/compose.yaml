@@ -1,0 +1,76 @@
+name: fv-stage
+x-service: &svc
+  image: ${FV_IMAGE:?set immutable approved image}
+  restart: unless-stopped
+  pull_policy: never
+  read_only: true
+  user: "65532:65532"
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  stop_grace_period: 45s
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
+  networks: [private]
+  logging:
+    driver: local
+    options: {max-size: 10m, max-file: "3"}
+services:
+  api:
+    <<: *svc
+    env_file:
+      - path: ${FV_API_ENV:?set outside checkout}
+        format: raw
+    ports: ["127.0.0.1:18080:8080"]
+    networks: [private, probes]
+  expiry:
+    <<: *svc
+    depends_on:
+      api: {condition: service_healthy}
+    command: [python, -m, fashion_api.expiry]
+    healthcheck: {disable: true}
+    environment:
+      FV_EXPIRY_SERVICE: expiry
+      PGSERVICEFILE: /run/secrets/worker
+    secrets: [worker]
+  preview-watch:
+    <<: *svc
+    command: [python, -m, fashion_api.scheduled, preview]
+    healthcheck: {disable: true}
+    environment: {PGSERVICEFILE: /run/secrets/preview_watch}
+    secrets: [preview_watch]
+  stock-watch:
+    <<: *svc
+    command: [python, -m, fashion_api.scheduled, stock]
+    stop_grace_period: 330s
+    healthcheck: {disable: true}
+    environment: {PGSERVICEFILE: /run/secrets/stock_watch}
+    secrets: [stock_watch]
+  monitor:
+    image: prom/prometheus@sha256:38c3b05c3bc744ff1b0b7b4eb82196026442845e62a1e2073795565da506d7a2
+    pull_policy: never
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.path=/prometheus, --storage.tsdb.retention.time=7d, --storage.tsdb.retention.size=1GB]
+    networks: [probes, paging]
+    secrets: [scrape]
+    volumes:
+      - metrics:/prometheus
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+volumes:
+  metrics:
+networks:
+  private:
+    external: true
+    name: ${FV_DB_NET:?set isolated staging database network}
+  probes: {internal: true}
+  paging:
+    external: true
+    name: ${FV_PAGE_NET:?set isolated alertmanager network}
+secrets:
+  preview_watch: {file: "${FV_PREVIEW_WATCH_FILE:?external preview watch libpq file}"}
+  stock_watch: {file: "${FV_STOCK_WATCH_FILE:?external stock watch libpq file}"}
+  scrape: {file: "${FV_SCRAPE_FILE:?external token file}"}
+  worker: {file: "${FV_WORKER_FILE:?external libpq service file}"}

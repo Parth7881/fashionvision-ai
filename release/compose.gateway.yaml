@@ -1,0 +1,33 @@
+# Merge after compose.yaml. Only the HTTPS listener is published on loopback.
+services:
+  api:
+    ports: !reset []
+    networks: [private, probes, edge]
+  gateway:
+    image: nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+    pull_policy: never
+    depends_on:
+      api: {condition: service_healthy}
+    user: "101:101"
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 32
+    mem_limit: 128m
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m"]
+    entrypoint: [nginx]
+    command: ["-c", "/run/secrets/edge_config", "-g", "daemon off;"]
+    stop_signal: SIGQUIT
+    stop_grace_period: 35s
+    logging: {driver: local, options: {max-size: 1m, max-file: "2"}}
+    ports: ["127.0.0.1:18443:8443"]
+    networks: [edge, listener]
+    secrets: [edge_chain, edge_key, edge_config]
+networks:
+  edge: {internal: true}
+  listener: {}
+secrets:
+  edge_chain: {file: "${FV_EDGE_CHAIN:?TLS chain PEM}"}
+  edge_key: {file: "${FV_EDGE_KEY:?TLS private key PEM}"}
+  edge_config: {file: "${FV_EDGE_CONFIG:?rendered gateway configuration}"}

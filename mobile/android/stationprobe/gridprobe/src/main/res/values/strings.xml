@@ -1,0 +1,19 @@
+<resources>
+    <string name="probe_title">Grid Probe</string>
+    <string name="start">Start checkerboard</string>
+    <string name="stream_button">Start stream check · 8 s</string>
+    <string name="stream_ready">Use the seven-marker board for markers or an empty wall for the stream check. No size estimates.</string>
+    <string name="marker_button">Check 7 markers · 8 s</string>
+    <string name="marker_remaining">Markers · %1$d s left</string>
+    <string name="marker_running">Show all seven markers upright. Hold still until the camera stops.</string>
+    <string name="stream_remaining">Stream check · %1$d s left</string>
+    <string name="stream_running">Keep the phone upright and still. Camera stops automatically.</string>
+    <string name="stream_unavailable">Cannot start the requested 1920 × 1440 stream. Readings cleared.</string>
+    <string name="scene_notice">Rear camera · keep people, reflections and private items out of view. No photos saved. Leaving this screen clears results.</string>
+    <string name="stop">Stop</string>
+    <string name="focusing">Focusing on the grid. Keep still.</string>
+    <string name="starting">Starting the rear camera…</string>
+    <string name="progress">%1$d/5  ·  %2$s</string>
+    <string name="checking">Camera off. Checking held-out views…</string>
+    <string name="off">Camera off</string>
+</resources>

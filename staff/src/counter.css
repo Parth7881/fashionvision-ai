@@ -1,0 +1,67 @@
+.counter .fields {
+  align-items: end;
+  margin: 14px 0;
+}
+.counter .fields label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  width: min(355px, 100%);
+}
+.counter .fields input,
+.counter .fields select {
+  width: 100%;
+  min-width: 0;
+}
+.counter .attest,
+.counter .desk-row label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.counter .attest {
+  margin-block: 18px;
+}
+.counter .review-ticket {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+.counter .review-ticket h2 {
+  margin-top: 8px;
+}
+.counter .desk-head h2 {
+  margin: 15px 0;
+}
+.counter .desk-row strong {
+  color: #ffcd90;
+}
+.counter .counter-note {
+  min-height: 24px;
+  line-height: 1.55;
+}
+.counter .scroll {
+  margin: 12px 0;
+  background: var(--panel);
+}
+.counter .desk-row bdi {
+  overflow-wrap: anywhere;
+}
+.counter .fields label.tag-only {
+  display: flex;
+  width: auto;
+  align-items: center;
+  min-height: 44px;
+}
+.counter .fields .tag-only input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+@media print {
+  body:has(.counter) > * {
+    display: none !important;
+  }
+}

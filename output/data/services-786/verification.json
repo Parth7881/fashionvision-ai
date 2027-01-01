@@ -1,0 +1,46 @@
+{
+  "scope": "786 local only, no real operator, instrument, release authority, account or deployment",
+  "date": "2026-12-31",
+  "managed_profile": {
+    "baseline_cases": 81,
+    "node": 31,
+    "contracts": 9,
+    "required": {
+      "test_outfit_service": 15,
+      "test_receiving": 11,
+      "test_registered": 19,
+      "test_staff_setup": 7,
+      "test_try_on": 23
+    },
+    "source_digest": "99a5d2e61870be5729aa224617f687451c617eedced5ad7785f3479ccf6ca429",
+    "seconds": 241,
+    "limitations": "temporary signing keys and simulated installer inspection"
+  },
+  "runtime": {
+    "backend": 94,
+    "database": 21,
+    "measurement_both_switches": 554,
+    "flutter_main": 178,
+    "loopback": 2,
+    "android": "ARM64 station rehearsal only",
+    "linux_image": "sha256:2f1cd23dfd1f12320664d9854c92ee560583713911f70dddc0314a7d965aad86",
+    "nginx": "TLS blue to green and rollback, synthetic upstream writes and exact-byte boundaries",
+    "routed_stage": "real Linux API and disposable staff grant, loss of DB and router alarm",
+    "sensor": "two private synthetic Unix feeds, four exposures",
+    "compose_profiles": 5
+  },
+  "local_log_sha256": {
+    "apk": "2dafbf8f5945ac72618bc3ddc8d6b352d26a9dcef433870e3f57f23b296b685c",
+    "linux": "19423f298a52af5a9c4c86990c893da165432aed71c97bf34bbcf827294bd82b",
+    "mobile": "c38843152b86d5cbd4f74755fee21e3dc109fcfb423b0aa822ff8e330971d04a",
+    "age": "136cc8f53d8273c8965705c725023621a1aab0fba2999c5c9d353185f5b2bb1b",
+    "traffic": "45f97a97316e5776b645172a4b3817a14c44bb9c47a8315a61d0b665af5dfe2d",
+    "mount": "3fa177834bd16452d520a598208fa945160fd0b4bf9dcfea39d90c9acef5a04e",
+    "overlays": "bfe834fba349ba7b373f9409a92a1a8b1d8ffcf991e3e46ea59411855b583cf1",
+    "stage": "7a5201dab8fabd79a58c5b87a7c362c737ae8df0a15416765d2f2f48ba866581",
+    "models": "f16a0e277056a2440e9081f9cd0f724e0c54b573ea774f2497f486157cf7384d",
+    "test_api": "c4855feb18574d0403c80f00f4335c75db52b8a44f2369ecef00694d8383046d",
+    "test_database": "989016206a11a4316f0ea437f7922b8af18d9351ca4bb763eacf8544be230719",
+    "isolated": "1d9455acee36aad217ae6b17848f5dc52ee358625ad342c633131469acf5ceb0"
+  }
+}

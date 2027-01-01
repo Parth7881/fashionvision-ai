@@ -1,0 +1,11 @@
+# Layer after compose.routes.yaml. Forward TLS intact, never publish store on a public listener.
+services:
+  gateway:
+    ports:
+      - "127.0.0.1:18445:8445"
+    secrets:
+      - preview_chain
+      - preview_key
+secrets:
+  preview_chain: {file: "${FV_PREVIEW_CHAIN:?dedicated TLS certificate required}"}
+  preview_key: {file: "${FV_PREVIEW_KEY:?dedicated TLS key required}"}

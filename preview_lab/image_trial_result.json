@@ -1,0 +1,39 @@
+{
+  "scope": "ImageGen example and local checks only",
+  "admission": "eligible",
+  "folded_screen": "sleeves_unclear",
+  "wrong_print_screen": "plausible",
+  "wrong_print_admission": "asset_mismatch",
+  "offline_requests": [
+    "tryon-max",
+    "tryon-v1.6",
+    "virtual-try-on-001"
+  ],
+  "provider_calls": 0,
+  "visual_diagnostics": {
+    "reference_motif": {
+      "white_lines": 2,
+      "disc_width_px": 40,
+      "fabric_band_px": 755,
+      "disc_pct_of_band": 5.3
+    },
+    "preview_motif": {
+      "white_lines": 2,
+      "disc_width_px": 32,
+      "fabric_band_px": 401,
+      "disc_pct_of_band": 7.98
+    },
+    "reference_rgb": [
+      1,
+      75,
+      78
+    ],
+    "preview_rgb": [
+      1,
+      69,
+      73
+    ],
+    "fabric_delta_e00": 2.05,
+    "quality_verdict": "unmeasured"
+  }
+}

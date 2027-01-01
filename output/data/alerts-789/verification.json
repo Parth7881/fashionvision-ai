@@ -1,0 +1,55 @@
+{
+  "scope": "789 isolated rehearsal, no production traffic, contact, remote identity, real signer or deployment",
+  "date": "2027-01-01",
+  "managed_profile": {
+    "baseline_cases": 85,
+    "node": 31,
+    "contracts": 9,
+    "required": {
+      "test_outfit_service": 15,
+      "test_receiving": 11,
+      "test_registered": 19,
+      "test_staff_setup": 7,
+      "test_try_on": 23
+    },
+    "input_digest": "554a7b60cd1533a7a3665abbc9a38d93beb68c56d8652ad25a766e705eaec1c9",
+    "seconds": 260,
+    "limitations": "temporary signing keys and simulated installer inspection"
+  },
+  "profiles": [
+    "staging",
+    "production"
+  ],
+  "per_profile": {
+    "rules": 13,
+    "accepted_routes": 11,
+    "rejected_routes": 5,
+    "retry": [
+      503,
+      503,
+      204
+    ],
+    "resolved": true,
+    "stock_quarantined": true,
+    "independent_outage_alert": true,
+    "db_unavailable": {
+      "live": 204,
+      "ready": 503
+    }
+  },
+  "render_cli": {
+    "store-prod": "production",
+    "staging": "staging",
+    "production": "production",
+    "typo": "denied",
+    "stale": "denied"
+  },
+  "linux_image": "sha256:2f1cd23dfd1f12320664d9854c92ee560583713911f70dddc0314a7d965aad86",
+  "local_log_sha256": {
+    "prod": "8808eaebd82e504253abb01a789db44ad3d5ad5584f2c48c1b37c0c958d1a080",
+    "staging": "2f2c78080d831cdfebc64eea03ec6dbf26783391606fc8afc2205f6675e19110",
+    "managed": "154f8957f743ce61986d390a0340111d065f736efab87c7908e1a55caba7047b",
+    "production-check": "0b707b3c595a204a0d4e40aa5fa42d6c6f46e6d30ed36c5dc076b60ba899731c",
+    "staging-check": "0b707b3c595a204a0d4e40aa5fa42d6c6f46e6d30ed36c5dc076b60ba899731c"
+  }
+}

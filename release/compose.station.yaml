@@ -1,0 +1,23 @@
+# Only the commissioned driver has write access. No directory from the checkout.
+x-station: &station
+  FV_DEPTH_RIG: /run/fv-station/rig.json
+  FV_RIG_SHA256: ${FV_RIG_SHA256:?approved installation file digest}
+  FV_STATION_SURVEY: ${FV_STATION_SURVEY:?approved station survey}
+x-instruments: &instruments
+  - type: volume
+    source: instruments
+    target: /run/fv-station
+    read_only: true
+    volume:
+      nocopy: true
+services:
+  api:
+    environment: *station
+    volumes: *instruments
+  api-green:
+    environment: *station
+    volumes: *instruments
+volumes:
+  instruments:
+    external: true
+    name: fv-station-${FV_RIG_SHA256:?approved installation file digest}

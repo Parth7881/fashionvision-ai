@@ -1,0 +1,22 @@
+[Unit]
+Description=Fashion Vision PostgreSQL verified archive and full backup
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/lab/data /secrets
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+Environment=PGDATA=/lab/data
+Environment=PGBACKREST_CONFIG=/etc/fv/archive-repo.conf
+ExecStart=/bin/sh /opt/fv/ops/archive.sh backup
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+ReadWritePaths=/tmp
+TimeoutStartSec=3h
+Restart=on-failure
+RestartSec=15min
