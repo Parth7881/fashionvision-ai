@@ -1,6 +1,6 @@
 # Development status · 1 January 2027
 
-2 January | [801 | Reviewed handoff sync](work/2027-01-02-801-handoff.md), [800 | Project inventory](work/2027-01-01-800-coverage.md), [799 | Android inventory](work/2027-01-01-799-mobile.md). Ten local backup checks passed. Use the [handoff procedure](../backups/HANDOFF.md) and verify remote main and encrypted read-back. No live work or deployment. Keep release 796 intact.
+2 January | [801 | Reviewed handoff sync](work/2027-01-02-801-handoff.md), [800 | Project inventory](work/2027-01-01-800-coverage.md), [799 | Android inventory](work/2027-01-01-799-mobile.md). Ten local backup checks passed. Hook d5711fd verified private main, encrypted history read-back and a duplicate-free retry. Follow the [handoff procedure](../backups/HANDOFF.md) on future reviewed work. No live work or deployment. Keep release 796 intact.
 
 1 January | [798 | Private backup verified](work/2027-01-01-798-status.md). [Recovery release](https://github.com/Parth7881/fashionvision-ai/releases/tag/fv-backup-796) completed with all 84 encrypted volumes verified against the manifest. Zero pending transfers. Owner action is separate offline key storage. Guide and documentation updated on main. No deployment or live trial. The last engineering checkpoint remains [792](work/2027-01-01-792-recovery.md).
 
