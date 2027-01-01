@@ -1,6 +1,8 @@
 # Development status · 1 January 2027
 
-1 January | [797 | Coverage](work/2027-01-01-797-coverage.md) and [796 | Backup and Claude handoff](work/2027-01-01-796-backup.md). All 84 encrypted volumes locally prepared. GitHub transfer in progress. Use the [manifest](../backups/796/manifest.json) for independent checks. No deployment or live test. Owner keeps the recovery key offline. Next record remote verification.
+1 January | [798 | Private backup verified](work/2027-01-01-798-status.md). [Recovery release](https://github.com/Parth7881/fashionvision-ai/releases/tag/fv-backup-796) completed with all 84 encrypted volumes verified against the manifest. Zero pending transfers. Owner action is separate offline key storage. Guide and documentation updated on main. No deployment or live trial. The last engineering checkpoint remains [792](work/2027-01-01-792-recovery.md).
+
+1 January | [797 | Coverage](work/2027-01-01-797-coverage.md) and [796 | Backup and Claude handoff](work/2027-01-01-796-backup.md). All 84 encrypted volumes locally prepared. Transfer subsequently completed in 798. Use the [manifest](../backups/796/manifest.json) for independent checks. No deployment or live test. Owner keeps the recovery key offline. See 798 for final evidence.
 
 1 January | [795 | Backup coverage](work/2027-01-01-795-coverage.md) and [794 | Chat location](work/2027-01-01-794-chat.md). Local inventory only. Remote unchanged. Next review restore dependencies when requested.
 

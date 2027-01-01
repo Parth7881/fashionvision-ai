@@ -8,7 +8,7 @@ A store fitting assistant for Android, a Windows staff desk and a private custom
 | --- | --- |
 | Understand a change | [Decisions](PROJECT_MEMORY/DECISIONS.md) and [dated evidence](PROJECT_MEMORY/work) |
 | Check the last engineering audit | [Scope](PROJECT_MEMORY/work/2026-12-30-784-audit.md) and [recovery results](PROJECT_MEMORY/work/2027-01-01-792-recovery.md) |
-| Recover project files | [Backup and recovery](BACKUP.md) and [private releases](https://github.com/Parth7881/fashionvision-ai/releases) |
+| Recover project files | [Backup and recovery](BACKUP.md) and [verified encrypted backup 796](https://github.com/Parth7881/fashionvision-ai/releases/tag/fv-backup-796) |
 
 **Release status**  Local verification is recorded per task. The physical depth setup, garment fit evidence and deployment still require separate decisions. No camera, live test or release is authorized by opening this repository.
 

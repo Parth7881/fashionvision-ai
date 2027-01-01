@@ -11,7 +11,9 @@ The Git tree is the readable project history. [Private releases](https://github.
 | Recover historical files | Select the relevant group below. Work on a trusted machine in a new, empty directory outside any repository. |
 | Recover a running store database | Use [continuity](release/CONTINUITY.md). A directory snapshot does not establish database consistency. |
 
-## Snapshot 796
+## [Snapshot 796 on GitHub](https://github.com/Parth7881/fashionvision-ai/releases/tag/fv-backup-796)
+
+All 84 asset sizes and digests matched after publication. See the [verification record](PROJECT_MEMORY/work/2027-01-01-798-status.md). For conversation recovery download 01-history-001.zip.gpg from Assets. Use the separate key. This snapshot predates follow-up messages and is not an automatic sync.
 
 **Scope**  179,610 files, 35,671,535,327 source bytes and 84 encrypted volumes totaling 19,750,796,222 bytes. A single volume can be recovered independently. The table below groups volumes by their filename prefix.
 
